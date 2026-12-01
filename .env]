@@ -1,0 +1,18 @@
+APP_NAME="SIA Apotek"
+APP_ENV=staging
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8081
+
+APP_PORT=8081
+VITE_PORT=5173
+
+WWWUSER=1000
+WWWGROUP=1000
+
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=sia_apotek_staging
+DB_USERNAME=sia_apotek
+DB_PASSWORD=ganti_dengan_password_acak_yang_kuat
