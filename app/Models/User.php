@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -133,5 +134,18 @@ class User extends Authenticatable
     public function kpiFeedbacks(): HasMany
     {
         return $this->hasMany(KpiFeedback::class, 'user_id');
+    }
+
+    /**
+     * Use the tenant-aware database notification model for this notifiable.
+     */
+    public function notifications(): MorphMany
+    {
+        return $this->morphMany(TenantDatabaseNotification::class, 'notifiable')->latest();
+    }
+
+    public function routeNotificationForDatabase($notification = null): MorphMany
+    {
+        return $this->notifications();
     }
 }
