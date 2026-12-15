@@ -1,76 +1,34 @@
 # SIA Apotek — agent notes
 
 ## Runtime & setup
-
-- Laravel 13.44 / PHP 8.5 / Postgres 17. Host has PHP + Composer (Herd Lite), so DB-free Artisan and tests can run directly; the host has no Node/npm (Sail has Node 24/npm 12).
-- DB-backed commands (`migrate`, `db:*`, DB tests) must run in Sail: `docker compose up -d laravel.test` (also starts `pgsql`), then `docker compose exec -T laravel.test php artisan ...`. `.env` uses `DB_HOST=pgsql`, which only resolves inside the compose network; port 5432 is not published, so host Artisan DB commands hang/fail.
-- Fresh clone: run `composer install` on the host before `docker compose up` — Sail's build context is `vendor/laravel/sail/runtimes/8.5`, so the image cannot build without `vendor/`.
-- `.env` is gitignored and absent on a fresh clone. `.env.example` is SQLite and the tracked `.env]` (sic) is MySQL; both are wrong for dev. Set `DB_CONNECTION=pgsql`, `DB_HOST=pgsql`, `DB_PORT=5432`, `DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD`, `APP_PORT=8081`, `WWWUSER`/`WWWGROUP`, then `php artisan key:generate`. Don't use `composer setup`: it copies the SQLite `.env.example` and runs host `npm`, which is unavailable.
-- App: http://localhost:8081 (Sail's supervisor already runs `artisan serve` on port 80). Docker project name: `sia-apotek-staging`.
-- Frontend commands also run in Sail: `docker compose exec -T laravel.test npm install`, then `... npm run build` (Vite/Tailwind).
-- Boost MCP is wired through host `php artisan boost:mcp` (`opencode.json`, `.mcp.json`) and starts, but its DB tools fail on the host (`could not translate host name "pgsql"`). Use Sail Artisan or `docker compose exec -T pgsql psql ...` for database inspection.
+- Laravel 13 (`^13.17`, repo currently on 13.44.x) / PHP 8.5 (Herd Lite on host) / Postgres 17. Host has PHP + `vendor/`; host has no Node/npm (Sail image has Node 24/npm 12). No CI workflows.
+- Docker/Sail: `docker compose up -d laravel.test` (also starts `pgsql`). App: http://localhost:8081 (supervisor serves on container port 80). Compose project name: `sia-apotek-staging` (`compose.yaml`).
+- DB-backed commands must run in Sail: `docker compose exec -T laravel.test php artisan ...`. Host Artisan DB commands fail because `.env` uses `DB_HOST=pgsql` (compose-network only; pgsql port not published).
+- Fresh clone: run `composer install` on host before `docker compose up` (Sail build context requires `vendor/`). `.env` is gitignored/absent; set `DB_CONNECTION=pgsql`, `DB_HOST=pgsql`, `DB_PORT=5432`, DB creds, `APP_PORT=8081`, `WWWUSER`/`WWWGROUP`, then `php artisan key:generate`. Do not use `composer setup` (it copies SQLite `.env.example` and runs host `npm`/migrate).
+- Frontend in Sail only (no JS lockfile): `docker compose exec -T laravel.test npm install` then `npm run build` (Vite/Tailwind v4).
+- Boost MCP is host-configured (`opencode.json`, `.mcp.json` -> `php artisan boost:mcp`); DB-backed Boost tools fail on host for the same `pgsql` reason. Use Sail Artisan or `docker compose exec -T pgsql psql ...` for DB inspection.
 
 ## Verify
+- DB-free test on host: `php artisan test --compact tests/Unit/ExampleTest.php` (or `--filter=<name>`). Any test touching DB must run in Sail.
+- `phpunit.xml` forces `APP_ENV=testing`, `DB_DATABASE=testing`, and clears `DB_URL`; the `testing` DB is not auto-created. Create once: `docker compose exec -T pgsql sh -lc 'psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE testing;"'`
+- DB/schema tests using `RefreshDatabase` and/or Postgres catalog queries (`pg_constraint`/`information_schema`) run in Sail only, after the `testing` DB exists.
+- After PHP edits: `vendor/bin/pint --dirty --format agent`.
+- Schema check (read-only): `docker compose exec -T laravel.test php artisan migrate:status` and `... php artisan db:show --counts`. Apply with `... php artisan migrate --force`.
 
-- Tests: `php artisan test --compact <path> --filter=<name>` on the host for DB-free tests. Once a test touches the DB, run it in Sail. After PHP edits: `vendor/bin/pint --dirty --format agent` (works on host).
-- `phpunit.xml` forces `APP_ENV=testing` and `DB_DATABASE=testing`, but the `testing` database does not exist in the dev Postgres volume. Create it before using `RefreshDatabase`:
-  `docker compose exec -T pgsql sh -lc 'psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE testing;"'`
-- Schema check (read-only): `docker compose exec -T laravel.test php artisan migrate:status` (no `Pending` rows) and `... php artisan db:show --counts`. Apply with `... php artisan migrate --force`.
+## Code & schema (current state)
+- Only route is `/` (`routes/web.php`). Domain schema is currently stripped to Laravel defaults: migrations are only `database/migrations/0001_01_01_000000_create_users_table.php`, `..._000001_create_cache_table.php`, `..._000002_create_jobs_table.php`; model is `app/Models/User.php` only.
+- `DatabaseSeeder` creates a default `test@example.com` user; `UserFactory` is default. There are no domain models/factories/seeders and no `app/Support/` classes.
+- v1 domain artifacts are removed (including `SiaSchema`/`SiaRelations`/`SiaChecks`/`TenantContext`/`BelongsToTenant` and `tests/Feature/SiaSchemaTest.php`); do not reintroduce them unless rebuilding the domain schema.
+- Specs/ERD PDFs and `erd_sia_v2.md` / `erd_sia_v3.md` are gitignored design refs (present locally, not implemented).
 
-## Code & schema
+## Planned options (not implemented — no schema/tables yet)
+- Target spec is `erd_sia_v3.md` (34 tables, 7 fitur). Do not implement v3 or add tables unless explicitly requested. See `docs/erd-v2-gap.md` for v1/v2/v3 delta and v3 behavior notes.
+- v3 target has no PO, no delivery/in-transit tracking, and no return tables. v3 target behavior: `purchases.status=pending|posted|void` (`pending` = not posted to stock, `posted` = received to stock with `received_date`); mistakes handled by `void` (compensating movement), not partial returns. Hutang = `purchases.total_amount - paid_amount` (posted).
+- If **returns** are needed later (additive, new tables only; do NOT model partial/repeated returns as only a varchar status): add `sale_returns`+`sale_return_items` and/or `purchase_returns`+`purchase_return_items`. Sale return items must reference the originating FEFO `stock_movements` row (`sale_out`, `ref_type='sale_items'`) / batch (v3 has no `sale_item_batches`); post via compensating movements (`sale_return_in` / `purchase_return_out`), keep ledgers append-only. Purchase returns need an AP-settlement decision (v2 used `settlement_type` offset_payable/refund_cash/credit_note). Decide partial/full, `restock_action`, refund/offset flow, and permissions before coding.
+- If **PO / partial delivery / in-delivery** is needed later: minimal now = separate `purchases` per receipt (no tracking table). Proper additive option = `purchase_orders`+`purchase_order_items` + nullable `purchases.purchase_order_id` (PO states like draft/sent/partial/received/closed). A separate GRN/receiving-doc design is a larger redesign because v3 posts stock on purchase `posted`.
+- Any future schema change should be applied as one coherent package (migrations + support/classes + models + tests + this file). Do not create v3 until requested.
 
-- Route `/` only. `app/Models` has one Eloquent model per business table (120 models); `User` is the auth model. Domain schema is 128 tables (~120 business) created by the ten `database/migrations/2026_12_01_*` migrations plus `2026_12_02_000000_align_sia_schema_with_pdf` and `2026_12_02_000001_add_remaining_sia_check_constraints` for the PDF fixes.
-- `App\Support\SiaRelations` is the single source of truth for FKs and indexes: `2026_12_01_000008_add_sia_foreign_keys` creates constraints and `..._000009_add_sia_foreign_key_indexes` creates indexes from its 458 relations. Add new relations there, not by hand. If migrations already ran, add a new migration or `migrate:fresh`; editing an applied migration has no effect.
-- `App\Support\SiaChecks` holds the documented CHECK constraints (enum values plus non-negative stock, 84 total). `App\Support\TenantContext` and `App\Models\Concerns\BelongsToTenant` add an optional tenant global scope; set the tenant from auth/middleware when the app gets routes. `tests/Feature/SiaSchemaTest.php` verifies FKs, checks, fixed columns, and model coverage.
-- `SiaSchema::columns()` adds shared columns: `tenant_id` unless `scoped: false`, plus nullable `branch_id` when scoped unless `branch: false`; audit fields, timestamps, and soft deletes when `master: true`; `pivot: true` skips the `id`. Use `SiaSchema::unique()` for tenant-scoped uniqueness. FKs always target `id`, named `{table}_{column}_foreign`; the index migration adds `..._index` except where an index already covers the column.
-- `users` is tenant-scoped: migration `2026_12_01_000000` drops the global email unique, adds tenant/branch/pharmacist columns, and makes email unique per tenant (`(tenant_id, email)`).
-- Specs (`SIA Apotek Ringkasan Database...pdf`, BRD, Panduan, ERD) are gitignored; `SiaRelations` is the checked-in schema truth. `README.md` is stock Laravel boilerplate.
-
-## Support classes (`app/Support`)
-
-These classes are the schema source of truth. Add changes to the maps here (plus a new migration if already applied), not inline in migrations.
-
-- `SiaSchema` — shared column builder for the create migrations. `columns()` adds `id`, `tenant_id`, nullable `branch_id` + `(tenant_id, branch_id)` index (or a `tenant_id` index when `branch: false`), `created_by`/`updated_by`, timestamps, and optional `deleted_at` (`master: true`); `pivot: true` skips `id`. `unique()` always creates `(tenant_id, column)`, so uniqueness is per tenant.
-- `SiaRelations` — source of truth for the 458 FKs. `MODULES` maps child table => [column => parent], grouped like the PDF. `all()` flattens to `{table, column, parent, name: {table}_{column}_foreign}`; `needsIndex()` skips `tenant_id` (covered by the composite index) and the two RBAC `role_id` columns (already unique). `2026_12_01_000008` creates the FKs, `..._000009` the indexes, `SiaSchemaTest` asserts they exist, and the model relations were generated from it.
-- `SiaChecks` — source of truth for the 84 CHECKs. `ENUMS` lists the documented enum values; `NON_NEGATIVE` covers `stock_batches.qty_on_hand` and `stock_movements.balance_after`. `all()` yields `{table, column, name: {table}_{column}_check, expression: "col" IN (...) | "col" >= 0}`. They are enforced at DB level so imports, jobs, and direct SQL cannot bypass validation; format-only values (`document_sequences.period`) are excluded. Added by `2026_12_02_000000` (single-line comments) and `..._000001` (seven multi-line ones).
-- `TenantContext` — request/job-scoped singleton holding a nullable tenant id (`id()` / `set()` / `clear()`), registered in `AppServiceProvider`. `App\Models\Concerns\BelongsToTenant` reads it for the `tenant` global scope and auto-fills `tenant_id` on create. While null the scope is inactive, so migrations, seeders, and console commands work. No middleware sets it yet, so tenant isolation is not enforced at runtime; clear it between queue jobs.
-
-## Recent schema work (2026-12-02)
-
-Why these changes were needed:
-
-- `shift_schedules` and `attendance_schedules` were missing `start_time`/`end_time` from the PDF, so schedules could not store a time of day. Added as `time` columns in `2026_12_02_000000_align_sia_schema_with_pdf`.
-- `stock_movements.balance_after` was `decimal(18,2)` while stock quantities use four decimals. Changed to `decimal(18,4)` so the stock card does not drift from rounding.
-- The PDF documents allowed values for enum-like columns, but the database had zero CHECK constraints. `SiaChecks` now centralises 84 CHECKs (enum values + non-negative stock). `2026_12_02_000000` adds the single-line ones; `2026_12_02_000001` adds seven whose comments wrap across lines in the PDF.
-- Only `User` existed as a model. The other 119 were generated from `SiaRelations` plus live columns (casts, soft deletes, `belongsTo`/`hasMany`/`morphTo`, `BelongsToTenant`). `User` was extended with tenant/branch/pharmacist fields and its 17 inverse relations.
-- `users.tenant_id` is NOT NULL, but there was no tenant scope. `TenantContext` + `BelongsToTenant` add an opt-in global scope and auto-fill `tenant_id` on create, without breaking migrations/seeders (the scope stays inactive while no tenant is set).
-- `UserFactory` and `DatabaseSeeder` failed on `users.tenant_id`. They now create/reuse a demo tenant, branch, pharmacist, and admin (`admin@example.com` / `password`); `TenantFactory` was added.
-- `tests/Feature/SiaSchemaTest.php` locks the fixes in: 458 FKs, all checks, the four time columns, `balance_after` scale, and one model per business table.
-
-Rules kept: applied migrations are not edited — schema fixes go in new `2026_12_02_*` migrations. `SiaRelations` remains the source of truth for FKs/indexes, `SiaChecks` for CHECK constraints.
-
-## ERD conformance (verified 2026-12-02)
-
-- 120/120 ERD entities have a table and an Eloquent model.
-- 371/371 ERD columns exist. The 120 business tables hold 1,612 columns (the full public schema has 1,654 including framework tables) because `SiaSchema` adds `tenant_id`, nullable `branch_id`, and audit/timestamp/soft-delete columns.
-- 238/238 ERD relationships exist as real FKs, and the 25 mandatory (`||--|{`) child FKs are NOT NULL.
-- 10/10 ERD `UK` columns are covered by unique indexes (often tenant-scoped, e.g. `(tenant_id, code)`).
-- The DB is a deliberate superset: `SiaRelations` defines 458 FKs, including tenant/branch/audit links the conceptual ERD omits. No ERD relation is missing.
-- Three ERD entities have no relation lines: `platform_admins` (global), `label_templates` (global), and `file_attachments` (polymorphic `owner_id`, modelled with `morphTo`).
-- Not yet represented: PostgreSQL RLS (security requirement in the BRD/PDF), deferred until auth middleware exists. The ERD is conceptual, so it does not constrain column types, CHECK values, or indexes; those follow the schema PDF.
-
-Conclusion: structurally compliant with both the ERD and the schema PDF (tables, columns, FKs, uniques, checks, precision). What is still missing is application behaviour, not schema.
-
-## Next steps
-
-1. Auth + tenant plumbing: login/logout, middleware that sets `TenantContext` from the authenticated user and clears it per request, plus tenant-aware route model binding and policies.
-2. RLS as defense in depth: once the middleware exists, add policies for every tenant-scoped table and keep `TenantContext` as the only place that sets `app.tenant_id`.
-3. Feature modules in dependency order: master data (products, units, suppliers, customers) → inventory (warehouses, batches, movements, opname) → purchasing/consignment → sales/prescriptions/shifts → finance (journals, receivables) → HR/payroll/reports.
-4. Seeders/factories: master data plus RBAC roles/permissions; add factories for core models as module tests need them.
-5. Tests: tenant-isolation feature tests, negative tests for CHECK constraints, and per-module HTTP tests; keep `SiaSchemaTest` green.
-6. Frontend: only after the first modules have routes/controllers; build in Sail (`npm install`, then `npm run build`).
-
-## Docs & conventions
-
-- `CLAUDE.md` holds the full Boost-generated Laravel/PHP/Testing conventions; follow it. It references `.ai/rules`, which does not exist in this repo.
-- Don't change dependencies or create top-level directories without approval; create docs only when asked.
+## References
+- `CLAUDE.md` contains Boost-generated Laravel/PHP/testing conventions; follow it. It references `.ai/rules`, which does not exist in this repo.
+- `README.md` is stock Laravel boilerplate (not project-specific).
+- `docs/erd-v2-gap.md` — verified v1/v2/v3 schema gap summary; `erd_sia_v3.md` is the selected target spec (not implemented).
