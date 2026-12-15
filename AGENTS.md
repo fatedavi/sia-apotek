@@ -8,6 +8,19 @@
 - Frontend in Sail only (no JS lockfile): `docker compose exec -T laravel.test npm install` then `npm run build` (Vite/Tailwind v4).
 - Boost MCP is host-configured (`opencode.json`, `.mcp.json` -> `php artisan boost:mcp`); DB-backed Boost tools fail on host for the same `pgsql` reason. Use Sail Artisan or `docker compose exec -T pgsql psql ...` for DB inspection.
 
+## Redis, queues & scheduler
+
+- `compose.yaml` now defines `redis`, `queue` (default queue), `queue-heavy` (`imports,reports`) and `scheduler` (`schedule:work`) alongside `laravel.test` and `pgsql`. Start everything with `docker compose up -d`.
+- Cache, queue and general Redis data use separate databases: `REDIS_DB=0`, `REDIS_CACHE_DB=1`, `REDIS_QUEUE_DB=2`. `SESSION_DRIVER` remains `database`. `.env` uses `REDIS_HOST=redis`; host Redis is not available, so run cache/queue commands in Sail.
+- `config/queue.php` has `redis` (`retry_after=150`) and `redis-long` (`retry_after=3900`). Heavy jobs must set `$connection = 'redis-long'` and queue `imports` or `reports`; the `queue-heavy` worker has a 3600s timeout.
+- Both Redis queue connections use `after_commit=true`, so dispatch jobs after the surrounding database transaction commits.
+- Tenant-aware jobs extend `App\Jobs\TenantAwareJob` (or use `App\Jobs\Concerns\HasTenantContext`). They carry scalar `tenantId`/`branchId`; `App\Jobs\Middleware\TenantAware` sets `TenantContext` for `handle()` and restores it afterwards. Never put tenant ids from untrusted HTTP input directly into job payloads.
+- `TenantContext::runFor()` saves/restores the previous tenant and branch, including on exceptions. `App\Support\TenantCache` prefixes cache keys with `tenant:{id}:`; use it for tenant-scoped cached values.
+- Scheduler entries are in `routes/console.php`: `sia:dispatch-expiry-alerts` hourly (fans out one `SendExpiryAlerts` job per active tenant, checked against the tenant's local alert hour), `sia:backup-database` daily at 01:00 Asia/Jakarta, and queue pruning. `onOneServer()`/`withoutOverlapping()` use Redis locks.
+- `php artisan sia:backup-database` writes a full `pg_dump` custom archive to the private `backups` disk (`storage/app/private/backups`) and prunes files older than `SIA_BACKUP_KEEP_DAYS`. Backups are global by design; tenant context is not applied to the dump.
+- Expiry alerts are in-app only. The `notifications` table (migration `2026_12_03_000000`) has nullable `tenant_id`/`branch_id`; `App\Models\TenantDatabaseNotification` fills them from `TenantContext`, and `User::notifications()` uses that model. `SIA_EXPIRY_ALERT_DAYS`/`SIA_EXPIRY_ALERT_HOUR` are defaults, overridable per tenant via `settings.expiry_alert_days`/`settings.expiry_alert_hour`.
+- After changing queue code, run `docker compose exec -T laravel.test php artisan queue:restart` and restart the scheduler container.
+
 ## Verify
 - DB-free test on host: `php artisan test --compact tests/Unit/ExampleTest.php` (or `--filter=<name>`). Any test touching DB must run in Sail.
 - `phpunit.xml` forces `APP_ENV=testing`, `DB_DATABASE=testing`, and clears `DB_URL`; the `testing` DB is not auto-created. Create once: `docker compose exec -T pgsql sh -lc 'psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE testing;"'`
