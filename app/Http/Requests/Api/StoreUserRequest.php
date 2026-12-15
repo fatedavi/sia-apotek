@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Requests\Api;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+final class StoreUserRequest extends FormRequest
+{
+    /** @return array<string, mixed> */
+    public function rules(): array
+    {
+        $tenantId = $this->user()?->tenant_id;
+
+        return [
+            'branch_id' => ['required', 'integer', Rule::exists('branches', 'id')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
+            'role_id' => ['required', 'integer', Rule::exists('roles', 'id')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
+            'pharmacist_id' => ['nullable', 'integer', Rule::exists('pharmacists', 'id')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
+            'is_active' => ['boolean'],
+            'password' => ['required', 'string', 'min:8'],
+        ];
+    }
+}

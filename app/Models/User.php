@@ -71,4 +71,21 @@ class User extends Authenticatable
     {
         return $this->hasMany(ActivityLog::class);
     }
+
+    public function hasPermission(string $permission): bool
+    {
+        $role = $this->role;
+
+        if ($role === null) {
+            return false;
+        }
+
+        if (! $role->relationLoaded('permissions')) {
+            $role->load('permissions');
+        }
+
+        return $role->permissions->contains(
+            fn (Permission $item): bool => $item->name === $permission,
+        );
+    }
 }
