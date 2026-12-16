@@ -1,0 +1,128 @@
+@extends('layouts.app')
+
+@section('title', 'Pengaturan')
+
+@section('content')
+    <div class="flex flex-col gap-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-body-sm text-neutral-600">
+            <a href="#" class="hover:text-primary-dark">Beranda</a><span aria-hidden="true">/</span>
+            <span class="text-neutral-900 font-medium">Pengaturan</span>
+        </nav>
+        <h1 class="font-headline text-headline-lg text-neutral-900">Pengaturan Sistem</h1>
+        
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <aside class="lg:col-span-3 bg-surface border border-outline rounded-md p-sm shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs">
+            <button type="button" data-sec="identitas" class="set-tab px-md py-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-sm text-left">Identitas Tenant (/tenant)</button>
+            <button type="button" data-sec="pajak" class="set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left">Pajak (/tenant)</button>
+            <button type="button" data-sec="stok" class="set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left">Stok dan Harga (/settings)</button>
+            <button type="button" data-sec="struk" class="set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left">Struk (/settings)</button>
+            <button type="button" data-sec="metode" class="set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left">Metode Pembayaran (/payment-methods)</button>
+            <button type="button" data-sec="penomoran" class="set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left">Penomoran Dokumen — Di luar API v1</button>
+        </aside>
+
+        <div class="lg:col-span-9 flex flex-col gap-xl">
+            <section id="sec-identitas" class="set-panel bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg">
+                <h2 class="font-headline text-headline-md text-neutral-900 pb-sm border-b border-outline">Identitas Tenant (/tenant)</h2>
+                <form class="flex flex-col gap-lg" onsubmit="return false;">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">name *</span><input name="name" type="text" value="Apotek Sehat Sentosa" class="h-10 px-md rounded border border-outline"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">npwp</span><input name="npwp" type="text" value="01.234.567.8-012.000" class="h-10 px-md rounded border border-outline tabular-nums"></label>
+                    </div>
+                    
+                    <div class="pt-md border-t border-outline flex justify-end">
+                        <button type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan (/tenant)</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="sec-pajak" class="set-panel hidden bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-lg">
+                <h2 class="font-headline text-headline-md text-neutral-900 pb-sm border-b border-outline">Pajak (/tenant)</h2>
+                <form class="flex flex-col gap-lg" onsubmit="return false;">
+                    <label class="inline-flex items-center gap-sm"><input name="is_pkp" type="checkbox" checked class="w-4 h-4 rounded-sm text-primary"><span>is_pkp — Apotek berstatus PKP</span></label>
+                    <label class="flex flex-col gap-xs max-w-xs"><span class="font-label text-label-sm">vat_rate_pct (contoh "11.0000")</span><input name="vat_rate_pct" type="text" inputmode="decimal" value="11.0000" class="h-10 px-md rounded border border-outline text-right tabular-nums"></label>
+                    <div class="pt-md border-t border-outline flex justify-end">
+                        <button type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan Pajak (/tenant)</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="sec-stok" class="set-panel hidden bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-lg">
+                <h2 class="font-headline text-headline-md text-neutral-900 pb-sm border-b border-outline">Stok dan Harga (/settings)</h2>
+                <form class="flex flex-col gap-lg" onsubmit="return false;">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">branch_id (kosong = level tenant)</span><select name="branch_id" class="h-10 px-md rounded border border-outline bg-surface"><option value="">— Level tenant —</option><option value="1">1 — Cabang Pusat</option><option value="2">2 — Cabang Kemang</option></select></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">costing_method</span><select name="costing_method" class="h-10 px-md rounded border border-outline bg-surface"><option value="fifo" selected>fifo</option><option value="average">average</option></select></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">stock.expiry_alert_days</span><input name="stock.expiry_alert_days" type="number" min="0" value="30" class="h-10 px-md rounded border border-outline tabular-nums"></label>
+                        <label class="inline-flex items-center gap-sm self-end pb-sm"><input name="sales.block_below_cost" type="checkbox" class="w-4 h-4 rounded-sm text-primary"><span>sales.block_below_cost — blokir harga di bawah modal</span></label>
+                    </div>
+                    <div class="pt-md border-t border-outline flex justify-end">
+                        <button type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan (/settings)</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="sec-struk" class="set-panel hidden bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid-cols-1 md:grid-cols-2 gap-xl">
+                <form class="flex flex-col gap-md" onsubmit="return false;">
+                    <h2 class="font-headline text-headline-md text-neutral-900">Pengaturan Struk</h2>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">receipt.header</span><textarea name="receipt.header" rows="2" class="p-md rounded border border-outline" placeholder="APOTEK SEHAT SENTOSA">APOTEK SEHAT SENTOSA — Jl. Jend. Sudirman Kav. 45</textarea></label>
+                    <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">receipt.footer</span><input name="receipt.footer" type="text" value="Terima kasih, semoga lekas sembuh" class="h-10 px-md rounded border border-outline"></label>
+                    <label class="flex flex-col gap-xs max-w-[180px]"><span class="font-label text-label-sm">receipt.paper_width</span><select name="receipt.paper_width" class="h-10 px-md rounded border border-outline bg-surface"><option value="58">58</option><option value="80" selected>80</option></select></label>
+                    <div class="pt-md border-t border-outline flex justify-end">
+                        <button type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan Struk (/settings)</button>
+                    </div>
+                </form>
+                <div class="w-full max-w-[288px] justify-self-center self-start bg-background border border-outline rounded-md p-lg font-mono text-[12px]">
+                    <p class="font-bold text-center">APOTEK SEHAT SENTOSA</p>
+                    <p class="text-center text-neutral-600 mb-sm">Jl. Jend. Sudirman Kav. 45</p>
+                    <div class="border-t border-dashed border-neutral-300 pt-sm text-center text-neutral-600">Terima kasih, semoga lekas sembuh</div>
+                </div>
+            </section>
+
+            <section id="sec-metode" class="set-panel hidden bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-lg">
+                <h2 class="font-headline text-headline-md text-neutral-900 pb-sm border-b border-outline">Metode Pembayaran (/payment-methods)</h2>
+                <form class="flex flex-col gap-lg" onsubmit="return false;">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">code *</span><input name="code" type="text" placeholder="CASH" class="h-10 px-md rounded border border-outline"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">name *</span><input name="name" type="text" placeholder="Tunai" class="h-10 px-md rounded border border-outline"></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">method_type *</span><select name="method_type" class="h-10 px-md rounded border border-outline bg-surface"><option value="cash" selected>cash</option><option value="bank">bank</option><option value="digital">digital</option><option value="credit">credit</option></select></label>
+                        <label class="flex flex-col gap-xs"><span class="font-label text-label-sm">fee_pct (contoh "0.0000")</span><input name="fee_pct" type="text" inputmode="decimal" placeholder="0.0000" class="h-10 px-md rounded border border-outline text-right tabular-nums"></label>
+                    </div>
+                    <div class="pt-md border-t border-outline flex justify-end">
+                        <button type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan Metode (mockup)</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="sec-penomoran" class="set-panel hidden bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-lg">
+                <h2 class="font-headline text-headline-md text-neutral-900 pb-sm border-b border-outline">Di luar API v1 — Penomoran Dokumen</h2>
+                <p class="font-body text-body-md text-neutral-600">Format otomatis: INV/{YYYYMMDD}/{0000}, PO-{YYYYMMDD}-{000}. Tidak memiliki endpoint di api_contract_v1.md.</p>
+            </section>
+        </div>
+    </div>
+    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /tenant, PUT /tenant, GET/PUT /settings, /payment-methods</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">Tenant: name*, npwp, is_pkp, vat_rate_pct (code, status RO). Settings: costing_method, sales.block_below_cost, stock.expiry_alert_days, receipt.header, receipt.footer, receipt.paper_width. PaymentMethod: code*, name*, method_type (cash|bank|digital|credit), fee_pct.</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Field kontrak — /tenant: name, npwp, is_pkp, vat_rate_pct. /settings: costing_method, sales.block_below_cost, stock.expiry_alert_days, receipt.header, receipt.footer, receipt.paper_width. /payment-methods: code, name, method_type (cash|bank|digital|credit), fee_pct.</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Tenant (respons): id, code (RO), name, npwp, is_pkp, vat_rate_pct, status (RO: trial/active/suspended/closed).</p></section>
+@endsection
+
+@push('scripts')
+    <script>
+        document.querySelectorAll('.set-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const sec = btn.getAttribute('data-sec');
+                document.querySelectorAll('.set-tab').forEach(function (b) {
+                    b.className = 'set-tab px-md py-sm rounded text-neutral-600 hover:bg-background font-body text-body-md text-left';
+                });
+                btn.className = 'set-tab px-md py-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-sm text-left';
+                document.querySelectorAll('.set-panel').forEach(function (p) {
+                    p.classList.add('hidden');
+                    p.classList.remove('flex', 'grid');
+                });
+                const target = document.getElementById('sec-' + sec);
+                if (target) {
+                    target.classList.remove('hidden');
+                    target.classList.add(sec === 'struk' ? 'grid' : 'flex');
+                }
+            });
+        });
+    </script>
+@endpush

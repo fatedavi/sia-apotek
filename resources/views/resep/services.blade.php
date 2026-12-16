@@ -1,0 +1,168 @@
+@extends('layouts.app')
+
+@section('title', 'Pelayanan Resep')
+
+@section('content')
+{{-- Mockup hardcoded (Blade) — field mengikuti api_contract_v1.md; referensi visual: Mockup/pelayanan-resep.html. Tidak terhubung ke API/database. --}}
+    
+        <div class="flex flex-wrap items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-body-sm text-neutral-600">
+              <a href="{{ route('dashboard.shell') }}" class="hover:text-primary-dark">Beranda</a><span aria-hidden="true">/</span>
+              <a href="#" onclick="return false;" class="hover:text-primary-dark">Resep dan Layanan</a><span aria-hidden="true">/</span>
+              <span class="text-neutral-900 font-medium">Pelayanan Resep</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-neutral-900">Pelayanan Resep</h1>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <a role="button" href="{{ route('master.produk-baru') }}" class="inline-flex items-center gap-sm h-10 px-md rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Tambah Obat</span>
+            </a>
+            <a role="button" href="{{ route('dashboard.shell') }}" class="inline-flex items-center gap-sm h-10 px-md rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span><span>Di luar API v1: tambah racikan</span>
+            </a>
+            <a role="button" href="#" onclick="return false;" class="inline-flex items-center gap-sm h-10 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+              <span>Selesaikan (status: dispensed)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Purple Controlled Drug Notice -->
+        <div role="status" class="bg-controlled-soft border border-controlled rounded-md px-lg py-md flex items-center gap-md text-on-controlled-soft">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-lg">Resep mengandung obat Golongan Psikotropika — wajib verifikasi Apoteker (APJ) dan dicatat pada laporan khusus.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Left Card: Data Resep (4 cols) -->
+          <section class="lg:col-span-4 bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+            <h2 class="font-title text-title-lg text-neutral-900 pb-sm border-b border-outline">Data Resep</h2>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-neutral-900">prescription_number</span>
+                <input type="text" value="RSP-20261203-041" class="h-10 px-md rounded border border-outline font-body text-body-sm tabular-nums">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-neutral-900">Tanggal</span>
+                <input type="date" value="2026-12-03" class="h-10 px-md rounded border border-outline font-body text-body-sm tabular-nums">
+              </label>
+            </div>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-neutral-900">Dokter &amp; No. SIP</span>
+              <input type="text" value="dr. Andi Wijaya, Sp.PD (SIP: 446/2025)" class="h-10 px-md rounded border border-outline font-body text-body-sm">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-neutral-900">Pasien</span>
+              <input type="text" value="Ny. Sri Wahyuni (42 th)" class="h-10 px-md rounded border border-outline font-body text-body-sm">
+            </label>
+
+            <!-- Amber Allergy Warning -->
+            <div class="bg-warning-soft border border-warning rounded p-md flex items-start gap-sm text-on-warning-soft">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div>
+                <p class="font-label text-label-sm">Peringatan Alergi Pasien</p>
+                <p class="font-body text-body-sm">Alergi terhadap antibiotik golongan Penisilin.</p>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-neutral-900">pharmacist_id</span>
+              <input type="text" value="apt. Rina Kusuma, S.Farm" class="h-10 px-md rounded border border-outline bg-background font-body text-body-sm">
+            </label>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-neutral-900">Sumber Resep</span>
+                <select class="h-10 px-md rounded border border-outline bg-surface font-body text-body-sm">
+                  <option selected>Kertas</option>
+                  <option>Elektronik</option>
+                  <option>Dokter Online</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-neutral-900">Iter</span>
+                <input type="number" value="0" class="h-10 px-md rounded border border-outline text-right tabular-nums font-body text-body-sm">
+              </label>
+            </div>
+          </section>
+
+          <!-- Right Area: R/ Items (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-lg">
+            <!-- R/ 1: Obat Jadi + Controlled Badge + FEFO Batch Picker -->
+            <article class="bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded bg-primary-soft text-on-primary-soft font-label text-label-sm">R/ 1</span>
+                  <h3 class="font-title text-title-lg text-neutral-900">Zypraz 0,5mg Tablet</h3>
+                  <span class="px-md py-xs rounded-full bg-controlled-soft text-on-controlled-soft font-label text-label-sm">Psikotropika</span>
+                </div>
+                <span class="font-label text-label-lg text-neutral-900 tabular-nums">10 Tablet • Rp 68.000</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md bg-background border border-outline rounded p-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-neutral-900">Di luar API v1: pilih batch</span>
+                  <select class="h-9 px-sm rounded border border-outline bg-surface font-body text-body-sm tabular-nums">
+                    <option selected>Batch B260811 • ED 15 Agu 2027 (FEFO) • Stok: 120</option>
+                    <option>Batch B261102 • ED 20 Nov 2027 • Stok: 80</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-neutral-900">Di luar API v1: signa</span>
+                  <input type="text" value="1 x 1 tablet malam sebelum tidur" class="h-9 px-sm rounded border border-outline bg-surface font-body text-body-sm">
+                </label>
+              </div>
+            </article>
+
+            <!-- R/ 2: Racikan (Expandable with bahan table, jumlah bungkus, tuslah, embalase) -->
+            <article class="bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-md pb-sm border-b border-outline">
+                <div class="flex items-center gap-sm">
+                  <span class="px-sm py-xs rounded bg-primary-soft text-on-primary-soft font-label text-label-sm">R/ 2</span>
+                  <h3 class="font-title text-title-lg text-neutral-900">Racikan: Puyer Batuk &amp; Demam</h3>
+                  <span class="px-md py-xs rounded-full bg-info-soft text-on-info-soft font-label text-label-sm tabular-nums">15 Bungkus</span>
+                </div>
+                <span class="font-label text-label-lg text-neutral-900 tabular-nums">Rp 42.500</span>
+              </div>
+
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline">
+                    <th class="py-xs font-label text-label-sm text-neutral-600">Bahan Obat</th>
+                    <th class="py-xs font-label text-label-sm text-neutral-600">Di luar API v1: batch</th>
+                    <th class="py-xs font-label text-label-sm text-neutral-600 text-right">Qty</th>
+                    <th class="py-xs font-label text-label-sm text-neutral-600 text-right">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline tabular-nums">
+                  <tr>
+                    <td class="py-sm font-body text-body-sm text-neutral-900">Paracetamol 500mg Tablet</td>
+                    <td class="py-sm font-body text-body-sm text-neutral-600">S260412 (ED Feb 2027)</td>
+                    <td class="py-sm text-right font-body text-body-sm">8 Tablet</td>
+                    <td class="py-sm text-right font-body text-body-sm">Rp 8.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm font-body text-body-sm text-neutral-900">Ambroxol 30mg Tablet</td>
+                    <td class="py-sm font-body text-body-sm text-neutral-600">A260901 (ED Sep 2027)</td>
+                    <td class="py-sm text-right font-body text-body-sm">10 Tablet</td>
+                    <td class="py-sm text-right font-body text-body-sm">Rp 15.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm font-body text-body-sm text-neutral-900">Cetirizine 10mg Tablet</td>
+                    <td class="py-sm font-body text-body-sm text-neutral-600">C260110 (ED Okt 2027)</td>
+                    <td class="py-sm text-right font-body text-body-sm">5 Tablet</td>
+                    <td class="py-sm text-right font-body text-body-sm">Rp 14.500</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md pt-sm border-t border-outline tabular-nums">
+                <div class="bg-background rounded p-sm flex justify-between text-body-sm"><span class="text-neutral-600">Jumlah Bungkus</span><span class="font-semibold">15</span></div>
+                <div class="bg-background rounded p-sm flex justify-between text-body-sm"><span class="text-neutral-600">Tuslah</span><span class="font-semibold">Rp 3.000</span></div>
+                <div class="bg-background rounded p-sm flex justify-between text-body-sm"><span class="text-neutral-600">Embalase</span><span class="font-semibold">Rp 2.000</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET/POST/PUT /prescriptions; POST /prescriptions/{id}/cancel</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">PrescriptionInput: prescription_number, prescription_date*, doctor_id*, customer_id*, pharmacist_id*, source (paper|electronic). Status open|dispensed|canceled. Resep berubah menjadi dispensed saat penjualan resep di-posting.</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Field kontrak v1 — PrescriptionInput: prescription_number, prescription_date, doctor_id, customer_id, pharmacist_id, source. Item: product_unit_id, qty, unit_price. Status: open|dispensed|canceled.</p></section>
+@endsection

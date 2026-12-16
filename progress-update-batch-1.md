@@ -1,168 +1,253 @@
-# Update Progress — Batch 1 (Auth & Platform)
+# Update Progress — FE Mockup Hardcoded Batch 1–6
 
-Terakhir diperbarui: 15 Desember 2026  
+Terakhir diperbarui: 16 Desember 2026  
 Branch: `staging`  
-HEAD saat update ini dibuat: `56d38cb` (`add eloquent ORM`)
+HEAD sebelum update ini: `f9fd327` (`progress fe`)
 
-Dokumen ini mencatat posisi pengerjaan sampai tahap mana, berdasarkan kondisi repo aktual — bukan rencana awal. Sumber kebenaran tetap:
+Dokumen ini mencatat posisi pengerjaan sampai tahap mana, berdasarkan kondisi repo aktual. Sumber kebenaran:
 
-- Schema/ORM: `erd_sia_v3.md`
 - Field, endpoint, status, dan format: `api_contract_v1.md`
-- Tampilan mockup: Stitch project `projects/4286821628953402301` — “SIA Apotek Management Shell”
+- Gambaran tampilan utama saat ini: folder lokal **`Mockup/*.html`** (Tailwind + Material Symbols; folder ini di-ignore via `/Mockup` di `.gitignore`, jadi hanya referensi lokal)
+- Mockup awal: Stitch project `projects/4286821628953402301` — “SIA Apotek Management Shell”
+- Schema/ORM: `erd_sia_v3.md`
+
+## Keputusan yang berlaku
+
+**Seluruh Batch 1–6 dikerjakan sebagai FE mockup hardcoded di Laravel.** Artinya:
+
+- Halaman Blade mengikuti gambaran `Mockup/*.html`, tetapi **field/kolom/label mengikuti `api_contract_v1.md`** (nama field persis, tanda wajib `*`, enum/status, format contoh tanggal/desimal ISO). Screen tanpa endpoint v1 tetap tampil dengan badge **“Di luar API v1”** dari referensi Mockup.
+- Data bersifat **dummy/hardcoded** di Blade. **Tidak** terhubung ke API/database; tidak ada `fetch()` ke `/api`.
+- `routes/web.php` hanya untuk **render halaman** (`Route::view`) pada **URL asli per modul** (bukan `/mockup/batchN/*`, bukan folder `batch1/`).
+- Tombol aksi hanya navigasi/interaksi UI dummy (tab, drawer, pilih kartu, toggle, modal). “Validasi” hanya tampilan.
+- **FE fungsional + logic backend ditunda** dan dikerjakan pelan-pelan per batch/tim.
 
 ## Ringkasan posisi
 
 | Tahap | Status | Bukti / catatan |
 |---|---|---|
-| 1. ERD v3 schema | ✅ Selesai & ter-commit | 34 tabel domain + migration constraints v3; HEAD `56d38cb` |
+| 1. ERD v3 schema | ✅ Selesai & ter-commit | 34 tabel domain + migration constraints v3 |
 | 2. Eloquent ORM v3 | ✅ Selesai & ter-commit | Model domain v3 di `app/Models/` |
-| 3. Penyelarasan Stitch Batch 1–6 | ✅ Selesai | 30/30 screen selesai & terverifikasi; lihat `stitch-api-alignment-batches.md` |
-| 4. API Batch 1 (Laravel) | 🟡 Sebagian — sudah ditulis, belum terhubung | Controller/request/resource/middleware/support ada sebagai file lokal (untracked), tetapi `routes/api.php` masih default `GET /user` |
-| 5. Frontend Blade Batch 1 | 🔴 Belum dikerjakan | Belum ada view Batch 1; `resources/views/` baru `welcome.blade.php`; `routes/web.php` masih hanya `/` |
-| 6. Integrasi & QA Batch 1 | 🔴 Belum dikerjakan | Belum ada test khusus API/FE Batch 1; verifikasi end-to-end belum dilakukan |
+| 3. Penyelarasan Stitch Batch 1–6 | ✅ Selesai | 30/30 screen; lihat `stitch-api-alignment-batches.md` |
+| 4. Referensi visual `Mockup/*.html` | ✅ Ada (lokal, gitignored) | 30 file HTML |
+| 5. FE hardcoded Batch 1–6 (Laravel) | ✅ Selesai dikerjakan & diperbaiki (belum di-commit) | 30 halaman pada URL asli per modul; 27 memakai `layouts.app`, 3 varian standalone (lihat bawah) |
+| 6. FE fungsional via API (Batch 1–6) | ⏸️ Ditunda per keputusan | Draft API Batch 1 ter-commit (`f9fd327`) tetapi belum di-route/dites; tidak dipakai mockup ini |
+| 7. Logic bisnis Batch 2–6 | ⏸️ Belum dikerjakan | Per batch/tim, bukan sekaligus |
 
-**Kesimpulan singkat:** fondasi (schema + ORM + mockup Stitch) sudah selesai. Pekerjaan sekarang berhenti di tengah tahap API Batch 1: lapisan controller/request/resource sudah drafted, tetapi belum di-route, belum di-seed, belum dites, dan FE Blade-nya belum dibuat sama sekali.
-
----
-
-## Yang sudah selesai
-
-### 1. Schema & ORM ERD v3
-
-- 34 tabel domain ERD v3 sudah dimigrasikan, ditambah Laravel defaults dan migration constraints terpusat `2026_12_15_000100_add_v3_foreign_keys_and_constraints.php`.
-- Model Eloquent v3 sudah dibuat untuk domain.
-- Deviasi ERD yang belum diperbaiki didokumentasikan di `erd-v3-implementation-gaps.md`.
-- Database lokal (Sail/Postgres) sudah menjalankan migrasi v3, termasuk migration Sanctum `2026_12_15_163927_create_personal_access_tokens_table` (batch 2).
-
-### 2. Stitch — Batch 1–6 selesai (30/30)
-
-Seluruh screen Stitch sudah diselaraskan dengan `api_contract_v1.md` dan diverifikasi lewat `get_screen` + `download_file`:
-
-- Batch 1 — Auth & Platform: Masuk; Pilih Cabang; Pengguna dan Peran; Pengaturan; Log Aktivitas.
-- Batch 2 — Master & Produk.
-- Batch 3 — Stok & Pembelian.
-- Batch 4 — Penjualan, Resep & Struk.
-- Batch 5 — Dashboard & Laporan.
-- Batch 6 — Shell, Shift & Varian.
-
-Catatan: hasil Stitch **tidak** otomatis menjadi Blade Laravel. Sampai update ini dibuat, `resources/views/` belum berisi implementasi Blade dari mockup tersebut.
+**Kesimpulan singkat:** keenam batch sekarang sudah tampil sebagai mockup web Laravel (30 halaman) dengan gambaran mengikuti `Mockup/*.html` dan field kontrak. Versi fungsionalnya (Blade → `/api` → DB) tetap tahap lanjutan.
 
 ---
 
-## Yang sedang dikerjakan — API Batch 1 (baru drafted, belum terhubung)
+## URL asli per grup modul (30 halaman)
 
-File-file API Batch 1 berikut **sudah ditulis di working tree lokal, tetapi belum ter-commit dan belum terhubung ke route**:
+Folder view dikelompokkan per modul (bukan folder batch). Batch berikutnya/maintenance mengikuti grouping yang sama.
 
-### Controller (`app/Http/Controllers/Api/`)
+### `auth/` + `admin/` — Batch 1 (Auth & Platform)
 
-| Controller | Method yang sudah ada |
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/login` | Masuk | `login` | `auth.login` |
+| `/pilih-cabang` | Pilih Cabang | `pilih-cabang` | `auth.branches` |
+| `/pengguna-dan-peran` | Pengguna dan Peran | `pengguna-dan-peran` | `admin.users` |
+| `/pengaturan` | Pengaturan | `pengaturan` | `admin.settings` |
+| `/log-aktivitas` | Log Aktivitas | `log-aktivitas` | `admin.activity-logs` |
+
+### `master/` + `inventory/` + `pembelian/` — Batch 2 (Master & Produk)
+
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/master/produk` | Data Obat | `master.produk` | `master.products` |
+| `/master/produk/baru` | Tambah Obat | `master.produk-baru` | `master.product-form` |
+| `/master/pelanggan/detail` | Detail Pelanggan | `master.pelanggan-detail` | `master.customer-detail` |
+| `/master/produk/import` | Import Data Obat Excel | `master.produk-import` | `master.import-products` |
+| `/inventory/defecta` | Daftar Obat Defecta | `inventory.defecta` | `inventory.defecta` |
+| `/pembelian/purchase-order` | Purchase Order (badge Di luar API v1) | `pembelian.purchase-order` | `pembelian.purchase-orders` |
+
+### `inventory/` + `pembelian/` + `keuangan/` — Batch 3 (Stok & Pembelian)
+
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/pembelian/faktur` | Pembelian & Penerimaan Faktur | `pembelian.faktur` | `pembelian.invoices` |
+| `/inventory/batch` | Stok per Batch & Kartu Stok | `inventory.batch` | `inventory.batches` |
+| `/inventory/opname` | Stok Opname | `inventory.opname` | `inventory.opnames` |
+| `/keuangan/hutang` | Pembayaran Hutang | `keuangan.hutang` | `keuangan.payables` |
+
+### `penjualan/` + `resep/` — Batch 4 (Penjualan, Resep & Struk)
+
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/penjualan/kasir` | Kasir (POS) | `penjualan.kasir` | `penjualan.pos` |
+| `/penjualan/berhasil` | Pembayaran Berhasil & Struk | `penjualan.berhasil` | `penjualan.receipt-success` |
+| `/resep/pelayanan` | Pelayanan Resep | `resep.pelayanan` | `resep.services` |
+| `/penjualan/retur` | Retur Penjualan (badge Di luar API v1) | `penjualan.retur` | `penjualan.returns` |
+
+### `dashboard/` + `keuangan/` + `laporan/` — Batch 5 (Dashboard & Laporan)
+
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/dashboard` | Dashboard Pemilik | `dashboard` | `dashboard.owner` |
+| `/dashboard/mobile` | Dashboard Pemilik (Mobile) — standalone | `dashboard.mobile` | `dashboard.owner-mobile` |
+| `/keuangan/piutang` | Piutang | `keuangan.piutang` | `keuangan.receivables` |
+| `/keuangan/jurnal` | Jurnal Umum (badge Di luar API v1) | `keuangan.jurnal` | `keuangan.journals` |
+| `/laporan/laba-rugi` | Laporan Laba Rugi (badge Di luar API v1) | `laporan.laba-rugi` | `laporan.profit-loss` |
+
+### `dashboard/` + `shift/` + `laporan/` + `admin/` + `master/` varian — Batch 6 (Shell, Shift & Varian)
+
+| URL | Screen | Nama route | View |
+|---|---|---|---|
+| `/dashboard/shell` | Application Shell / indeks mockup | `dashboard.shell` | `dashboard.shell` |
+| `/shift/modal` | Modal Buka & Tutup Shift | `shift.modal` | `shift.modal` |
+| `/laporan/pergantian-shift` | Laporan Pergantian Shift (badge Di luar API v1) | `laporan.pergantian-shift` | `laporan.shift-report` |
+| `/admin/super-admin` | Super Admin Apotek | `admin.super-admin` | `admin.super-admin` |
+| `/master/produk/gelap` | Data Obat Dark Mode — standalone | `master.produk-gelap` | `master.products-dark` |
+| `/master/produk/tablet` | Data Obat Tablet — standalone | `master.produk-tablet` | `master.products-tablet` |
+
+URL lama `/mockup/batch1/*` sudah **tidak ada** (terverifikasi HTTP 404).
+
+## File implementasi
+
+| File / folder | Isi |
 |---|---|
-| `AuthController` | `login`, `logout`, `me` |
-| `TenantController` | `show`, `update` |
-| `BranchController` | `index`, `store`, `show`, `update`, `destroy` |
-| `UserController` | `index`, `store`, `show`, `update`, `destroy` |
-| `RoleController` | `index`, `store`, `show`, `update`, `destroy` |
-| `PermissionController` | `index` |
-| `SettingController` | `index`, `save` |
-| `ActivityLogController` | `index` |
+| `resources/views/layouts/partials/tailwind.blade.php` | CDN Tailwind + konfigurasi tema bersama (warna termasuk palet `dark-*`, font Inter, spacing, ukuran `pos-total`) mengikuti `Mockup/*.html`, + Material Symbols |
+| `resources/views/layouts/guest.blade.php` | Layout split-panel (panel teal kiri + konten kanan) untuk Masuk & Pilih Cabang |
+| `resources/views/layouts/app.blade.php` | Layout aplikasi (sidebar + topbar). Menu utama sekarang menunjuk route asli Batch 1–6; tombol `Tutup Shift` → `/shift/modal`; submenu Pengaturan tetap Batch 1 |
+| `resources/views/auth/` | `login`, `branches` |
+| `resources/views/admin/` | `users`, `settings`, `activity-logs`, `super-admin` |
+| `resources/views/master/` | `products`, `product-form`, `customer-detail`, `import-products`, `products-dark`, `products-tablet` |
+| `resources/views/inventory/` | `defecta`, `batches`, `opnames` |
+| `resources/views/pembelian/` | `purchase-orders`, `invoices` |
+| `resources/views/penjualan/` | `pos`, `receipt-success`, `returns` |
+| `resources/views/resep/` | `services` |
+| `resources/views/keuangan/` | `payables`, `receivables`, `journals` |
+| `resources/views/laporan/` | `profit-loss`, `shift-report` |
+| `resources/views/dashboard/` | `owner`, `owner-mobile`, `shell` |
+| `resources/views/shift/` | `modal` |
+| `routes/web.php` | 30 route `Route::view` per modul (render saja) |
 
-### Pendukung API yang sudah ditulis
+### Cara konversi Batch 2–6 (dan batasannya)
 
-- Form Request: `LoginRequest`, `Store/UpdateBranchRequest`, `Store/UpdateUserRequest`, `Store/UpdateRoleRequest`, `UpdateTenantRequest`, `SaveSettingsRequest`.
-- Resource: `TenantResource`, `BranchResource`, `UserResource`, `RoleResource`, `PermissionResource`, `SettingResource`, `ActivityLogResource`.
-- Middleware: `EnsureActiveUser`, `EnsurePermission`, `ValidateBranchHeader`.
-- `App\Support\ApiResponse` untuk envelope `{ "data": ... }`, pagination `{ "data": [...], "meta": {...} }`, dan error `{ "code": ..., "message": ... }`.
-- `User::hasPermission()` ditambahkan untuk cek izin `modul.aksi`.
-- `bootstrap/app.php` sudah mendaftarkan routing API, alias middleware (`active`, `permission`, `branch`), dan render exception JSON untuk `401 unauthenticated`, `403`-style permission manual, `404 not_found`, dan `422 validation_failed`.
-- Sanctum sudah terpasang: `laravel/sanctum` di `composer.json`/`composer.lock`, `config/sanctum.php`, dan migration token sudah Ran.
+- Folder `Mockup/` hanya referensi visual. Yang disajikan adalah **Blade** di `resources/views/<grup-modul>/`, bukan file `.html`.
+- Untuk 27 halaman normal: isi `<main>` dari mockup-acuan dibungkus `layouts.app` (shell/sidebar/topbar tidak diduplikasi), tautan antar-mockup (`*.html`) diganti `route(...)`, form dibuat dummy (`onsubmit="return false;"`), script interaktif dummy dipindah ke `@push('scripts')`, dan tombol aksi `role="button"` dirapikan (lihat bagian button).
+- Tiga varian dibuat **standalone Blade** (dokumen penuh, tetap `@include` partial Tailwind yang sama) agar maksud tampilannya terjaga: Dashboard Pemilik Mobile (`/dashboard/mobile`), Data Obat Dark Mode (`<html class="dark">`, `/master/produk/gelap`), dan Data Obat Tablet (`/master/produk/tablet`).
+- Konsekuensi yang disadari: halaman Batch 2–6 adalah hasil porting tampilan 1:1 dari mockup yang field-nya sudah diselaraskan ke kontrak, bukan penulisan ulang per-field seperti Batch 1. Bila nanti wiring fungsional dikerjakan, tiap halaman tetap perlu dipecah menjadi komponen Blade (tabel/form/drawer) sesuai kebutuhan API-nya.
+- **Field kontrak di kotak bawah (semua halaman):** paragraf anotasi kontrak yang semula tersebar di badan mockup (mis. “Field kontrak v1 — …” di bawah judul, catatan token di banner POS) dipindah ke satu kotak **“Field Kontrak API”** di paling bawah tiap halaman, berisi endpoint + daftar field halaman itu. Tujuannya agar teks teknis tidak mengganggu/menutupi mockup (kasus nyata: POS, di mana token seperti `product_unit_id`, `is_pkp / vat_rate_pct`, dan catatan FEFO berulang menumpuk di tabel keranjang). Khusus POS, token kontrak pada label ikut dibersihkan (“Nama Obat”, “PPN”) dan wrapper grid 12 kolom dari `<main>` mockup dipulihkan agar kolom keranjang/pembayaran tidak bertumpuk. Label field yang memang merupakan UI (header tabel, label form) tetap seperti di mockup.
+- **Tautan self-route dinetralkan:** tautan `<a href="...halaman-itu-sendiri...">` (tab, stepper, tombol “buka modal”, chip aksi) pada mockup aslinya me-reload halaman yang sama tanpa `preventDefault` — contohnya tab **Umur Hutang** di `/keuangan/hutang` yang “kembali” ke tab Pembayaran Hutang karena halaman ter-reload ke tab awal. Di Blade, semua tautan self-route diubah menjadi dummy `href="#" onclick="return false;"` sehingga handler tab/modal dummy berjalan tanpa navigasi. Tautan ke halaman lain tetap memakai `route(...)`.
 
-### Catatan draft di luar Batch 1
+## Isi per batch (field kontrak yang tampil)
 
-Ada draft `Store/UpdatePaymentMethodRequest` dan `PaymentMethodResource`, tetapi **belum ada** `PaymentMethodController` dan belum ada route-nya. Ini bukan bagian dari penyelesaian FE Batch 1 saat ini; perlu diputuskan nanti saat mengerjakan master data/payment methods.
+Checklist lengkap ada di `stitch-api-alignment-batches.md`.
 
----
+- **Batch 1** — Login `tenant_code*`, `email*`, `password*`, `device_name`; Pilih Cabang `code`, `license_number`, `pharmacist_in_charge_id`, `is_main` + konteks `X-Branch-Id`; Pengguna `branch_id*`, `role_id*`, `pharmacist_id`, `name*`, `email*`, `is_active`, `password`, Peran `permission_ids` (`modul.aksi`); Pengaturan `name*`, `npwp`, `is_pkp`, `vat_rate_pct`, `costing_method`, `sales.block_below_cost`, `stock.expiry_alert_days`, `receipt.*`, metode pembayaran `code*`, `name*`, `method_type`, `fee_pct`; Log `user_id`, `event`, `subject_type`, `subject_id`, `from`, `to`, `logged_at`, `old_values`, `new_values`.
+- **Batch 2** — Produk: filter `q`, `product_category_id`, `product_group_id`, `is_active`, `below_min`; form `code*`, `name*`, `generic_name`, `product_group_id*`, `base_unit_id*`, `product_type`, `rack_location`, `min_stock_base`, `is_taxable`, `is_active`, `units[]` (`unit_id`, `conversion_to_base`, `barcode`, `is_default_sale`, `is_default_purchase`, `prices[].price_level_id`/`price`); Pelanggan `code`, `name`, `price_level_id`, `phone`, `birth_date`, `allergy_notes` + riwayat penjualan; Import Excel, Defecta (`below_min`), Purchase Order berbadge Di luar API v1.
+- **Batch 3** — Pembelian `supplier_id*`, `warehouse_id*`, `supplier_invoice_number`, `invoice_date*`, `received_date`, `due_date`, `discount_amount`, `items[]` (`product_unit_id`, `qty`, `batch_number`, `expiry_date`, `unit_price`, `discount_pct`), status `pending|posted|void`, `payment_status`, aksi post/void + `reason`; Stok `GET /stock/batches` + kartu stok (`qty_change`, `balance_after`, `ref`); Opname `warehouse_id*`, `opname_date*`, `product_ids`, item `stock_batch_id`, `qty_physical`, status `draft|counting|approved|canceled`; Hutang `SupplierPaymentInput` + `PayableRow` (`outstanding_amount`, `days_overdue`).
+- **Batch 4** — POS: pencarian lookup (`q`, `barcode`, `price_level_id`, `warehouse_id`, respons `stock_available_base`, `nearest_expiry_date`, `matched_product_unit_id`), `SaleCheckoutInput` (`sale_type*`, `customer_id`, `prescription_id`, `price_level_id`, `warehouse_id`, `discount_amount`, `service_amount`, `items[]` tanpa `stock_batch_id`, `payments[]`), hasil `rounding_amount`, `change_amount`, `payment_status`, `cogs_amount`; Struk `Receipt` (`sale`, `branch`, `pharmacist_name`, `receipt_settings`); Resep `prescription_number`, `prescription_date*`, `doctor_id*`, `customer_id*`, `pharmacist_id*`, `source`, status `open|dispensed|canceled`; Retur berbadge Di luar API v1 (di v3 koreksi lewat `void`).
+- **Batch 5** — Laporan sesuai endpoint: top-selling (`from*`, `to*`, `limit`, `order_by`, `product_category_id`), slow-moving (`max_qty_sold`), expiring (`within_days`, `include_expired`), below-cost (`from*`, `to*`); piutang dari penjualan `posted`; metrik berbadge Di luar API v1 ditandai apa adanya (termasuk Jurnal Umum dan Laba Rugi).
+- **Batch 6** — Shell mengikuti seksi kontrak (Auth, Platform, Master Data, Produk dan Harga, Stok, Pembelian, Penjualan, Resep, Laporan); Modal Buka/Tutup Shift dan Laporan Pergantian Shift berbadge Di luar API v1; Super Admin sebagai tampilan platform; varian mobile/dark/tablet mewarisi field dan badge yang sama.
 
-## Yang belum dikerjakan / belum terhubung
+## Audit halaman vs `api_contract_v1.md` dan ERD v3
 
-### 1. Route API Batch 1 belum dipasang
+Tidak semua halaman mockup seharusnya ada sebagai fitur di kontrak v1/ERD v3 Tahap 1. Daftar berikut adalah hasil audit per halaman terhadap endpoint di `api_contract_v1.md` dan tabel di `erd_sia_v3.md` (§0.2 “Tabel di luar 7 fitur” dan §8 “Peta Tabel Tambahan”). Halaman pada kelompok A dipertahankan sebagai **mockup referensi** (supaya pertimbangan desainnya tidak hilang), tetapi **jangan dibangun sebagai fitur v1** — bila kelak dibutuhkan, ia masuk sebagai tabel/endpoint tambahan baru sesuai peta ERD v3 §8, bukan sebagai perubahan diam-diam pada kontrak.
 
-`routes/api.php` masih berisi route default hasil `install:api`:
+### A. Di luar API v1 dan tidak ada di ERD v3 Tahap 1 (9 halaman penuh)
 
-```php
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-```
+| Halaman | URL | Di `api_contract_v1.md`? | Di ERD v3 Tahap 1? | Keterangan |
+|---|---|---|---|---|
+| Purchase Order | `/pembelian/purchase-order` | ❌ Tidak ada endpoint PO | ❌ `purchase_orders`, `purchase_order_items` dikeluarkan (§0.2); `purchases.purchase_order_id` dihapus | Di v1 pembelian langsung `POST /purchases` (`pending` → `posted`); PO tercatat sebagai tabel tambahan nanti (§8) |
+| Import Data Obat Excel | `/master/produk/import` | ❌ Tidak ada endpoint impor | ❌ `import_batches` dikeluarkan (§0.2) | Impor Excel menyusul sebagai tabel tambahan (§8); alur di mockup belum punya kontrak field |
+| Retur Penjualan | `/penjualan/retur` | ❌ Tidak ada endpoint retur | ❌ `sale_returns`, `sale_return_items` dikeluarkan (§0.2) | Mekanisme v1/v3: `POST /sales/{id}/void` + `reason` (movement lawan `sale_return_in`); retur sebagian menyusul (§8) |
+| Piutang | `/keuangan/piutang` | ❌ Tidak ada endpoint piutang pelanggan | ❌ `receivables`, `receivable_payments` = tabel tambahan fase keuangan (§8) | v1 hanya punya hutang supplier (`GET /payables`); piutang tidak diturunkan diam-diam dari penjualan |
+| Jurnal Umum | `/keuangan/jurnal` | ❌ Tidak ada endpoint jurnal | ❌ `accounts`, `journals`, `journal_lines`, `accounting_mappings`, `fiscal_periods` = fase keuangan (§8) | Jurnal fase 2 memakai `ref_type + ref_id` ke `sales`/`purchases`; tidak ada `journals` di Tahap 1 |
+| Laporan Laba Rugi | `/laporan/laba-rugi` | ❌ Tidak ada endpoint laba rugi | ❌ Membutuhkan akuntansi fase 2 di atas | Laporan v1 hanya: top-selling, slow-moving, expiring-batches, below-cost-sales |
+| Modal Buka/Tutup Shift | `/shift/modal` | ❌ Tidak ada endpoint shift | ❌ `shifts` dikeluarkan (§0.2); `sales.shift_id` dihapus | Kasir di v3 = `sales.created_by`; shift = tabel tambahan nanti (§8) |
+| Laporan Pergantian Shift | `/laporan/pergantian-shift` | ❌ Tidak ada endpoint pergantian shift | ❌ Bergantung pada `shifts` yang dikeluarkan | Tidak ada sumber data shift di kontrak v1 |
+| Super Admin | `/admin/super-admin` | ❌ Tidak ada endpoint super admin platform | ❌ `platform_admins` dikeluarkan (§0.2) | Super admin dibuat lewat seeder/artisan; kembali bersama modul SaaS `plans`/`subscriptions` (§8). Izin operasional tetap per-tenant (`roles`/`permissions`) |
 
-Verifikasi terakhir dengan `php artisan route:list --path=api` menunjukkan hanya **1 route** (`GET api/user`). Artinya semua controller Batch 1 di atas **belum bisa dipanggil** dari frontend.
+### B. Halaman sesuai kontrak, tetapi sebagian isinya di luar v1/ERD v3 (6 halaman)
 
-Endpoint Batch 1 yang masih harus dipasang ke `routes/api.php`:
+| Halaman | URL | Bagian di luar v1/ERD v3 |
+|---|---|---|
+| Dashboard Pemilik | `/dashboard` | Metrik yang bukan berasal dari `GET /sales`, `GET /products?below_min=true`, `GET /reports/top-selling-products`, `GET /stock/batches` — pada mockup sudah berbadge “Di luar API v1” |
+| Dashboard Pemilik (Mobile) | `/dashboard/mobile` | Sama seperti Dashboard Pemilik (varian tampilan mobile dari halaman yang sama) |
+| Pembayaran Hutang | `/keuangan/hutang` | Panel/tab **Umur Hutang** (analisis aging + grafik): halaman hutangnya sendiri sesuai (`GET /payables`, `POST /supplier-payments`), analisis umurnya berbadge Di luar API v1. Catatan: `days_overdue` per faktur memang ada di `PayableRow`, tetapi pengelompokan umur/grafiknya bukan endpoint |
+| Detail Pelanggan | `/master/pelanggan/detail` | Tab **Poin** (membership): `members`, `member_levels`, `point_transactions` adalah tabel tambahan (§8), bukan Tahap 1. Profil + riwayat penjualan sesuai kontrak |
+| Pengaturan | `/pengaturan` | Panel **Penomoran Dokumen**: tidak ada endpoint/format dokumen di kontrak v1 (sudah berlabel “Di luar API v1” di mockup) |
+| Log Aktivitas | `/log-aktivitas` | **Alamat IP**: tidak ada field IP di `ActivityLog` (sudah dicatat di mockup). Selain itu sesuai (`subject_type=product_prices` untuk riwayat harga — `price_histories` memang dihapus di ERD v3 §0.1 dan diganti `activity_logs`) |
 
-- `POST /auth/login`
-- `POST /auth/logout`
-- `GET /auth/me`
-- `GET /tenant`, `PUT /tenant`
-- `GET/POST /branches`, `GET/PUT/DELETE /branches/{id}`
-- `GET/POST /users`, `GET/PUT/DELETE /users/{id}`
-- `GET/POST /roles`, `GET/PUT/DELETE /roles/{id}`
-- `GET /permissions`
-- `GET/PUT /settings`
-- `GET /activity-logs`
+### C. Varian/shell — bukan fitur baru (3 halaman)
 
-Setiap endpoint terproteksi harus memakai `auth:sanctum` + middleware aktif + `permission:<modul.aksi>` sesuai `api_contract_v1.md`.
+| Halaman | URL | Status |
+|---|---|---|
+| Application Shell | `/dashboard/shell` | Indeks/shell navigasi mockup yang menautkan semua halaman; bukan endpoint/fitur |
+| Data Obat Dark Mode | `/master/produk/gelap` | Varian tampilan (dark) dari Data Obat yang sesuai kontrak |
+| Data Obat Tablet | `/master/produk/tablet` | Varian tampilan (tablet 1024px) dari Data Obat yang sesuai kontrak |
 
-### 2. Sanctum belum benar-benar bisa dipakai login
+### D. Sesuai `api_contract_v1.md` dan ERD v3 Tahap 1 (12 halaman)
 
-- `AuthController@login` sudah memanggil `$user->createToken(...)`.
-- Namun `App\Models\User` **belum** memakai trait `Laravel\Sanctum\HasApiTokens`, sehingga pembuatan token berpotensi error saat runtime.
-- Ini harus diperbaiki sebelum login dites.
+`/login`, `/pilih-cabang`, `/pengguna-dan-peran`, `/master/produk`, `/master/produk/baru`, `/inventory/defecta` (turunan `below_min`/`is_below_min` — tidak memerlukan tabel `defectas` yang di §8 tercatat sebagai tambahan opsional), `/pembelian/faktur`, `/inventory/batch`, `/inventory/opname`, `/penjualan/kasir`, `/penjualan/berhasil`, `/resep/pelayanan`.
 
-### 3. Seed & factory belum siap untuk data v3
+Rekap: **9 halaman penuh di luar v1/ERD v3 (A) + 6 halaman sebagian di luar (B) + 3 varian/shell (C) + 12 halaman sesuai (D) = 30 halaman.** Kolom turunan di kontrak (mis. `payment_status` pembelian/penjualan, `is_below_min`, `days_overdue`) memang dihitung server dan **bukan** kolom/tabel tambahan — itu sesuai desain ERD v3 §0.3, bukan penyimpangan.
 
-- `DatabaseSeeder` masih default Laravel: membuat `test@example.com` lewat `UserFactory`.
-- `UserFactory` masih default dan belum mengisi field v3 (`tenant_id`, `branch_id`, `role_id`, `pharmacist_id`, `is_active`).
-- Database saat ini masih kosong untuk data aplikasi: `tenants=0`, `branches=0`, `users=0`, `roles=0`, `permissions=0`, `personal_access_tokens=0`.
+## Perbaikan kerapian button & navbar atas
 
-Akibatnya login end-to-end belum bisa dites. Perlu seed data awal minimal: permissions sesuai kontrak, satu tenant, branch utama, role sistem/admin beserta permissions-nya, dan satu user login.
+Contoh masalah di referensi `Mockup/kasir-pos.html`: CTA `Checkout (POST /sales/checkout)` dan tombol `Tutup Shift` adalah `<a>` inline dengan tinggi tetap (`h-14`/`h-9`) tetapi **tanpa** `inline-flex items-center justify-center`, sehingga teks tidak benar-benar di tengah/rapi.
 
-### 4. Frontend Blade Batch 1 belum dibuat
+Pola perbaikan itu diterapkan di seluruh mockup:
 
-Screen Batch 1 berikut **belum ada** sebagai Blade Laravel:
+- Semua CTA/button penting memakai `inline-flex items-center justify-center` dengan tinggi seragam — termasuk CTA login, CTA pilih cabang, tombol drawer “Simpan User”, tombol simpan pengaturan, dan **CTA Checkout POS** (`/penjualan/kasir`) yang kini ter-center. Teks selalu tepat di tengah.
+- Konversi Batch 2–6 menambahkan centering yang sama ke setiap `<a>`/`<button role="button">` yang belum flex (terverifikasi pada hasil render POS).
+- Topbar aplikasi: semua item kanan sejajar tengah (`items-center`) dengan tinggi seragam `h-9` — badge `Shift Buka`, tombol **`Tutup Shift`** (sekarang ke `/shift/modal`), tombol notifikasi, pemisah, label `Cabang Pusat`, dan avatar `RK`. Cluster dapat membungkus rapi ke baris berikut pada layar sempit (`flex-wrap`).
+- Toggle password pada `/login` memakai `<button type="button">` (bukan `<a>` yang ikut navigasi).
+- Tab/submenu memakai `<button>` dengan lebar area klik penuh; panel berganti hanya untuk tampilan (tanpa logic bisnis).
 
-- Masuk (login)
-- Pilih Cabang
-- Pengguna dan Peran
-- Pengaturan
-- Log Aktivitas
+## Tailwind CDN (sekarang) vs Vite (produksi): dampak + dan −
 
-Kondisi saat ini:
+**Posisi saat ini:** semua halaman memakai Tailwind **via CDN** — `<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">` plus config tema di browser, di-include dari `resources/views/layouts/partials/tailwind.blade.php`. Font Inter (Google Fonts) dan Material Symbols juga dari CDN. Belum ada build Vite (`npm run build`) untuk halaman-halaman ini.
 
-- `resources/views/` hanya berisi `welcome.blade.php`.
-- `routes/web.php` masih hanya route `/` ke `welcome`.
-- Belum ada pemanggilan `fetch()` ke `/api/...`, penyimpanan Bearer token, header `X-Branch-Id`, atau alur pilih cabang di Blade.
+Konteksnya bukan “Tailwind vs Bootstrap”: markup Blade yang sudah ada adalah kelas-kelas Tailwind. Pertanyaannya murni **CDN (runtime di browser) vs Vite (build di server/Sail)**. Keduanya menghasilkan tampilan yang sama; yang berbeda adalah cara CSS dibuat dan dikirim.
 
-### 5. Test & verifikasi Batch 1 belum dilakukan
+| Aspek | Tailwind CDN (sekarang) | Tailwind + Vite (produksi) |
+|---|---|---|
+| Cara kerja | Browser mengunduh JS generator Tailwind, lalu men-generate CSS dari kelas yang ditemukan di DOM saat halaman dimuat | CSS di-generate sekali saat build; hanya utility yang benar-benar dipakai yang masuk file, lalu di-cache browser |
+| (+) Kelebihan | **Tanpa build sama sekali**: tidak butuh Node/npm, tidak ada lockfile/langkah deploy. Cocok untuk mockup internal dan untuk kondisi repo ini (host tanpa Node; Node hanya ada di Sail). Perubahan tema cukup edit config di partial, langsung tampil. 1:1 dengan referensi `Mockup/*.html` | Halaman **lebih ringan dan lebih cepat** (terutama di jaringan/PC kasir yang lemah): CSS hasil build umumnya jauh lebih kecil daripada membayar generator JS di setiap kunjungan, tidak ada kedipan tanpa style (FOUC), file bernama-hash bisa di-cache lama. Standar Laravel; mendukung `@apply`, komponen CSS, dan JS per-halaman |
+| (−) Kekurangan | **Lebih berat & lambat**: setiap kunjungan memuat dan menjalankan generator JS; berpotensi FOUC (halaman tampil tanpa style sebentar). Tidak ada purge server-side/minifikasi/cache-busting terkelola. Config tema diekspos utuh ke client. CSP ketat bisa terganggu oleh script inline | Butuh **langkah build**: `npm install` + `npm run build` (di repo ini hanya bisa di Sail, karena host tidak punya Node/npm), lockfile harus dirawat, dan build harus masuk alur deploy/CI |
+| Ketergantungan eksternal | **Wajib internet**: CDN Tailwind, Google Fonts, dan Material Symbols. Di apotek/intranet tanpa internet, halaman kehilangan style/font/ikon | Setelah build, aset adalah file lokal di server: tetap tampil offline di jaringan lokal. Font/ikon pun bisa di-self-host saat migrasi |
 
-- Belum ada test khusus untuk API/FE Batch 1 (auth, branch, user, role, settings, activity logs).
-- Belum ada bukti verifikasi end-to-end: login → pilih cabang → CRUD user/role → settings → activity log.
-- Perubahan API saat ini masih berstatus lokal: `composer.json`, `composer.lock`, dan `bootstrap/app.php` modified; controller/request/resource/middleware/support/`routes/api.php`/`config/sanctum.php`/migration token/`stitch-api-alignment-batches.md` masih untracked.
+**Kesimpulan/aturan pakai:**
 
----
+1. **Fase mockup (sekarang): tetap CDN.** Tujuannya kecepatan iterasi tampilan dan nol setup build. Ini pilihan yang disengaja untuk Batch 1–6, bukan kelalaian.
+2. **Sebelum production/fungsional: migrasi ke Vite.** Kabar baiknya migrasi ini murah karena kelas Tailwind-nya sama: pindahkan `tailwind.config` dari partial ke konfigurasi build (`vite.config.js`/`tailwind.config.js` + CSS entry), ganti include CDN dengan `@vite(...)` di layout, lalu `npm run build` di Sail. Blade per halaman nyaris tidak berubah.
+3. Jangan menilai CDN dari “berat/ringan” tampilan: CDN **tidak** lebih ringan — justru Vite-lah yang lebih ringan di sisi pengguna akhir. CDN hanya lebih ringan di sisi *setup*.
 
-## Langkah berikutnya (urutan yang disarankan)
+## Verifikasi yang sudah dilakukan
 
-1. **Perbaiki Sanctum di model `User`** — tambahkan `HasApiTokens`, lalu jalankan Pint/syntax check.
-2. **Pasang `routes/api.php` Batch 1** sesuai `api_contract_v1.md`, lengkap dengan `auth:sanctum`, `active`, dan permission per endpoint.
-3. **Buat seed/factory v3 minimal** — permissions, tenant demo, branch utama, role admin/sistem, dan user login; jalankan di Sail (`migrate` bila perlu + `db:seed`).
-4. **Buat Blade FE Batch 1** — login, pilih cabang, pengguna/peran, pengaturan, log aktivitas. `routes/web.php` hanya untuk render halaman; semua data/aksi lewat `/api` dengan Bearer token dan `X-Branch-Id` setelah cabang dipilih.
-5. **Tambahkan test feature Batch 1** — login sukses/gagal, `me`, CRUD branch/user/role, settings upsert, filter activity logs, permission ditolak (`403`), dan isolasi tenant (`404` lintas tenant).
-6. **Verifikasi & commit** — `route:list --path=api`, test terkait, dan `vendor/bin/pint --dirty --format agent`, lalu commit API + FE Batch 1.
+- `php -l routes/web.php` — tidak ada error syntax.
+- `php artisan route:list` (di Sail) — 30 route mockup terdaftar (`login` … `master.produk-tablet`), di luar route default Laravel/Sanctum.
+- `php artisan view:cache` (di Sail) — Blade templates cached successfully (kemudian dibersihkan lagi dengan `view:clear`).
+- `curl` ke **seluruh 30 URL** di `http://127.0.0.1:8081` — semuanya **HTTP 200**, tanpa pengecualian. Sampel token kontrak terverifikasi pada hasil render: `POST /sales/checkout` (`/penjualan/kasir`), `conversion_to_base` (`/master/produk/baru`), `supplier_invoice_number` (`/pembelian/faktur`), `qty_physical` (`/inventory/opname`), `outstanding_amount` (`/keuangan/hutang`), badge `Di luar API v1` (mis. `/dashboard/shell`, `/laporan/laba-rugi`). URL lama `/mockup/batch1/login` — **HTTP 404**.
+- Grep atas `resources/views/auth|admin|master|inventory|pembelian|penjualan|resep|keuangan|laporan|dashboard|shift|layouts` — **tidak ada** `fetch(`, `XMLHttpRequest`, `/api/`, maupun sisa `href="*.html"` (membuktikan tidak ada pemanggilan API dan tidak ada halaman `.html` yang disajikan).
+- Perbaikan sesi ini (tab self-link + kotak kontrak bawah): `curl` ulang ke-30 URL — semuanya **HTTP 200** dan hasil render tiap halaman memuat kotak “Field Kontrak API” tepat satu; tidak ada lagi `href="{{ route(<halaman-itu-sendiri>) }}"` pada view mana pun (terverifikasi via grep); di `/keuangan/hutang` tab `tab-umur` sekarang `href="#"` sehingga panel Umur Hutang tampil tanpa reload ke tab Pembayaran Hutang; di `/penjualan/kasir` teks “FEFO otomatis …” tidak lagi muncul di tabel keranjang dan `product_unit_id` hanya tersisa di kotak bawah. Sempat muncul HTTP 500 (`ParseError`) pada 3 halaman wrapper (POS, struk berhasil, modal shift) akibat komentar Blade terpotong saat penyisipan wrapper — sudah diperbaiki dan terverifikasi HTTP 200 kembali. Hasil akhir sesi: 30/30 HTTP 200. Sesi lanjutan: kotak biru kosong bekas pembungkus paragraf anotasi kontrak (`border-info bg-info-soft`, 16 titik di 16 file) dihapus sepenuhnya — teksnya sudah berada di kotak “Field Kontrak API” bawah tiap halaman (khusus `/dashboard/shell`, teks navigasinya ikut dipindah ke kotak bawah). Verifikasi ulang: 30/30 HTTP 200 dan grep `border-info` pada hasil render = 0 (chip status biru `bg-info-soft` yang merupakan UI asli, mis. badge status, tidak disentuh).
+- `vendor/bin/pint --dirty --format agent` — `passed`.
 
----
+## Fondasi & draft sebelumnya (tidak diubah sesi ini)
 
-## Status akhir saat dokumen ini dibuat
+- ERD v3 schema + ORM sudah ter-commit; Stitch Batch 1–6 selesai (30/30).
+- Draft API Batch 1 pada commit `f9fd327` tetap **ditunda**: `routes/api.php` masih default `GET /user`, `User` belum memakai `HasApiTokens`, belum ada seed data v3. Draft tersebut tidak dipakai oleh mockup hardcoded ini.
 
-- **Selesai:** ERD v3 schema, ORM, dan seluruh mockup Stitch Batch 1–6 (30/30).
-- **Berhenti di:** API Batch 1 sudah drafted (controller/request/resource/middleware/support) tetapi **belum di-route, belum di-seed, belum dites**.
-- **Belum mulai:** implementasi Blade FE Batch 1 di Laravel.
-- **Blocker terdekat:** `HasApiTokens` belum dipasang di `User`, `routes/api.php` masih default, dan database belum punya data seed untuk login.
+## Yang sengaja belum dikerjakan
+
+1. **Wiring fungsional semua batch** (endpoint `/api`, Sanctum token, seed, Blade memanggil API) — tahap lanjutan per modul/tim.
+2. **Test khusus fungsional** (isolasi tenant, permission `403`, dsb.).
+3. **Migrasi Tailwind CDN → Vite** dan self-host font/ikon — wajib sebelum production (lihat bagian CDN vs Vite).
+4. **Logic bisnis Batch 2–6** — tahap terpisah per batch/tim.
+
+## Langkah berikutnya (disarankan)
+
+1. Review tampilan ke-30 URL terhadap `Mockup/*.html`; sesuaikan label/layout bila perlu (tetap hardcoded).
+2. Commit perubahan mockup ini (`routes/web.php`, `resources/views/layouts|auth|admin|master|inventory|pembelian|penjualan|resep|keuangan|laporan|dashboard|shift/`, dokumen ini). Folder `Mockup/` tetap lokal (gitignored).
+3. Putuskan urutan naik-fungsional per modul (mis. mulai dari POS + stok, atau dari Master & Produk) — saat itulah migrasi CDN → Vite dilakukan, sekali untuk semua halaman.
+4. Untuk 9 halaman kelompok A pada bagian audit: pertahankan sebagai mockup referensi saja; jangan dibangun sebagai fitur v1 kecuali diputuskan menambah tabel/endpoint baru mengikuti peta ERD v3 §8.
+
+## Status akhir saat dokumen ini diperbarui
+
+- **Selesai:** ERD v3 schema + ORM, Stitch Batch 1–6 (30/30), referensi `Mockup/*.html` (lokal), dan **FE hardcoded Batch 1–6 di Laravel** — 30 halaman pada URL asli per grup modul mengikuti gambaran Mockup dengan field kontrak, tombol CTA/navbar rapi dan centered (termasuk Checkout POS dan `Tutup Shift`).
+- **Dipakai sekarang:** Tailwind **CDN** (tanpa Vite) — disengaja untuk fase mockup; dampak +/− dan rencana migrasi ke Vite tertulis di bagian “Tailwind CDN (sekarang) vs Vite (produksi)”.
+- **Ditunda (bukan blocker mockup):** FE fungsional via API/DB, migrasi Vite, dan seluruh logic bisnis — dikerjakan kemudian per modul/tim.
