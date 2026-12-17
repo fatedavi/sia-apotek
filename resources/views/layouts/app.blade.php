@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SIA Apotek') — SIA Apotek</title>
+    <script>(function(){try{var t=localStorage.getItem('sia-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('layouts.partials.tailwind')
 </head>
@@ -39,8 +40,8 @@
                     $navLaporan    = request()->routeIs(['laporan.*']);
                     $navPengaturan = request()->routeIs(['pengaturan', 'pengguna-dan-peran', 'log-aktivitas']);
                     $navItemBase   = 'flex items-center gap-3 px-3 py-2 rounded border-l-[3px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring';
-                    $navItemActive = 'bg-gradient-to-r from-primary-dark to-primary-deep text-white border-l-primary-deep font-label text-label-lg shadow-[0_1px_2px_rgba(15,23,42,0.14)] active:from-primary-deep active:to-primary-deep active:text-white';
-                    $navItemIdle   = 'text-neutral-600 font-body text-body-md border-l-transparent hover:bg-primary/10 hover:text-primary-dark active:bg-primary-dark active:text-white';
+                    $navItemActive = 'bg-gradient-to-r from-primary-dark to-primary-deep dark:from-teal-700 dark:to-teal-900 text-white border-l-primary-deep font-label text-label-lg shadow-[0_1px_2px_rgba(15,23,42,0.14)] active:from-primary-deep active:to-primary-deep active:text-white';
+                    $navItemIdle   = 'text-neutral-600 font-body text-body-md border-l-transparent hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white';
                 @endphp
                 <a href="{{ route('dashboard') }}" {!! $navDashboard ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navDashboard ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
                 <a href="{{ route('penjualan.kasir') }}" {!! $navPenjualan ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navPenjualan ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span><span>Penjualan</span></a>
@@ -56,9 +57,9 @@
                 </a>
                 @if ($navPengaturan)
                 <div class="pl-8 pr-2 py-1 flex flex-col gap-1">
-                    <a href="{{ route('pengaturan') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('pengaturan') ? 'bg-primary/15 text-primary-dark font-label' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark active:bg-primary-dark active:text-white' }} font-body text-body-sm">Identitas Apotek</a>
-                    <a href="{{ route('pengguna-dan-peran') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('pengguna-dan-peran') ? 'bg-primary/15 text-primary-dark font-label' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark active:bg-primary-dark active:text-white' }} font-body text-body-sm">Pengguna dan Peran</a>
-                    <a href="{{ route('log-aktivitas') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('log-aktivitas') ? 'bg-primary/15 text-primary-dark font-label' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark active:bg-primary-dark active:text-white' }} font-body text-body-sm">Log Aktivitas</a>
+                    <a href="{{ route('pengaturan') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('pengaturan') ? 'bg-primary/15 text-primary-dark font-label dark:text-primary-ring' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white' }} font-body text-body-sm">Identitas Apotek</a>
+                    <a href="{{ route('pengguna-dan-peran') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('pengguna-dan-peran') ? 'bg-primary/15 text-primary-dark font-label dark:text-primary-ring' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white' }} font-body text-body-sm">Pengguna dan Peran</a>
+                    <a href="{{ route('log-aktivitas') }}" class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ request()->routeIs('log-aktivitas') ? 'bg-primary/15 text-primary-dark font-label dark:text-primary-ring' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white' }} font-body text-body-sm">Log Aktivitas</a>
                 </div>
                 @endif
             </nav>
@@ -89,6 +90,10 @@
                     <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
                 </a>
                 
+                <button type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" class="w-9 h-9 inline-flex items-center justify-center rounded text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors">
+                    <span class="dark:hidden"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span></span>
+                    <span class="hidden dark:block"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span></span>
+                </button>
                 <div class="h-5 w-px bg-outline" aria-hidden="true"></div>
                 <span class="hidden md:inline font-label text-label-sm text-neutral-900">Cabang Pusat</span>
                 <div class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-sm shrink-0">RK</div>
@@ -101,5 +106,6 @@
     </div>
 </div>
 @stack('scripts')
+<script>(function(){function sync(){var d=document.documentElement.classList.contains('dark');document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}document.addEventListener('click',function(e){var t=e.target;var b=t&&typeof t.closest==='function'?t.closest('[data-theme-toggle]'):null;if(!b)return;var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('sia-theme',d?'dark':'light');}catch(err){}sync();});sync();})();</script>
 </body>
 </html>

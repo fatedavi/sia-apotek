@@ -152,6 +152,53 @@
     --text-pos-total-mobile--font-weight: 700;
 }
 
+/*
+ * Dark mode: Tailwind v4 utility warna di project ini mereferensikan
+ * var(--color-*), jadi cukup definisi-ulang variabel token saat html.dark.
+ * Nilai soft memakai token --color-dark-* yang sudah ada (konsisten dgn
+ * mockup Mode Gelap). --color-primary-dark diterangkan khusus dark agar
+ * teks `text-primary-dark` (dipakai luas) tetap terbaca di permukaan gelap;
+ * permukaan gradient hijau (guest/sidebar aktif) memakai stop statis
+ * dark:from-teal-700 dark:to-teal-900 supaya teks putih tetap kontras.
+ * Jangan override --color-primary (tombol solid tetap).
+ */
+:root {
+    color-scheme: light;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --color-background: #0B1220;
+    --color-on-background: #E5E7EB;
+    --color-surface: #111827;
+    --color-on-surface: #E5E7EB;
+    --color-surface-variant: #1F2937;
+    --color-on-surface-variant: #94A3B8;
+
+    --color-neutral-900: #F8FAFC;
+    --color-neutral-600: #CBD5E1;
+    --color-neutral-400: #94A3B8;
+    --color-neutral-300: #64748B;
+    --color-outline: #334155;
+
+    --color-on-primary: #FFFFFF;
+    --color-primary-dark: #2DD4BF;
+    --color-primary-soft: #134E4A;
+    --color-on-primary-soft: #99F6E4;
+
+    --color-success-soft: #14532D;
+    --color-on-success-soft: #BBF7D0;
+    --color-warning-soft: #451A03;
+    --color-on-warning-soft: #FDE68A;
+    --color-danger-soft: #450A0A;
+    --color-on-danger-soft: #FECACA;
+    --color-info-soft: #172554;
+    --color-on-info-soft: #BFDBFE;
+    --color-controlled-soft: #2E1065;
+    --color-on-controlled-soft: #DDD6FE;
+}
+
 /* Material Symbols: jaga ikon tetap kotak 1em agar tidak meluber (dipakai semua halaman mockup) */
 .material-symbols-outlined,
 .material-symbols-rounded,
@@ -173,6 +220,24 @@
 @layer base {
   *, ::before, ::after, ::backdrop {
     border-color: var(--color-outline);
+  }
+
+  /*
+   * @tailwindcss/forms memberi background #fff pada field tanpa class bg;
+   * di dark mode teks ikut terang sehingga field putih-di-atas-putih.
+   * Paksa field mengikuti token surface/teks saat .dark (utility eksplisit
+   * di element tetap menang karena utilities layer di atas base layer).
+   */
+  .dark input:not([type='checkbox']):not([type='radio']),
+  .dark select,
+  .dark textarea {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    border-color: var(--color-outline);
+  }
+  .dark option {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
   }
 }
 html, body { overflow-x: hidden; }

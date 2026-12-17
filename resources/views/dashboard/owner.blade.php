@@ -110,20 +110,20 @@
             <div class="w-full">
               <svg viewBox="0 0 720 240" class="w-full h-56 overflow-visible" role="img" aria-label="Grafik tren penjualan 30 hari terakhir">
                 <!-- Y-axis gridlines & labels -->
-                <line x1="64" y1="20" x2="700" y2="20" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
-                <text x="56" y="24" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">25 jt</text>
+                <line x1="64" y1="20" x2="700" y2="20" class="stroke-outline" stroke-dasharray="4 4"></line>
+                <text x="56" y="24" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">25 jt</text>
 
-                <line x1="64" y1="70" x2="700" y2="70" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
-                <text x="56" y="74" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">20 jt</text>
+                <line x1="64" y1="70" x2="700" y2="70" class="stroke-outline" stroke-dasharray="4 4"></line>
+                <text x="56" y="74" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">20 jt</text>
 
-                <line x1="64" y1="120" x2="700" y2="120" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
-                <text x="56" y="124" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">15 jt</text>
+                <line x1="64" y1="120" x2="700" y2="120" class="stroke-outline" stroke-dasharray="4 4"></line>
+                <text x="56" y="124" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">15 jt</text>
 
-                <line x1="64" y1="170" x2="700" y2="170" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
-                <text x="56" y="174" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">10 jt</text>
+                <line x1="64" y1="170" x2="700" y2="170" class="stroke-outline" stroke-dasharray="4 4"></line>
+                <text x="56" y="174" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">10 jt</text>
 
-                <line x1="64" y1="210" x2="700" y2="210" stroke="#E2E8F0"></line>
-                <text x="56" y="214" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">0</text>
+                <line x1="64" y1="210" x2="700" y2="210" class="stroke-outline"></line>
+                <text x="56" y="214" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">0</text>
 
                 <!-- Comparison Series (Slate 400 dashed) -->
                 <polyline fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" points="64,150 130,142 196,155 262,135 328,140 394,128 460,132 526,118 592,125 658,112 700,115"></polyline>
@@ -139,11 +139,11 @@
                 <circle cx="700" cy="56" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"></circle>
 
                 <!-- X-axis labels -->
-                <text x="64" y="230" text-anchor="start" fill="#475569" font-size="11" font-family="Inter, sans-serif">04 Nov</text>
-                <text x="220" y="230" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">11 Nov</text>
-                <text x="380" y="230" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">18 Nov</text>
-                <text x="540" y="230" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">25 Nov</text>
-                <text x="700" y="230" text-anchor="end" fill="#475569" font-size="11" font-family="Inter, sans-serif">03 Des</text>
+                <text x="64" y="230" text-anchor="start" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">04 Nov</text>
+                <text x="220" y="230" text-anchor="middle" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">11 Nov</text>
+                <text x="380" y="230" text-anchor="middle" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">18 Nov</text>
+                <text x="540" y="230" text-anchor="middle" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">25 Nov</text>
+                <text x="700" y="230" text-anchor="end" class="fill-neutral-600" font-size="11" font-family="Inter, sans-serif">03 Des</text>
               </svg>
             </div>
 

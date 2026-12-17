@@ -331,3 +331,17 @@ Di Tailwind v3 (CDN mockup) skala spacing dan max-width terpisah, jadi nama yang
 - **Penyesuaian kontras dark**: teks di atas gradient hijau guest diganti eksplisit `text-white/*` (sebelumnya `text-surface`/`text-primary-soft/*` yang ikut berubah di mode gelap); ikon logo sidebar `text-white`; pill pada `penjualan/receipt-success` menjadi `text-white bg-slate-900/70` agar stabil di kedua mode. Halaman varian standalone (`dashboard/mobile`, `master/produk/gelap`, `master/produk/tablet`) tidak diubah — tidak ada toggle/init dark di sana.
 
 **Validasi:** logika toggle dijalankan via stub DOM Node (klik flip class + tersimpan + aria benar + klik di luar tombol no-op); `node --check` app.js OK; build Sail memuat override `.dark`, `dark:hover:text-primary-ring`, `bg-primary/10`, `border-l-primary-deep`; curl 30/30 route HTTP 200 tanpa CDN dan toggle+script init ter-render di layout app & guest; `pint` passed. Verifikasi visual interaktif (terang/gelap) di browser user tetap diperlukan.
+
+## Rollback point + perbaikan dark mode v2 (setelah laporan toggle mati & field tak terbaca)
+
+**Titik rollback (dibuat sebelum perbaikan v2):**
+- `dark-mode-v1` (`a60ee8a`) — snapshot persis kondisi dark mode v1 yang bermasalah.
+- `pre-dark-mode` (`5e5ba33`) — baseline sebelum dark mode (sistem dark dicabut; highlight gradient sidebar dipertahankan karena diminta di pesan yang sama). Rollback: `git reset --hard pre-dark-mode`.
+
+**Akar masalah v1:**
+1. Tombol `light_mode` tidak mengembalikan mode terang: handler hanya ada di `resources/js/app.js` sebagai Vite module — module yang dieksekusi ulang (HMR) membuat listener klik ganda (sekali klik toggle dua kali = tampak tidak berubah), dan gagal total bila browser tidak menjangkau dev server `localhost:5173`.
+2. Field tak terbaca di dark (mis. `/keuangan/hutang`): `@tailwindcss/forms` memberi `background-color:#fff` pada input/select/textarea tanpa class bg, sedangkan teks mewarisi token terang hasil flip `.dark` → putih di atas putih. Ditambah grafik SVG hutang/dashboard memakai fill teks hex gelap (`#0F172A`/`#475569`, `stroke #E2E8F0`) yang tidak berubah di dark, dan `text-primary-dark` (#0F766E, ±2:1 di permukaan gelap).
+
+**Perbaikan v2:** handler toggle dipindah jadi script inline di `layouts/app` & `layouts/guest` (terdaftar sekali per load dari HTML, tidak bergantung Vite/HMR; `app.js` kembali placeholder); safeguard `@layer base` memaksa field gelap mengikuti token `surface/on-surface/outline` (termasuk `option`) di `.dark`; override `--color-primary-dark:#2DD4BF` khusus dark; gradient hijau (guest + sidebar aktif) memakai stop statis `dark:from-teal-700 dark:to-teal-900` agar teks putih kontras; input hutang ditambah `bg-surface text-on-surface`; fill/stroke grafik SVG hutang & dashboard owner diganti utility token (`fill-neutral-900/600`, `stroke-outline`).
+
+**Validasi:** script toggle asli dari HTML render hutang diuji via stub DOM (klik bulan → dark + tersimpan; klik matahari → terang; berulang benar, tepat satu registrasi); `npm run build` memuat safeguard `.dark input/select`, override primary-dark, `fill-*`/`stroke-outline`, `dark:from-teal-700`; rasio kontras terhitung: neutral-900 16,96:1, neutral-600 11,95:1, primary-dark gelap 9,53:1, putih di teal-700 5,47:1 (semua di atas permukaan dark); 30/30 route HTTP 200 tanpa CDN; `pint` passed. Verifikasi visual di browser user tetap diperlukan; bila hasil v2 masih buruk, rollback ke tag `pre-dark-mode`.

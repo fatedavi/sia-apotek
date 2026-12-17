@@ -60,7 +60,7 @@
                       <td class="px-2 py-3 text-right font-body text-body-sm">Rp 3.630.000</td>
                       <td class="px-2 py-3 text-right font-body text-body-sm text-neutral-600">Rp 0</td>
                       <td class="px-2 py-3 text-right font-label text-label-sm text-neutral-900">Rp 3.630.000</td>
-                      <td class="px-4 py-3 text-right"><input type="text" value="3.630.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm"></td>
+                      <td class="px-4 py-3 text-right"><input type="text" value="3.630.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm bg-surface text-on-surface"></td>
                     </tr>
                     <tr class="bg-primary-soft/40">
                       <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur FK-881" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
@@ -70,7 +70,7 @@
                       <td class="px-2 py-3 text-right font-body text-body-sm">Rp 2.570.000</td>
                       <td class="px-2 py-3 text-right font-body text-body-sm text-neutral-600">Rp 0</td>
                       <td class="px-2 py-3 text-right font-label text-label-sm text-neutral-900">Rp 2.570.000</td>
-                      <td class="px-4 py-3 text-right"><input type="text" value="2.570.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm"></td>
+                      <td class="px-4 py-3 text-right"><input type="text" value="2.570.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm bg-surface text-on-surface"></td>
                     </tr>
                   </tbody>
                 </table>
@@ -86,11 +86,11 @@
             </label>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">payment_date</span>
-              <input type="date" value="2026-12-03" class="h-10 px-3 rounded border border-outline font-body text-body-md tabular-nums">
+              <input type="date" value="2026-12-03" class="h-10 px-3 rounded border border-outline font-body text-body-md tabular-nums bg-surface text-on-surface">
             </label>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">reference_number</span>
-              <input type="text" value="TRF-BCA-20261203-09" class="h-10 px-3 rounded border border-outline font-body text-body-md tabular-nums">
+              <input type="text" value="TRF-BCA-20261203-09" class="h-10 px-3 rounded border border-outline font-body text-body-md tabular-nums bg-surface text-on-surface">
             </label>
             <div class="pt-3 border-t border-outline flex justify-between items-center tabular-nums">
               <span class="font-label text-label-lg text-neutral-900">Total Dibayar</span>
@@ -104,22 +104,22 @@
         <section id="panel-umur" class="hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
           <h2 class="font-title text-title-lg text-neutral-900">Di luar API v1: analisis umur hutang</h2>
           <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-56" role="img" aria-label="Grafik umur hutang">
-            <line x1="60" y1="180" x2="600" y2="180" stroke="#E2E8F0"></line>
+            <line x1="60" y1="180" x2="600" y2="180" class="stroke-outline"></line>
             <rect x="100" y="60" width="72" height="120" rx="6" fill="#0D9488"></rect>
-            <text x="136" y="50" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Inter">Rp 12,4 jt</text>
-            <text x="136" y="200" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter">0-30 hari</text>
+            <text x="136" y="50" text-anchor="middle" class="fill-neutral-900" font-size="12" font-family="Inter">Rp 12,4 jt</text>
+            <text x="136" y="200" text-anchor="middle" class="fill-neutral-600" font-size="12" font-family="Inter">0-30 hari</text>
 
             <rect x="220" y="100" width="72" height="80" rx="6" fill="#0D9488"></rect>
-            <text x="256" y="90" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Inter">Rp 6,2 jt</text>
-            <text x="256" y="200" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter">31-60 hari</text>
+            <text x="256" y="90" text-anchor="middle" class="fill-neutral-900" font-size="12" font-family="Inter">Rp 6,2 jt</text>
+            <text x="256" y="200" text-anchor="middle" class="fill-neutral-600" font-size="12" font-family="Inter">31-60 hari</text>
 
             <rect x="340" y="140" width="72" height="40" rx="6" fill="#F59E0B"></rect>
-            <text x="376" y="130" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Inter">Rp 2,1 jt</text>
-            <text x="376" y="200" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter">61-90 hari</text>
+            <text x="376" y="130" text-anchor="middle" class="fill-neutral-900" font-size="12" font-family="Inter">Rp 2,1 jt</text>
+            <text x="376" y="200" text-anchor="middle" class="fill-neutral-600" font-size="12" font-family="Inter">61-90 hari</text>
 
             <rect x="460" y="155" width="72" height="25" rx="6" fill="#DC2626"></rect>
-            <text x="496" y="145" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Inter">Rp 1,0 jt</text>
-            <text x="496" y="200" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter">&gt;90 hari</text>
+            <text x="496" y="145" text-anchor="middle" class="fill-neutral-900" font-size="12" font-family="Inter">Rp 1,0 jt</text>
+            <text x="496" y="200" text-anchor="middle" class="fill-neutral-600" font-size="12" font-family="Inter">&gt;90 hari</text>
           </svg>
         </section>
     <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /payables; GET/POST /supplier-payments; POST /supplier-payments/{id}/void</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">PayableRow: purchase_id, number, supplier_id, supplier_name, supplier_invoice_number, invoice_date, due_date, total_amount, paid_amount, outstanding_amount, days_overdue; filter overdue. SupplierPaymentInput: payment_date*, supplier_id*, purchase_id*, payment_method_id*, amount* (tidak melebihi sisa hutang). Panel analisis umur hutang di mockup ini Di luar API v1.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — POST /supplier-payments — SupplierPaymentInput: payment_date, supplier_id, purchase_id, payment_method_id, amount, fee_amount, reference_number, notes. GET /payables: purchase_id, number, supplier_id, total_amount, paid_amount, outstanding_amount, days_overdue, filter overdue.</p></section>

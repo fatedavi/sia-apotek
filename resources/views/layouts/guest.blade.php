@@ -4,12 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SIA Apotek') — SIA Apotek</title>
+    <script>(function(){try{var t=localStorage.getItem('sia-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('layouts.partials.tailwind')
 </head>
 <body class="min-h-screen bg-background text-on-background font-body antialiased">
+<button type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" class="fixed top-4 right-4 z-30 w-10 h-10 inline-flex items-center justify-center rounded-full bg-surface text-neutral-900 border border-outline shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors">
+    <span class="dark:hidden"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span></span>
+    <span class="hidden dark:block"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span></span>
+</button>
 <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
-    <aside class="bg-gradient-to-br from-primary-dark to-primary-deep text-white flex flex-col min-h-[240px] sm:min-h-[300px] lg:min-h-screen px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 xl:px-12 xl:py-14">
+    <aside class="bg-gradient-to-br from-primary-dark to-primary-deep dark:from-teal-700 dark:to-teal-900 text-white flex flex-col min-h-[240px] sm:min-h-[300px] lg:min-h-screen px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 xl:px-12 xl:py-14">
         <div class="w-full max-w-[560px] mx-auto flex flex-col flex-1">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-lg bg-surface/15 border border-white/25 flex items-center justify-center shrink-0">
@@ -67,5 +72,6 @@
     </main>
 </div>
 @stack('scripts')
+<script>(function(){function sync(){var d=document.documentElement.classList.contains('dark');document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}document.addEventListener('click',function(e){var t=e.target;var b=t&&typeof t.closest==='function'?t.closest('[data-theme-toggle]'):null;if(!b)return;var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('sia-theme',d?'dark':'light');}catch(err){}sync();});sync();})();</script>
 </body>
 </html>
