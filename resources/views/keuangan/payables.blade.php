@@ -78,7 +78,7 @@
             </section>
           </div>
 
-          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
             <h2 class="font-title text-title-lg text-neutral-900 pb-2 border-b border-outline">Detail Pembayaran</h2>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">payment_method_id</span>
@@ -101,7 +101,7 @@
         </div>
 
         <!-- Panel 2: Umur Hutang (Hidden by default) -->
-        <section id="panel-umur" class="hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+        <section id="panel-umur" class="hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
           <h2 class="font-title text-title-lg text-neutral-900">Di luar API v1: analisis umur hutang</h2>
           <svg viewBox="0 0 640 220" class="w-full max-w-2xl h-56" role="img" aria-label="Grafik umur hutang">
             <line x1="60" y1="180" x2="600" y2="180" class="stroke-outline"></line>

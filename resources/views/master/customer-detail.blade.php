@@ -6,7 +6,7 @@
 {{-- Mockup hardcoded (Blade) — field mengikuti api_contract_v1.md; referensi visual: Mockup/detail-pelanggan.html. Tidak terhubung ke API/database. --}}
     
         <!-- Customer Profile Header -->
-        <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-between gap-4">
+        <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-headline text-headline-lg shrink-0">SW</div>
             <div class="flex flex-col gap-1">
@@ -36,13 +36,13 @@
 
         <!-- Tab 1: Profil (Active) -->
         <section id="cust-profil" class="cust-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <article class="lg:col-span-7 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="lg:col-span-7 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><p class="text-body-sm text-neutral-600">phone</p><p class="font-label text-label-lg text-neutral-900 tabular-nums mt-1">0812-9845-3310</p></div>
             <div><p class="text-body-sm text-neutral-600">birth_date</p><p class="font-label text-label-lg text-neutral-900 tabular-nums mt-1">14 Mei 1984 (42 tahun)</p></div>
             <div class="sm:col-span-2"><p class="text-body-sm text-neutral-600">Di luar API v1: alamat</p><p class="font-body text-body-md text-neutral-900 mt-1">Jl. Bendungan Hilir Raya No. 28, Tanah Abang, Jakarta Pusat</p></div>
           </article>
 
-          <article class="lg:col-span-5 bg-warning-soft border border-warning rounded-md p-6 flex items-start gap-3 text-on-warning-soft">
+          <article class="lg:col-span-5 bg-warning-soft border border-warning rounded-md p-4 sm:p-6 flex items-start gap-3 text-on-warning-soft">
             <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">warning</span>
             <div class="flex flex-col gap-1">
               <h2 class="font-title text-title-lg">Riwayat Alergi Obat</h2>
@@ -64,7 +64,7 @@
         </section>
 
         <!-- Tab 4: Di luar API v1: catatan pengobatan Timeline (Hidden by default) -->
-        <section id="cust-catatan" class="cust-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+        <section id="cust-catatan" class="cust-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
           <h2 class="font-title text-title-lg text-neutral-900">Timeline Di luar API v1: catatan pengobatan</h2>
           <div class="border-l-2 border-primary pl-4 flex flex-col gap-3">
             <div>
@@ -75,8 +75,8 @@
           </div>
         </section>
 
-        <section id="cust-resep" class="cust-panel hidden bg-surface border border-outline rounded-md p-6"><p class="font-body text-body-md text-neutral-600">Daftar resep aktif: RSP-20261203-041 (dr. Andi Wijaya, Sp.PD).</p></section>
-        <section id="cust-poin" class="cust-panel hidden bg-surface border border-outline rounded-md p-6"><p class="font-body text-body-md text-neutral-600">Riwayat poin: +185 poin dari transaksi INV/20261203/0142.</p></section>
+        <section id="cust-resep" class="cust-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6"><p class="font-body text-body-md text-neutral-600">Daftar resep aktif: RSP-20261203-041 (dr. Andi Wijaya, Sp.PD).</p></section>
+        <section id="cust-poin" class="cust-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6"><p class="font-body text-body-md text-neutral-600">Riwayat poin: +185 poin dari transaksi INV/20261203/0142.</p></section>
     <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /customers/{id}; GET /sales?customer_id</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Customer: code*, name*, price_level_id, phone, birth_date, allergy_notes. Riwayat transaksi per pelanggan dari daftar penjualan (transaksi posted).</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — Customer: code, name, price_level_id, phone, birth_date, allergy_notes. Riwayat transaksi: GET /sales?customer_id.</p></section>
 @endsection
 

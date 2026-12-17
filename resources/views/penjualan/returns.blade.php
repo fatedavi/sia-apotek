@@ -15,7 +15,7 @@
         </div>
 
         <!-- Step 1: Cari Transaksi Asal -->
-        <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-wrap items-end justify-between gap-4">
+        <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-wrap items-end gap-3 flex-1">
             <label class="flex flex-col gap-1 w-80">
               <span class="font-label text-label-sm text-neutral-900">Langkah 1: Cari Nomor Struk Asal</span>
@@ -107,7 +107,7 @@
           </div>
 
           <!-- Summary Card -->
-          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
             <h2 class="font-title text-title-lg text-neutral-900 pb-2 border-b border-outline">Ringkasan Retur</h2>
             <div class="flex justify-between items-center tabular-nums">
               <span class="font-body text-body-md text-neutral-600">Total Pengembalian</span>

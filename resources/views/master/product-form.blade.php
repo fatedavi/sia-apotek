@@ -23,7 +23,7 @@
         <!-- Two-column Form Cards -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <!-- Card 1: Informasi Umum -->
-          <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+          <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Informasi Umum</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="flex flex-col gap-1">
@@ -81,7 +81,7 @@
           <!-- Right Column Cards -->
           <div class="flex flex-col gap-6">
             <!-- Card 2: Satuan dan Konversi -->
-            <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+            <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
               <div class="flex items-center justify-between pb-2 border-b border-outline">
                 <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900">Satuan dan Konversi</h2>
                 <a role="button" href="#" onclick="return false;" class="inline-flex items-center gap-1 font-label text-label-sm text-primary-dark hover:underline">
@@ -120,8 +120,9 @@
             </section>
 
             <!-- Card 3: Harga Jual -->
-            <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+            <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
               <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Harga Jual (per Satuan Dasar)</h2>
+              <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-outline">
@@ -148,12 +149,13 @@
                   </tr>
                 </tbody>
               </table>
+              </div>
             </section>
 
             <!-- Card 4: Stok dan Pajak -->
-            <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+            <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
               <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Stok dan Pajak</h2>
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="flex flex-col gap-1">
                   <span class="font-label text-label-sm text-neutral-900">min_stock_base</span>
                   <input type="number" value="30" class="h-10 px-3 rounded border border-outline text-right tabular-nums font-body text-body-md">

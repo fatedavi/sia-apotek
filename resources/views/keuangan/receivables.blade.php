@@ -76,7 +76,7 @@
             </section>
           </div>
 
-          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
             <h2 class="font-title text-title-lg text-neutral-900 pb-2 border-b border-outline">Detail Penerimaan</h2>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">Metode Terima</span>

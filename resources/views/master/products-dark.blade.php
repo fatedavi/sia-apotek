@@ -28,7 +28,7 @@
 <!-- /MOCKUP NAV -->
   <div class="min-h-[1024px] flex bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Left Sidebar (240px) -->
-    <aside class="min-h-[1024px] w-60 shrink-0 bg-dark-surface border-r border-dark-border flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex min-h-[1024px] w-60 shrink-0 bg-dark-surface border-r border-dark-border flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div>
         <div class="h-14 px-4 border-b border-dark-border flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -114,7 +114,7 @@
       </header>
 
       <!-- Main Content -->
-      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-4">
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-4">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-1">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-body text-body-sm text-dark-text-muted">
@@ -139,7 +139,7 @@
         <!-- Filter Bar -->
         <section class="bg-dark-surface border border-dark-border rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3 flex-1">
-            <div class="relative flex items-center w-64">
+            <div class="relative flex items-center w-full sm:w-64">
               <span class="material-symbols-outlined text-[18px] text-dark-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
               <input type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text placeholder:text-dark-text-muted">
             </div>

@@ -102,7 +102,7 @@
         <!-- Filter Bar (>= 44px controls) -->
         <section class="bg-surface border border-outline rounded-md p-3 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1">
-            <div class="relative flex items-center w-56">
+            <div class="relative flex items-center w-full sm:w-56">
               <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
               <input type="search" placeholder="Cari obat..." class="w-full h-11 pl-11 pr-3 rounded border border-outline bg-surface font-body text-body-md">
             </div>

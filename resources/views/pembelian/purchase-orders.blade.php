@@ -41,7 +41,7 @@
         </div>
 
         <!-- Header Card -->
-        <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section class="bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-neutral-900">Supplier (PBF) <span class="text-danger dark:text-on-danger-soft">*</span></span>
             <select class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
@@ -113,7 +113,7 @@
           </section>
 
           <!-- Totals Card -->
-          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
+          <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
             <h2 class="font-title text-title-lg text-neutral-900 pb-2 border-b border-outline">Ringkasan Total</h2>
             <div class="flex justify-between font-body text-body-md text-neutral-600 tabular-nums"><span>Subtotal</span><span>Rp 2.185.000</span></div>
             <div class="flex justify-between font-body text-body-md text-neutral-600 tabular-nums"><span>Total Diskon</span><span>-Rp 46.250</span></div>

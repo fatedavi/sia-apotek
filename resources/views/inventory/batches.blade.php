@@ -142,7 +142,7 @@
             <button type="button" id="close-kartu-btn" aria-label="Tutup Kartu Stok" class="w-8 h-8 rounded flex items-center justify-center text-neutral-600 hover:bg-background shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
           </header>
 
-          <div class="overflow-y-auto flex-1">
+          <div class="overflow-x-auto overflow-y-auto flex-1">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-outline">

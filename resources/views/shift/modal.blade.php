@@ -7,7 +7,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     
     <!-- Modal 1: Buka Shift (5 columns) -->
-    <section role="dialog" aria-labelledby="buka-shift-title" class="lg:col-span-5 bg-surface border border-outline rounded-lg p-6 shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-4">
+    <section role="dialog" aria-labelledby="buka-shift-title" class="lg:col-span-5 bg-surface border border-outline rounded-lg p-4 sm:p-6 shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-4">
       <header class="flex items-start justify-between gap-3 pb-3 border-b border-outline">
         <div>
           <h1 id="buka-shift-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900">Buka Shift</h1><div class="mt-3 mb-4 p-3 rounded-md border border-warning bg-warning-soft"><p class="font-label text-label-sm">Di luar API v1 — tidak memiliki endpoint di api_contract_v1.md</p></div>
@@ -42,7 +42,7 @@
     </section>
 
     <!-- Modal 2: Tutup Shift (7 columns) -->
-    <section role="dialog" aria-labelledby="tutup-shift-title" class="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-4">
+    <section role="dialog" aria-labelledby="tutup-shift-title" class="lg:col-span-7 bg-surface border border-outline rounded-lg p-4 sm:p-6 shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-4">
       <header class="flex items-start justify-between gap-3 pb-3 border-b border-outline">
         <div>
           <h2 id="tutup-shift-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900">Tutup Shift</h2>

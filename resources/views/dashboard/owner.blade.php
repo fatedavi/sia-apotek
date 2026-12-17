@@ -94,7 +94,7 @@
         <!-- 8-col Line Chart + 4-col Top 5 Products -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- 8 Columns: Tren Penjualan — GET /sales?from&to -->
-          <article class="lg:col-span-8 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-4">
+          <article class="lg:col-span-8 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-4">
             <header class="flex items-center justify-between gap-3">
               <div>
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Tren Penjualan — GET /sales?from&amp;to</h2>
@@ -161,7 +161,7 @@
           </article>
 
           <!-- 4 Columns: Obat Terlaris Top 5 -->
-          <article class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+          <article class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
             <header class="flex items-center justify-between gap-2">
               <div>
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Obat Terlaris</h2>

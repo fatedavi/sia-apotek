@@ -122,7 +122,7 @@
 
       <!-- Right (35% -> 4 cols): Customer, Summary, POS Total, Payment, Pay Button -->
       <aside class="lg:col-span-4 bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-3">
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-neutral-900">Pelanggan (F4)</span>
             <select class="h-10 px-2 rounded border border-outline bg-surface font-body text-body-sm">

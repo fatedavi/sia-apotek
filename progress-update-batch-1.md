@@ -389,3 +389,46 @@ Audit statis seluruh `resources/views` (di luar `welcome.blade.php` bawaan Larav
 3. **Sorot baris mengikuti checkbox** (pola yang sama dengan `/master/produk`, opacity mengikuti markup asli tiap halaman): `inventory/defecta` (/50, +script baru), `keuangan/piutang` (/40, +script baru; header select-all kini tersinkron dari state baris saat load), `keuangan/hutang` (/40, disisipkan ke IIFE tab yang ada), `penjualan/retur` (/40, tanpa checkbox header), `master/produk/tablet` (/50, standalone), `master/produk/gelap` (`bg-dark-primary-soft/40`). Checkbox header pada tiap halaman kini berfungsi memilih/melepas semua baris, dan statusnya mengikuti centangan baris. Di `master/produk` lama ditambah sinkronisasi yang sama pada header. Sengaja tidak diterapkan di: matriks permission `admin/users`, radio/checkbox form `master/product-form` & `admin/settings` (kontrol itu sendiri datanya), serta baris sorot tanpa checkbox di `keuangan/journals` (baris expanded) & `admin/activity-logs` (aktivitas terbaru) — bukan pola seleksi baris.
 
 **Validasi:** audit ulang pola 1 gap ≥14px semua & pola 2a 0 hit; script `row-select` terekstrak dari 7 halaman render — `node --check` OK semua; uji stub DOM snippet defecta & dark (toggle per baris, select-all, header sync) + ulangan uji produk desktop — semua benar; `npm run build` memuat `pl-11`, `dark:text-on-danger-soft`, `fill-primary-soft`, `stroke-outline`, `bg-primary-soft/40|/50`, `bg-dark-primary-soft/40`; 30/30 route HTTP 200 tanpa CDN; `pint` passed.
+
+## Status terkini + perbaikan responsif mobile/viewport kecil
+
+**Status saat ini (sebelum push lanjutan ke staging):**
+
+- **Tailwind CDN → Vite** selesai (`@vite` + token `@theme` di `resources/css/app.css`, tanpa CDN Tailwind di view). Mode aset tidak dicampur: dev = `public/hot` / `npm run dev`, build = `public/build` / `npm run build`.
+- **Dark mode v2** aktif dan dapat dipakai (toggle topbar app + guest, tersimpan di `localStorage`, default ikut OS). Keterbacaan field/form/grafik pada titik yang dilaporkan sudah diperbaiki pada section-section di atas, tetapi **belum 100%** — masih perlu audit visual menyeluruh.
+- Perbaikan lanjutan kasir/produk dan audit pola yang sama di semua halaman sudah didokumentasikan pada dua section sebelumnya.
+
+**Isu fatal yang diperbaiki di section ini: responsivitas di HP / viewport kecil.** Sebelumnya tampilan rapi di laptop/PC tetapi berantakan di layar kecil. Akar masalah hasil audit statis seluruh view:
+
+1. `layouts/app.blade.php`: sidebar memakai `hidden lg:flex` tanpa tombol/drawer navigasi mobile — di HP menu sama sekali tidak bisa diakses (padahal 28 halaman memakai layout ini).
+2. Search topbar memakai `min-w-[220px]` (`layouts/app`) sehingga memaksa overflow horizontal di layar ~320–390px; padding shell `px-6`/`p-6` juga belum di-tune untuk mobile.
+3. Sejumlah kontrol pencarian memakai lebar tetap (`w-64`/`w-56` tanpa breakpoint) dan beberapa grid dibiarkan multi-kolom di layar sempit; dua tabel tidak memiliki wrapper `overflow-x-auto`.
+4. Guest: daftar fitur branding tampil penuh di HP sehingga form login jauh di bawah.
+
+**Perbaikan yang diterapkan:**
+
+1. **Layout aplikasi (`layouts/app.blade.php`)** — sidebar yang sama kini menjadi **drawer off-canvas di `<lg`**: `fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] -translate-x-full transition-transform lg:static lg:w-60 lg:translate-x-0` (markup/nav/state aktif tidak diduplikasi), ditambah tombol hamburger `#mobile-nav-toggle` (`lg:hidden`, `aria-expanded`/`aria-controls`/`aria-label` dinamis), backdrop `#mobile-nav-backdrop` (`bg-slate-900/50`), dan script inline penutup di akhir layout: buka/tutup via hamburger, backdrop, klik tautan menu, tombol Esc, kunci scroll body saat terbuka, dan otomatis menutup saat viewport mencapai `lg`. Desktop tidak berubah.
+2. **Topbar & shell** — search `min-w-[220px]` → `min-w-0`; header `px-6` → `px-4 sm:px-6` dan gap cluster kanan `gap-4` → `gap-2 sm:gap-4`; konten utama `p-6` → `p-4 sm:p-6`.
+3. **Kartu konten global** — semua `rounded-md p-6`/`rounded-lg p-6` di view (30 titik) → `p-4 sm:p-6` (desktop identik, mobile lebih lapang).
+4. **Guest (`layouts/guest`)** — daftar fitur branding `hidden sm:flex` agar di HP form langsung terjangkau; desain desktop tidak berubah.
+5. **Lebar kontrol pencarian** — container `w-64`/`w-56` → `w-full sm:w-64`/`w-full sm:w-56` di `/master/produk`, varian tablet, dan varian dark.
+6. **Grid yang terjepit di mobile kini stack dulu** (`grid-cols-1 sm:grid-cols-N`): stepper import produk (3), stok+pajak form produk (2), dua grid form resep (2), pelanggan/tingkat harga di kasir (2), dan box detail user_id/logged_at di log aktivitas (2).
+7. **Tabel** — wrapper tabel Kartu Stok (drawer batch) menjadi `overflow-x-auto overflow-y-auto`, dan tabel Harga Jual di form produk dibungkus `overflow-x-auto`.
+8. **Varian standalone dark** — sidebar `hidden lg:flex` (sebelumnya `w-60` selalu tampil dan menyempitkan konten di HP; navigasi tetap tersedia lewat mockup nav di atas halaman) dan main `p-4 sm:p-6`.
+
+**Sengaja tidak diubah (by design, bukan kelupaan):** kanvas `dashboard/owner-mobile` (max-w 390px, kartu KPI `min-w` di dalam row `overflow-x-auto snap`, bottom nav 5 kolom); sidebar ikon 64px varian tablet (nav tetap terlihat di semua ukuran); grid metode pembayaran & nominal cepat kasir serta tombol aksi struk (label pendek, muat di 320px); grid old/new values log aktivitas (nilai pendek); drawer `w-96` yang sudah dibatasi `max-w-[92vw]`/`calc(100vw-…)`; kartu login/pilih cabang `p-6 sm:p-8` di dalam guest `px-4`.
+
+**Validasi:** script drawer asli dari HTML render diuji via stub DOM (awal tertutup → klik hamburger terbuka + backdrop tampil + `aria-expanded=true` + body terkunci → klik lagi tertutup; Esc menutup; klik tautan menu menutup; resize `<lg` tetap terbuka, resize `>=lg` menutup & scroll pulih) — semua benar; audit ulang: lebar tetap tak berbreakpoint 0 hit, tabel tanpa wrapper scroll 0 hit, `min-w` tetap hanya tersisa row snap `owner-mobile`; `npm run build` memuat `-translate-x-full`, `lg:translate-x-0`, `lg:hidden`, `max-w-[85vw]`, `sm:p-6`, `sm:grid-cols-3`, `sm:w-64`; 30/30 route HTTP 200 tanpa CDN; `pint` passed. Verifikasi visual di perangkat/browser pengguna (360/390/768/1024/1280, terang & gelap) tetap langkah konfirmasi terakhir.
+
+**Catatan git:** perubahan section ini (layout/guest + halaman terkait + file ini) masih **belum ter-commit** — silakan add/commit lalu push manual ke `staging` seperti biasa.
+
+## Perbaikan tombol layout utama: tutup/buka sidebar, dropdown notifikasi, logo ke dashboard
+
+Di `resources/views/layouts/app.blade.php` (layout semua halaman aplikasi):
+
+1. **Tombol `dock_to_right` kini berfungsi** — sebelumnya hanya `<span>` dekoratif. Sekarang `<button id="sidebar-collapse-btn">` (`aria-expanded`, `aria-controls="app-sidebar"`): di desktop klik menutup sidebar (`lg:hidden`, konten melebar penuh), dibuka lagi lewat tombol menu di topbar; di mobile klik menutup drawer. Tombol hamburger topbar kini selalu tampil (sebelumnya `lg:hidden` khusus mobile) agar sidebar desktop bisa dibuka kembali setelah ditutup.
+2. **Lonceng notifikasi kini berfungsi** — sebelumnya `<a href="#">` mati. Sekarang `<button id="notif-toggle">` dengan badge `3` membuka panel `#notif-panel` (3 notifikasi dummy: stok menipis Codipront, hutang FK-KF-801 jatuh tempo, resep menunggu) yang menutup via klik luar/Esc; tombol “Tandai semua dibaca” (`#notif-mark-read`) menghilangkan badge + chip “3 baru” dan mengubah label aria menjadi “Notifikasi”. Panel dibatasi `max-w-[calc(100vw-2rem)]` agar tidak overflow di HP.
+3. **Logo + nama situs kini tautan** — ikon `local_pharmacy` dan teks “SIA Apotek” di header sidebar dibungkus `<a href="{{ route('dashboard') }}">` dengan fokus ring yang terlihat, sehingga klik kembali ke `/dashboard`.
+4. **Script layout dipadukan** menjadi satu script inline di akhir layout bersama handler drawer mobile dari section responsif sebelumnya (toggle sidebar desktop/mobile, backdrop, Esc, resize, dropdown notif) — tetap satu registrasi per load, tidak bergantung module Vite/HMR.
+
+**Validasi:** script asli dari HTML render `/penjualan/kasir` diuji via stub DOM — desktop: dock menutup (`lg:hidden` + `aria-expanded=false`), hamburger membuka/menutup kembali; mobile: hamburger membuka drawer (+backdrop tampil, body terkunci), dock/Esc/klik tautan menu menutup; notifikasi: klik lonceng membuka, klik dalam panel tidak menutup, klik luar/Esc menutup, “Tandai semua dibaca” menghilangkan badge+chip. `npm run build` memuat `max-width:calc(100vw - 2rem)`; 30/30 route HTTP 200; `pint` passed. Catatan: tombol lonceng/logo pada halaman varian standalone (`master/products-tablet`, `master/products-dark`, `dashboard/owner-mobile`) tidak diubah di ronde ini.

@@ -23,7 +23,7 @@
         </aside>
 
         <div class="lg:col-span-9 flex flex-col gap-6">
-            <section id="sec-identitas" class="set-panel bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+            <section id="sec-identitas" class="set-panel bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Identitas Tenant (/tenant)</h2>
                 <form class="flex flex-col gap-4" onsubmit="return false;">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -37,7 +37,7 @@
                 </form>
             </section>
 
-            <section id="sec-pajak" class="set-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+            <section id="sec-pajak" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Pajak (/tenant)</h2>
                 <form class="flex flex-col gap-4" onsubmit="return false;">
                     <label class="inline-flex items-center gap-2"><input name="is_pkp" type="checkbox" checked class="w-4 h-4 rounded-sm text-primary"><span>is_pkp — Apotek berstatus PKP</span></label>
@@ -48,7 +48,7 @@
                 </form>
             </section>
 
-            <section id="sec-stok" class="set-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+            <section id="sec-stok" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Stok dan Harga (/settings)</h2>
                 <form class="flex flex-col gap-4" onsubmit="return false;">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -63,7 +63,7 @@
                 </form>
             </section>
 
-            <section id="sec-struk" class="set-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid-cols-1 md:grid-cols-2 gap-6">
+            <section id="sec-struk" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid-cols-1 md:grid-cols-2 gap-6">
                 <form class="flex flex-col gap-3" onsubmit="return false;">
                     <h2 class="font-headline text-headline-md text-neutral-900">Pengaturan Struk</h2>
                     <label class="flex flex-col gap-1"><span class="font-label text-label-sm">receipt.header</span><textarea name="receipt.header" rows="2" class="p-3 rounded border border-outline" placeholder="APOTEK SEHAT SENTOSA">APOTEK SEHAT SENTOSA — Jl. Jend. Sudirman Kav. 45</textarea></label>
@@ -80,7 +80,7 @@
                 </div>
             </section>
 
-            <section id="sec-metode" class="set-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+            <section id="sec-metode" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Metode Pembayaran (/payment-methods)</h2>
                 <form class="flex flex-col gap-4" onsubmit="return false;">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -95,7 +95,7 @@
                 </form>
             </section>
 
-            <section id="sec-penomoran" class="set-panel hidden bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
+            <section id="sec-penomoran" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Di luar API v1 — Penomoran Dokumen</h2>
                 <p class="font-body text-body-md text-neutral-600">Format otomatis: INV/{YYYYMMDD}/{0000}, PO-{YYYYMMDD}-{000}. Tidak memiliki endpoint di api_contract_v1.md.</p>
             </section>

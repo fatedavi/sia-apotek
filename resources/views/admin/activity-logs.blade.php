@@ -113,7 +113,7 @@
                 <span class="inline-flex items-center justify-center px-2 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">updated</span>
             </div>
             <div class="p-4 flex flex-col gap-4">
-                <div class="p-3 rounded bg-background border border-outline grid grid-cols-2 gap-2">
+                <div class="p-3 rounded bg-background border border-outline grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div><p class="font-body text-body-sm text-neutral-600">user_id</p><p class="font-label text-label-sm text-neutral-900">1 — apt. Rina Kusuma</p></div>
                     <div><p class="font-body text-body-sm text-neutral-600">logged_at</p><p class="font-label text-label-sm text-neutral-900 tabular-nums">2026-12-15T10:00:00+07:00</p></div>
                     <div class="col-span-2"><p class="font-body text-body-sm text-neutral-600">subject</p><p class="font-label text-label-sm text-neutral-900">product_prices / 42</p></div>

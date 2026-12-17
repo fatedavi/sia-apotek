@@ -16,7 +16,7 @@
 
         <!-- Horizontal Stepper -->
         <nav aria-label="Tahapan Import" class="bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-          <ol class="grid grid-cols-3 gap-4">
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <li>
               <a role="button" href="#" onclick="return false;" data-step="1" class="step-tab w-full flex items-center gap-3 text-left">
                 <span class="w-8 h-8 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center font-label text-label-sm shrink-0">1</span>

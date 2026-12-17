@@ -10,14 +10,15 @@
 </head>
 <body class="bg-background text-on-background font-body antialiased">
 <div class="min-h-screen flex bg-background relative">
-    <aside class="hidden lg:flex min-h-screen w-60 shrink-0 bg-surface border-r border-outline flex-col justify-between">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 z-30 hidden bg-slate-900/50 lg:hidden" aria-hidden="true"></div>
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 flex min-h-screen w-64 max-w-[85vw] shrink-0 -translate-x-full flex-col justify-between border-r border-outline bg-surface transition-transform duration-200 lg:static lg:z-auto lg:w-60 lg:max-w-none lg:translate-x-0">
         <div>
             <div class="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px] text-white" aria-hidden="true">local_pharmacy</span></div>
+                <a href="{{ route('dashboard') }}" aria-label="SIA Apotek — ke Dashboard" class="flex items-center gap-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
+                    <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-white" aria-hidden="true">local_pharmacy</span></div>
                     <span class="font-title text-title-lg text-neutral-900">SIA Apotek</span>
-                </div>
-                <span class="w-8 h-8 rounded flex items-center justify-center text-neutral-600" aria-hidden="true"><span class="material-symbols-outlined text-[20px]">dock_to_right</span></span>
+                </a>
+                <button type="button" id="sidebar-collapse-btn" aria-expanded="true" aria-controls="app-sidebar" aria-label="Tutup sidebar" class="w-8 h-8 shrink-0 rounded flex items-center justify-center text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_right</span></button>
             </div>
             <div class="p-3 border-b border-outline">
                 <div class="p-2 rounded border border-outline bg-background flex items-center gap-2">
@@ -77,18 +78,44 @@
     </aside>
 
     <div class="flex-1 min-w-0 flex flex-col">
-        <header class="min-h-14 bg-surface border-b border-outline px-6 py-2 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-10">
-            <div class="relative flex items-center w-full max-w-md min-w-[220px] flex-1">
+        <header class="min-h-14 bg-surface border-b border-outline px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4 sticky top-0 z-10">
+            <button type="button" id="mobile-nav-toggle" aria-expanded="false" aria-controls="app-sidebar" aria-label="Buka menu navigasi" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="relative flex items-center w-full max-w-md min-w-0 flex-1">
                 <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
                 <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-outline bg-background font-body text-body-md">
             </div>
-            <div class="flex items-center gap-4 shrink-0 ml-auto">
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
                 <span class="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Shift Buka</span></span>
                 <a href="{{ route('shift.modal') }}" role="button" class="hidden md:inline-flex items-center justify-center h-9 px-3 rounded border border-outline bg-surface font-label text-label-sm text-neutral-900 hover:bg-background">Tutup Shift</a>
-                <a href="#" role="button" aria-label="Notifikasi" class="relative w-9 h-9 inline-flex items-center justify-center rounded text-neutral-600 hover:bg-background">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
-                    <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
-                </a>
+                <div class="relative">
+                    <button type="button" id="notif-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="notif-panel" aria-label="Notifikasi, 3 belum dibaca" class="relative w-9 h-9 inline-flex items-center justify-center rounded text-neutral-600 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+                        <span id="notif-badge" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
+                    </button>
+                    <div id="notif-panel" class="hidden absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-md border border-outline bg-surface shadow-[0_12px_32px_rgba(15,23,42,0.16)] overflow-hidden">
+                        <div class="px-4 py-3 border-b border-outline flex items-center justify-between gap-2">
+                            <p class="font-title text-title-lg text-neutral-900">Notifikasi</p>
+                            <span id="notif-chip" class="inline-flex items-center px-2 py-0.5 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums">3 baru</span>
+                        </div>
+                        <ul class="divide-y divide-outline">
+                            <li><a href="#" onclick="return false;" class="flex items-start gap-3 px-4 py-3 hover:bg-background">
+                                <span class="w-9 h-9 rounded-full bg-warning-soft text-on-warning-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span></span>
+                                <span class="min-w-0"><span class="block font-label text-label-sm text-neutral-900">Stok menipis: Codipront 10mg</span><span class="block font-body text-body-sm text-neutral-600">Sisa 18 kapsul, di bawah stok minimum.</span><span class="block font-body text-body-sm text-neutral-400">10 menit lalu</span></span>
+                            </a></li>
+                            <li><a href="#" onclick="return false;" class="flex items-start gap-3 px-4 py-3 hover:bg-background">
+                                <span class="w-9 h-9 rounded-full bg-danger-soft text-on-danger-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span></span>
+                                <span class="min-w-0"><span class="block font-label text-label-sm text-neutral-900">Hutang jatuh tempo: FK-KF-801</span><span class="block font-body text-body-sm text-neutral-600">Rp 3.630.000, lewat 2 hari.</span><span class="block font-body text-body-sm text-neutral-400">1 jam lalu</span></span>
+                            </a></li>
+                            <li><a href="#" onclick="return false;" class="flex items-start gap-3 px-4 py-3 hover:bg-background">
+                                <span class="w-9 h-9 rounded-full bg-info-soft text-on-info-soft flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span></span>
+                                <span class="min-w-0"><span class="block font-label text-label-sm text-neutral-900">Resep menunggu disiapkan</span><span class="block font-body text-body-sm text-neutral-600">1 resep belum diverifikasi apoteker.</span><span class="block font-body text-body-sm text-neutral-400">2 jam lalu</span></span>
+                            </a></li>
+                        </ul>
+                        <button type="button" id="notif-mark-read" class="w-full px-4 py-3 text-center font-label text-label-sm text-primary-dark dark:text-primary-ring hover:bg-primary/10 border-t border-outline transition-colors">Tandai semua dibaca</button>
+                    </div>
+                </div>
                 
                 <button type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" class="w-9 h-9 inline-flex items-center justify-center rounded text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors">
                     <span class="dark:hidden"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span></span>
@@ -100,12 +127,37 @@
             </div>
         </header>
 
-        <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-4">
+        <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-4">
             @yield('content')
         </main>
     </div>
 </div>
 @stack('scripts')
 <script>(function(){function sync(){var d=document.documentElement.classList.contains('dark');document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}document.addEventListener('click',function(e){var t=e.target;var b=t&&typeof t.closest==='function'?t.closest('[data-theme-toggle]'):null;if(!b)return;var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('sia-theme',d?'dark':'light');}catch(err){}sync();});sync();})();</script>
+<script>(function(){
+var aside=document.getElementById('app-sidebar');var btn=document.getElementById('mobile-nav-toggle');var backdrop=document.getElementById('mobile-nav-backdrop');var dock=document.getElementById('sidebar-collapse-btn');
+function isMobile(){return window.matchMedia('(max-width: 1023.5px)').matches;}
+function syncSidebarAria(open){[btn,dock].forEach(function(b){if(b)b.setAttribute('aria-expanded',open?'true':'false');});if(btn)btn.setAttribute('aria-label',open?'Tutup menu navigasi':'Buka menu navigasi');}
+function setDrawer(open){if(!aside)return;aside.classList.toggle('-translate-x-full',!open);if(backdrop)backdrop.classList.toggle('hidden',!open);document.body.style.overflow=open?'hidden':'';syncSidebarAria(open);}
+function setDesktopVisible(visible){if(!aside)return;aside.classList.toggle('lg:hidden',!visible);syncSidebarAria(visible);}
+function toggleSidebar(){if(isMobile()){setDrawer(aside.classList.contains('-translate-x-full'));}else{setDesktopVisible(aside.classList.contains('lg:hidden'));}}
+function closeSidebar(){if(isMobile()){setDrawer(false);}else{setDesktopVisible(false);}}
+if(btn)btn.addEventListener('click',toggleSidebar);
+if(dock)dock.addEventListener('click',closeSidebar);
+if(backdrop)backdrop.addEventListener('click',function(){setDrawer(false);});
+if(aside)aside.addEventListener('click',function(e){if(isMobile()&&e.target&&e.target.closest&&e.target.closest('a'))setDrawer(false);});
+syncSidebarAria(isMobile()?false:!aside.classList.contains('lg:hidden'));
+window.addEventListener('resize',function(){if(!isMobile()){document.body.style.overflow='';if(backdrop)backdrop.classList.add('hidden');syncSidebarAria(!aside.classList.contains('lg:hidden'));}});
+
+var notifBtn=document.getElementById('notif-toggle');var panel=document.getElementById('notif-panel');var badge=document.getElementById('notif-badge');var chip=document.getElementById('notif-chip');var markRead=document.getElementById('notif-mark-read');
+function setNotif(open){if(!panel||!notifBtn)return;panel.classList.toggle('hidden',!open);notifBtn.setAttribute('aria-expanded',open?'true':'false');}
+if(notifBtn&&panel){
+notifBtn.addEventListener('click',function(e){e.stopPropagation();setNotif(panel.classList.contains('hidden'));});
+panel.addEventListener('click',function(e){e.stopPropagation();});
+document.addEventListener('click',function(){setNotif(false);});
+}
+if(markRead)markRead.addEventListener('click',function(e){e.preventDefault();if(badge)badge.classList.add('hidden');if(chip)chip.classList.add('hidden');if(notifBtn)notifBtn.setAttribute('aria-label','Notifikasi');setNotif(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDrawer(false);setNotif(false);}});
+})();</script>
 </body>
 </html>

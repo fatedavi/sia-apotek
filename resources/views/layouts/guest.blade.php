@@ -38,7 +38,7 @@
                         </p>
                     </div>
 
-                    <ul class="flex flex-col gap-4 sm:gap-5 pt-1 sm:pt-2">
+                    <ul class="hidden sm:flex flex-col gap-4 sm:gap-5 pt-1 sm:pt-2">
                         <li class="flex items-start gap-3 sm:gap-4">
                             <span class="w-7 h-7 rounded-full bg-surface/15 border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
                                 <span class="material-symbols-outlined text-[16px] text-white" aria-hidden="true">check</span>
