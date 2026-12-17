@@ -19,6 +19,7 @@ Dokumen ini mencatat posisi pengerjaan sampai tahap mana, berdasarkan kondisi re
 - Data bersifat **dummy/hardcoded** di Blade. **Tidak** terhubung ke API/database; tidak ada `fetch()` ke `/api`.
 - `routes/web.php` hanya untuk **render halaman** (`Route::view`) pada **URL asli per modul** (bukan `/mockup/batchN/*`, bukan folder `batch1/`).
 - Tombol aksi hanya navigasi/interaksi UI dummy (tab, drawer, pilih kartu, toggle, modal). “Validasi” hanya tampilan.
+- Styling sekarang lewat **Vite + Tailwind v4** (`@vite` + `resources/css/app.css`), bukan CDN Tailwind lagi. Font (Inter/Manrope/Public Sans) dan Material Symbols tetap dimuat via `<link>` di `layouts.partials.tailwind`.
 - **FE fungsional + logic backend ditunda** dan dikerjakan pelan-pelan per batch/tim.
 
 ## Ringkasan posisi
@@ -198,24 +199,40 @@ Pola perbaikan itu diterapkan di seluruh mockup:
 - Toggle password pada `/login` memakai `<button type="button">` (bukan `<a>` yang ikut navigasi).
 - Tab/submenu memakai `<button>` dengan lebar area klik penuh; panel berganti hanya untuk tampilan (tanpa logic bisnis).
 
-## Tailwind CDN (sekarang) vs Vite (produksi): dampak + dan −
+## Migrasi Tailwind CDN → Vite (selesai untuk mockup)
 
-**Posisi saat ini:** semua halaman memakai Tailwind **via CDN** — `<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">` plus config tema di browser, di-include dari `resources/views/layouts/partials/tailwind.blade.php`. Font Inter (Google Fonts) dan Material Symbols juga dari CDN. Belum ada build Vite (`npm run build`) untuk halaman-halaman ini.
+**Posisi sekarang:** Tailwind CDN sudah dihapus. Halaman mockup memakai **Vite + Tailwind v4** (`@tailwindcss/vite`) lewat `@vite(['resources/css/app.css', 'resources/js/app.js'])` di layout/standalone page.
 
-Konteksnya bukan “Tailwind vs Bootstrap”: markup Blade yang sudah ada adalah kelas-kelas Tailwind. Pertanyaannya murni **CDN (runtime di browser) vs Vite (build di server/Sail)**. Keduanya menghasilkan tampilan yang sama; yang berbeda adalah cara CSS dibuat dan dikirim.
+Perubahan yang dilakukan:
 
-| Aspek | Tailwind CDN (sekarang) | Tailwind + Vite (produksi) |
-|---|---|---|
-| Cara kerja | Browser mengunduh JS generator Tailwind, lalu men-generate CSS dari kelas yang ditemukan di DOM saat halaman dimuat | CSS di-generate sekali saat build; hanya utility yang benar-benar dipakai yang masuk file, lalu di-cache browser |
-| (+) Kelebihan | **Tanpa build sama sekali**: tidak butuh Node/npm, tidak ada lockfile/langkah deploy. Cocok untuk mockup internal dan untuk kondisi repo ini (host tanpa Node; Node hanya ada di Sail). Perubahan tema cukup edit config di partial, langsung tampil. 1:1 dengan referensi `Mockup/*.html` | Halaman **lebih ringan dan lebih cepat** (terutama di jaringan/PC kasir yang lemah): CSS hasil build umumnya jauh lebih kecil daripada membayar generator JS di setiap kunjungan, tidak ada kedipan tanpa style (FOUC), file bernama-hash bisa di-cache lama. Standar Laravel; mendukung `@apply`, komponen CSS, dan JS per-halaman |
-| (−) Kekurangan | **Lebih berat & lambat**: setiap kunjungan memuat dan menjalankan generator JS; berpotensi FOUC (halaman tampil tanpa style sebentar). Tidak ada purge server-side/minifikasi/cache-busting terkelola. Config tema diekspos utuh ke client. CSP ketat bisa terganggu oleh script inline | Butuh **langkah build**: `npm install` + `npm run build` (di repo ini hanya bisa di Sail, karena host tidak punya Node/npm), lockfile harus dirawat, dan build harus masuk alur deploy/CI |
-| Ketergantungan eksternal | **Wajib internet**: CDN Tailwind, Google Fonts, dan Material Symbols. Di apotek/intranet tanpa internet, halaman kehilangan style/font/ikon | Setelah build, aset adalah file lokal di server: tetap tampil offline di jaringan lokal. Font/ikon pun bisa di-self-host saat migrasi |
+- `resources/css/app.css` — ditambah `@theme` Tailwind v4 berisi token mockup yang sebelumnya hidup di CDN inline config: warna (`primary/neutral/success/warning/danger/info/controlled` + soft/on-*, `dark-*`, `pos-total`), radius, spacing bernama (`xs..3xl`), tipografi (`display-lg/headline-lg/headline-md/title-lg/body-md/label-lg/label-sm/body-sm/pos-total/pos-total-mobile`), font (`Inter` default + `Manrope`), `@custom-variant dark (&:where(.dark, .dark *))`, serta rule `.material-symbols-*`. `@source` juga diarahkan ke `../views/**/*.blade.php` dan `../js/**/*.js` agar class mockup ikut dipindai.
+- `resources/views/layouts/partials/tailwind.blade.php` — bukan lagi CDN/config Tailwind; sekarang hanya partial font/icon (`<link>` Google Fonts Inter/Manrope/Public Sans + Material Symbols). Dipertahankan sebagai include agar layout tetap rapi.
+- `resources/views/layouts/app.blade.php` dan `resources/views/layouts/guest.blade.php` — menambah `@vite(...)` (partial font/icon tetap di-include).
+- 3 halaman standalone yang tidak memakai layout (`dashboard/owner-mobile`, `master/products-dark`, `master/products-tablet`) — ditambah `@vite(...)` langsung.
+- `vite.config.js` — ditambah `server.host = 0.0.0.0`, `server.port = ${VITE_PORT:-5173}`, `strictPort`, dan `hmr.host` (default `localhost` / override via `VITE_HMR_HOST`) agar `npm run dev` di container Sail bisa diakses dari browser host lewat port 5173 yang memang sudah dipetakan di `compose.yaml`.
 
-**Kesimpulan/aturan pakai:**
+**Cara jalan (di Sail, host tidak punya Node/npm):**
 
-1. **Fase mockup (sekarang): tetap CDN.** Tujuannya kecepatan iterasi tampilan dan nol setup build. Ini pilihan yang disengaja untuk Batch 1–6, bukan kelalaian.
-2. **Sebelum production/fungsional: migrasi ke Vite.** Kabar baiknya migrasi ini murah karena kelas Tailwind-nya sama: pindahkan `tailwind.config` dari partial ke konfigurasi build (`vite.config.js`/`tailwind.config.js` + CSS entry), ganti include CDN dengan `@vite(...)` di layout, lalu `npm run build` di Sail. Blade per halaman nyaris tidak berubah.
-3. Jangan menilai CDN dari “berat/ringan” tampilan: CDN **tidak** lebih ringan — justru Vite-lah yang lebih ringan di sisi pengguna akhir. CDN hanya lebih ringan di sisi *setup*.
+```bash
+docker compose up -d laravel.test
+docker compose exec laravel.test npm install   # bila belum
+docker compose exec laravel.test npm run dev    # HMR (butuh proses tetap jalan)
+# atau
+docker compose exec laravel.test npm run build  # aset statis ke public/build
+```
+
+- Mode dev: butuh `npm run dev` aktif + file `public/hot` ada (Vite/laravel-vite-plugin yang mengelola). Port 5173 sudah dipetakan di `compose.yaml`, jadi **tidak perlu ubah compose**.
+- Mode build: butuh `public/build/manifest.json` (hasil `npm run build`). Jangan biarkan `public/hot` nyangkut saat ingin memakai hasil build.
+- Catatan kondisi saat ini: `public/hot` ada (dev pernah/jalan) dan `public/build/manifest.json` juga ada (build sudah dijalankan). Jika `npm run dev` sedang aktif, browser akan memakai HMR; jika tidak, hapus `public/hot` agar Laravel memakai manifest build.
+
+**Dampak + / − (ringkas, tetap relevan):**
+
+| Aspek | Dampak setelah migrasi ke Vite |
+|---|---|
+| (+) Performa/UX | CSS jadi aset build (minify + hash + cache browser), tidak ada generator Tailwind runtime di browser, risiko FOUC turun. Cocok untuk jaringan/PC kasir lokal. |
+| (+) Kesesuaian stack | Sesuai standar Laravel (`@vite`) dan Tailwind v4; mudah dikembangkan saat wiring fungsional (JS/CSS per komponen). |
+| (−) Operasional | Butuh langkah build/dev (`npm install` + `npm run dev/build` di Sail) dan lockfile JS perlu dirawat saat dependency berubah. |
+| (−) Ketergantungan yang masih ada | Font Google dan Material Symbols masih dari CDN `<link>` (bukan dari bundle Vite). Aset Tailwind sudah lokal/build; font/ikon bisa di-self-host nanti bila butuh benar-benar offline. |
 
 ## Verifikasi yang sudah dilakukan
 
@@ -225,6 +242,7 @@ Konteksnya bukan “Tailwind vs Bootstrap”: markup Blade yang sudah ada adalah
 - `curl` ke **seluruh 30 URL** di `http://127.0.0.1:8081` — semuanya **HTTP 200**, tanpa pengecualian. Sampel token kontrak terverifikasi pada hasil render: `POST /sales/checkout` (`/penjualan/kasir`), `conversion_to_base` (`/master/produk/baru`), `supplier_invoice_number` (`/pembelian/faktur`), `qty_physical` (`/inventory/opname`), `outstanding_amount` (`/keuangan/hutang`), badge `Di luar API v1` (mis. `/dashboard/shell`, `/laporan/laba-rugi`). URL lama `/mockup/batch1/login` — **HTTP 404**.
 - Grep atas `resources/views/auth|admin|master|inventory|pembelian|penjualan|resep|keuangan|laporan|dashboard|shift|layouts` — **tidak ada** `fetch(`, `XMLHttpRequest`, `/api/`, maupun sisa `href="*.html"` (membuktikan tidak ada pemanggilan API dan tidak ada halaman `.html` yang disajikan).
 - Perbaikan sesi ini (tab self-link + kotak kontrak bawah): `curl` ulang ke-30 URL — semuanya **HTTP 200** dan hasil render tiap halaman memuat kotak “Field Kontrak API” tepat satu; tidak ada lagi `href="{{ route(<halaman-itu-sendiri>) }}"` pada view mana pun (terverifikasi via grep); di `/keuangan/hutang` tab `tab-umur` sekarang `href="#"` sehingga panel Umur Hutang tampil tanpa reload ke tab Pembayaran Hutang; di `/penjualan/kasir` teks “FEFO otomatis …” tidak lagi muncul di tabel keranjang dan `product_unit_id` hanya tersisa di kotak bawah. Sempat muncul HTTP 500 (`ParseError`) pada 3 halaman wrapper (POS, struk berhasil, modal shift) akibat komentar Blade terpotong saat penyisipan wrapper — sudah diperbaiki dan terverifikasi HTTP 200 kembali. Hasil akhir sesi: 30/30 HTTP 200. Sesi lanjutan: kotak biru kosong bekas pembungkus paragraf anotasi kontrak (`border-info bg-info-soft`, 16 titik di 16 file) dihapus sepenuhnya — teksnya sudah berada di kotak “Field Kontrak API” bawah tiap halaman (khusus `/dashboard/shell`, teks navigasinya ikut dipindah ke kotak bawah). Verifikasi ulang: 30/30 HTTP 200 dan grep `border-info` pada hasil render = 0 (chip status biru `bg-info-soft` yang merupakan UI asli, mis. badge status, tidak disentuh).
+- Migrasi Vite (sesi ini): CDN Tailwind dihapus dari layout; `@vite` dipasang di `layouts.app`, `layouts.guest`, dan 3 halaman standalone. `docker compose exec -T laravel.test php artisan optimize:clear` + `view:clear`; `curl` ke 30/30 URL = **HTTP 200**, `cdn.tailwindcss.com` = 0, dan setiap halaman memuat asset Vite (`/@vite/client` saat dev / `/build/assets/` saat build). `npm run build` di Sail sukses (`public/build/manifest.json` terbit). `public/hot` **tidak boleh nyangkut** saat mode build — hapus `public/hot` jika ingin Laravel memakai manifest build (lihat audit UI global di bawah).
 - `vendor/bin/pint --dirty --format agent` — `passed`.
 
 ## Fondasi & draft sebelumnya (tidak diubah sesi ini)
@@ -232,11 +250,56 @@ Konteksnya bukan “Tailwind vs Bootstrap”: markup Blade yang sudah ada adalah
 - ERD v3 schema + ORM sudah ter-commit; Stitch Batch 1–6 selesai (30/30).
 - Draft API Batch 1 pada commit `f9fd327` tetap **ditunda**: `routes/api.php` masih default `GET /user`, `User` belum memakai `HasApiTokens`, belum ada seed data v3. Draft tersebut tidak dipakai oleh mockup hardcoded ini.
 
+
+## Audit & hardening UI global (pasca-migrasi Vite)
+
+Keluhan: halaman tampak tidak proporsional/menyempit/terpotong/bertumpuk di seluruh aplikasi (bukan hanya login). Investigasi difokuskan ke akar penyebab global.
+
+**Akar penyebab yang ditemukan**
+1. **`public/hot` nyangkut / mode dev-build tercampur** — saat `public/hot` ada, Laravel memuat aset dari Vite dev server (`localhost:5173`) dan mengabaikan `public/build`. Dev server yang masih jalan bisa menyajikan CSS lama setelah `vite.config.js`/`app.css` berubah. Ini penyebab paling langsung gejala “masih jelek” setelah build.
+2. **Regresi styling form setelah lepas CDN** — CDN Tailwind lama memuat plugin `forms`; build Vite belum memuat `@tailwindcss/forms`, sehingga input/select/textarea jatuh ke gaya native yang tidak konsisten.
+3. **Bentrok token Tailwind v4 `text-pos-total`** — `--color-pos-total` (namespace warna) menimpa utility tipografi `text-pos-total` (namespace text). Total POS kehilangan ukuran/line-height/weight.
+4. **Default border color Tailwind v4 = `currentColor`** — berisiko border mengikuti warna teks. Ditambah 5 elemen nyata yang pakai `border` tanpa warna eksplisit (`layouts/guest`, `master/product-form`, `penjualan/pos` x2, `resep/services`).
+5. **Tabel tanpa pembungkus overflow-x** di 8 halaman (`keuangan/journals`, `laporan/profit-loss`, `laporan/shift-report`, `master/customer-detail`, `master/import-products`, `penjualan/returns`, `resep/services`, `shift/modal`) — bisa mendorong layout melebar di viewport sempit.
+
+**Perbaikan global yang diterapkan (tanpa ubah route/API/logic bisnis)**
+- Stabilkan mode build: hapus `public/hot`, build ulang; halaman memuat `/build/assets/app-*.css` (manifest).
+- `resources/css/app.css`: tambah `@plugin '@tailwindcss/forms'`; set default border/ring/divide ke token outline/primary-ring (`@theme inline`) + fallback `@layer base { *,::before,::after,::backdrop { border-color: var(--color-outline); } }`; hapus `--color-pos-total` yang bentrok; tambah safeguard global `html,body{overflow-x:hidden}`, media `max-width:100%`, `table{width:100%}`.
+- 5 elemen `border` tanpa warna eksplisit diberi warna eksplisit (`border-white/25`, `border-controlled/30`).
+- 8 tabel dibungkus `overflow-x-auto w-full`.
+- `package.json`/`package-lock.json`: tambah devDependency `@tailwindcss/forms`.
+
+**Validasi (otomatis, bukan visual browser)**
+- `npm run build` (Sail) sukses; CSS hasil build memuat forms plugin, `text-pos-total` sebagai utility tipografi, dan varian responsif `sm/md/lg`.
+- `php artisan view:clear` + `curl` 30/30 route = HTTP 200, semua memuat asset build `/build/assets/app-*.css`, tidak ada `localhost:5173` di HTML.
+- `vendor/bin/pint --dirty --format agent` passed.
+
+**Status (belum fix / masih buruk):** user melaporkan **setelah hardening ini masalah tampilan masih sama dan sangat buruk di seluruh halaman** (bukan hanya login). Artinya perbaikan global di atas **BELUM menyelesaikan** akar masalah yang dirasakan user. Jangan tandai isu layout global sebagai selesai.
+
+### Akar penyebab utama ditemukan (audit lanjutan): bentrok `--spacing-*` vs skala container Tailwind v4
+
+Penyebab sebenarnya layout menyempit di **seluruh aplikasi** (termasuk panel kiri guest `max-w-xl` 24px) adalah token spacing bernama mockup di `resources/css/app.css`. Di Tailwind v4, bila `--spacing-<nama>` terdefinisi, utility `max-w-<nama>` memakai variabel itu sebelum `--container-<nama>`. Terbukti di CSS hasil generate (dev/build sebelum fix):
+
+- `.max-w-xl { max-width: var(--spacing-xl) }` → **24px** (seharusnya `var(--container-xl)` = 36rem)
+- `.max-w-md` → 12px, `.max-w-sm` → 8px, `.max-w-xs` → 4px, `.max-w-2xl` → 32px
+
+Di Tailwind v3 (CDN mockup) skala spacing dan max-width terpisah, jadi nama yang sama aman; di v4 keduanya berbagi namespace `--spacing-*` sehingga bentrok.
+
+**Perbaikan permanen yang diterapkan:**
+- `resources/css/app.css`: hapus token `--spacing-xs/sm/md/lg/xl/2xl/3xl`; definisikan eksplisit skala `--container-xs..3xl` (20rem–48rem) dengan komentar larangan token spacing bernama.
+- Konversi mekanis 3.136 utility spacing bernama di 29 view Blade ke skala numerik v4 dengan nilai px identik (`xs->1, sm->2, md->3, lg->4, xl->6, 2xl->8, 3xl->12`; mis. `p-lg`/`gap-lg` → `p-4`/`gap-4` = 16px, `px-md` → `px-3` = 12px). `max-w-*`, `text-body-*`, `rounded-*` tidak disentuh. File `welcome.blade.php` (CSS inline bawaan) tidak diubah.
+- `resources/views/layouts/guest.blade.php` (panel kiri): padding horizontal `lg` diperkecil (`px-10`, `xl:px-12`) agar lebar usable kolom kiri lebih besar; container konten `max-w-[560px]`; judul `lg:text-[40px] xl:text-[44px]`; batas lebar terpisah pada deskripsi/list dihapus (mengikuti container); teks fitur diberi `min-w-0 flex-1`.
+- `@yield('content')`/`@stack('scripts')`, route, dan logic auth tidak diubah; login & pilih cabang tetap terpusat di kolom kanan dengan card yang sama.
+
+**Validasi atas fix ini:**
+- CSS dev & build (Sail): `.max-w-xs/sm/md/lg/xl/2xl` kini `var(--container-*)`, tidak ada lagi variabel `--spacing-<nama>`; `.p-4`/`.gap-3` tetap `calc(var(--spacing) * 4/3)`.
+- `php artisan view:clear`; `curl` 30/30 route = HTTP 200, memuat Vite (dev saat ini), `cdn.tailwindcss.com` = 0; kotak “Field Kontrak API” pada `/login` & `/pilih-cabang` = 0.
+- Sisa keterbatasan: verifikasi visual interaktif per viewport (1920/1366/1024/768/390/360) belum dilakukan dari sisi browser user — perlu hard refresh (`Ctrl+Shift+R`) saat `npm run dev` aktif dan konfirmasi user. Jangan tandai isu global selesai sebelum konfirmasi visual itu.
 ## Yang sengaja belum dikerjakan
 
 1. **Wiring fungsional semua batch** (endpoint `/api`, Sanctum token, seed, Blade memanggil API) — tahap lanjutan per modul/tim.
 2. **Test khusus fungsional** (isolasi tenant, permission `403`, dsb.).
-3. **Migrasi Tailwind CDN → Vite** dan self-host font/ikon — wajib sebelum production (lihat bagian CDN vs Vite).
+3. **Self-host font/ikon** (opsional, bila butuh benar-benar offline) — aset Tailwind sudah lewat Vite; font Google/Material Symbols masih via CDN `<link>`.
 4. **Logic bisnis Batch 2–6** — tahap terpisah per batch/tim.
 
 ## Langkah berikutnya (disarankan)
@@ -249,5 +312,22 @@ Konteksnya bukan “Tailwind vs Bootstrap”: markup Blade yang sudah ada adalah
 ## Status akhir saat dokumen ini diperbarui
 
 - **Selesai:** ERD v3 schema + ORM, Stitch Batch 1–6 (30/30), referensi `Mockup/*.html` (lokal), dan **FE hardcoded Batch 1–6 di Laravel** — 30 halaman pada URL asli per grup modul mengikuti gambaran Mockup dengan field kontrak, tombol CTA/navbar rapi dan centered (termasuk Checkout POS dan `Tutup Shift`).
-- **Dipakai sekarang:** Tailwind **CDN** (tanpa Vite) — disengaja untuk fase mockup; dampak +/− dan rencana migrasi ke Vite tertulis di bagian “Tailwind CDN (sekarang) vs Vite (produksi)”.
+- **Dipakai sekarang:** Tailwind lewat **Vite/Tailwind v4** (`@vite`, `resources/css/app.css` `@theme`) — CDN Tailwind sudah dihapus; font/ikon masih via CDN `<link>`. Lihat bagian “Migrasi Tailwind CDN → Vite”.
 - **Ditunda (bukan blocker mockup):** FE fungsional via API/DB, migrasi Vite, dan seluruh logic bisnis — dikerjakan kemudian per modul/tim.
+
+## Perbaikan tombol produk/batch + highlight sidebar (setelah konfirmasi layout global fix)
+
+- **`resources/views/master/products.blade.php` (`/master/produk`)**: tombol `Memuat`/`Kosong` tidak lagi `href` ke `dashboard.shell` (sebelumnya kliknya pindah halaman) — sekarang ketiganya (`Data`/`Memuat`/`Kosong`) adalah toggle state tabel yang sama (`href="#" onclick="return false;"` + `data-table-state`, `aria-pressed` ikut berubah, JS `preventDefault`). Tombol `Kolom` sekarang membuka panel pemilih kolom (checkbox per kolom Kode–Status; mencentang/menghapus centang menyembunyikan/menampilkan kolom tabel secara client-side; panel tertutup via klik luar/Escape). Tetap mockup hardcoded, tanpa API/DB.
+- **`resources/views/inventory/batches.blade.php` (`/inventory/batch`)**: tab `Semua`/`Segera Kedaluwarsa`/`Kedaluwarsa`/`Stok Menipis` sekarang memfilter baris tabel secara client-side (berdasarkan `data-batch-status` dan `data-qty` < 100 untuk menipis; ada baris kosong “Tidak ada batch untuk filter ini.” bila hasil kosong) dengan state aktif `aria-pressed`. Markup drawer `Kartu Stok` (`#kartu-drawer` + `#close-kartu-btn`, dari `Mockup/stok-per-batch.html`) yang sebelumnya hilang saat konversi Blade ditambahkan kembali sebagai drawer tetap di kanan (`fixed`, buka/tutup via tombol + Escape, `aria-expanded`), berisi mutasi stok Sanmol batch S260412. Header kolom duplikat `status` (berisi kode rak) diganti `Rak`.
+- **`resources/views/layouts/app.blade.php` (sidebar)**: menu aktif sekarang ditentukan per route (`request()->routeIs` per grup: dashboard*, penjualan*+shift.modal, pembelian*, inventory*, resep*, master*, keuangan*, laporan*, pengaturan/pengguna/log) dengan `aria-current="page"` — sebelumnya hanya Pengaturan yang hardcoded aktif. State aktif hijau `bg-primary-soft` + teks `text-on-primary-soft` + border kiri `border-primary` (pola mockup); item tidak aktif saat hover menjadi hijau-soft (`hover:bg-primary-soft hover:text-primary-dark`) dan saat ditekan (`active:bg-primary-dark active:text-surface`, hijau tua seperti gradient guest). Submenu Pengaturan hanya tampil saat grup Pengaturan aktif. `@yield('content')`/`@stack('scripts')`, route, dan logic tidak diubah.
+
+**Validasi:** `view:clear` OK; curl 30/30 route HTTP 200 tanpa CDN; highlight sidebar benar per route (dicek via HTML render: master→Master Data, batch→Stok, penjualan→Penjualan, keuangan, laporan, shift/modal→Penjualan, dll.); `Memuat`/`Kosong` kini `href="#"`; drawer + tab filter + panel kolom ter-render; sintaks JS inline kedua halaman lolos `node --check` dan semua `getElementById` ada di markup; CSS dev & build (Sail `npm run build`) memuat `hover:bg-primary-soft`, `active:bg-primary-dark`, dll.; `pint` passed. Verifikasi visual interaktif di browser user tetap diperlukan (hard refresh `Ctrl+Shift+R`).
+
+## Highlight sidebar diperkuat + dark mode
+
+- **Highlight aktif lebih terlihat** (`resources/views/layouts/app.blade.php`): state aktif menu sidebar yang sebelumnya `bg-primary-soft` (#F0FDFA, hampir putih di atas sidebar putih) diganti gradient hijau solid `from-primary-dark to-primary-deep` + teks putih + border kiri `border-l-primary-deep` + shadow tipis (keluarga warna sama dengan panel guest). Hover item tidak aktif diperkuat dari `primary-soft` menjadi `bg-primary/10` + `hover:text-primary-dark` (dan `dark:hover:text-primary-ring` di mode gelap); tekanan tetap `active:bg-primary-dark`. Submenu Pengaturan aktif memakai `bg-primary/15`. Catatan: sidebar memang `hidden` di bawah `lg` (perilaku lama) — di HP/tablet kecil menu tidak tampil sama sekali; drawer menu mobile belum dikerjakan.
+- **Dark mode berbasis token** (`resources/css/app.css`): karena utility warna mereferensikan `var(--color-*)`, mode gelap cukup dengan definisi-ulang variabel di `.dark` (`surface` #111827, `background` #0B1220, `neutral-900` #F8FAFC, `neutral-600` #CBD5E1, `outline` #334155, pasangan soft memakai nilai token `--color-dark-*` yang sudah ada: primary-soft #134E4A/on #99F6E4, success/warning/danger/info/controlled soft versi gelap, `on-primary` putih) + `color-scheme: dark`. Semua halaman berbasis token (layout app + guest + halaman mockup) ikut gelap tanpa mengubah markup per halaman; variant `dark:` Tailwind memakai `@custom-variant` yang sudah ada (`&:where(.dark, .dark *)`).
+- **Toggle tema**: tombol ikon bulan/matahari di topbar layout app dan pojok kanan atas layout guest (`data-theme-toggle`); script inline di `<head>` kedua layout memasang class `dark` sebelum render (tersimpan di `localStorage` `sia-theme`, default mengikuti `prefers-color-scheme`) untuk menghindari FOUC; handler klik di `resources/js/app.js` (flip class, simpan pilihan, sync `aria-pressed`/`aria-label`).
+- **Penyesuaian kontras dark**: teks di atas gradient hijau guest diganti eksplisit `text-white/*` (sebelumnya `text-surface`/`text-primary-soft/*` yang ikut berubah di mode gelap); ikon logo sidebar `text-white`; pill pada `penjualan/receipt-success` menjadi `text-white bg-slate-900/70` agar stabil di kedua mode. Halaman varian standalone (`dashboard/mobile`, `master/produk/gelap`, `master/produk/tablet`) tidak diubah — tidak ada toggle/init dark di sana.
+
+**Validasi:** logika toggle dijalankan via stub DOM Node (klik flip class + tersimpan + aria benar + klik di luar tombol no-op); `node --check` app.js OK; build Sail memuat override `.dark`, `dark:hover:text-primary-ring`, `bg-primary/10`, `border-l-primary-deep`; curl 30/30 route HTTP 200 tanpa CDN dan toggle+script init ter-render di layout app & guest; `pint` passed. Verifikasi visual interaktif (terang/gelap) di browser user tetap diperlukan.

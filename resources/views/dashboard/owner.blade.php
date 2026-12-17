@@ -6,9 +6,9 @@
 {{-- Mockup hardcoded (Blade) — field mengikuti api_contract_v1.md; referensi visual: Mockup/dashboard-pemilik.html. Tidak terhubung ke API/database. --}}
     
         <!-- Page Header with Date Range & Branch Filter -->
-        <div class="flex flex-wrap items-end justify-between gap-lg">
-          <div class="flex flex-col gap-xs">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-body-sm text-neutral-600">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-body text-body-sm text-neutral-600">
               <a href="{{ route('dashboard.shell') }}" class="hover:text-primary-dark">Beranda</a>
               <span aria-hidden="true">/</span>
               <span class="text-neutral-900 font-medium">Dashboard</span>
@@ -17,10 +17,10 @@
           </div>
 
           <!-- Filter Bar: Date Range & Branch -->
-          <div class="flex flex-wrap items-center gap-md">
-            <label class="flex items-center gap-sm bg-surface border border-outline rounded px-md h-10">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-2 bg-surface border border-outline rounded px-3 h-10">
               <span class="material-symbols-outlined text-[18px] text-neutral-600" aria-hidden="true">calendar_today</span>
-              <select aria-label="Pilih rentang tanggal" class="border-0 bg-transparent p-0 pr-xl font-body text-body-md text-neutral-900 focus:ring-0">
+              <select aria-label="Pilih rentang tanggal" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
                 <option selected>Hari Ini (03 Des 2026)</option>
                 <option>7 Hari Terakhir</option>
                 <option>30 Hari Terakhir</option>
@@ -28,9 +28,9 @@
               </select>
             </label>
 
-            <label class="flex items-center gap-sm bg-surface border border-outline rounded px-md h-10">
+            <label class="flex items-center gap-2 bg-surface border border-outline rounded px-3 h-10">
               <span class="material-symbols-outlined text-[18px] text-neutral-600" aria-hidden="true">storefront</span>
-              <select aria-label="Filter cabang" class="border-0 bg-transparent p-0 pr-xl font-body text-body-md text-neutral-900 focus:ring-0">
+              <select aria-label="Filter cabang" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
                 <option selected>Semua Cabang (3)</option>
                 <option>Cabang Pusat — Sudirman</option>
                 <option>Cabang Kemang</option>
@@ -41,50 +41,50 @@
         </div>
 
         <!-- Row of 4 KPI Tiles -->
-        <section aria-label="Ringkasan KPI" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
-          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-sm">
-            <div class="flex items-center justify-between gap-sm">
+        <section aria-label="Ringkasan KPI" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Penjualan Hari Ini — GET /sales?from&amp;to</span>
               <span class="material-symbols-outlined text-[20px] text-primary-dark" aria-hidden="true">payments</span>
             </div>
             <p data-design-text-token="display-lg" class="font-display text-display-lg text-neutral-900 tabular-nums">Rp 18.450.000</p>
-            <div class="flex items-center gap-xs font-label text-label-sm text-on-success-soft">
+            <div class="flex items-center gap-1 font-label text-label-sm text-on-success-soft">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
               <span data-design-text-token="label-sm">+12,4% vs kemarin</span>
             </div>
           </article>
 
-          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-sm">
-            <div class="flex items-center justify-between gap-sm">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Jumlah Transaksi</span>
               <span class="material-symbols-outlined text-[20px] text-primary-dark" aria-hidden="true">receipt_long</span>
             </div>
             <p data-design-text-token="display-lg" class="font-display text-display-lg text-neutral-900 tabular-nums">142</p>
-            <div class="flex items-center gap-xs font-label text-label-sm text-on-success-soft">
+            <div class="flex items-center gap-1 font-label text-label-sm text-on-success-soft">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
               <span data-design-text-token="label-sm">+8 transaksi vs kemarin</span>
             </div>
           </article>
 
-          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-sm">
-            <div class="flex items-center justify-between gap-sm">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Laba Kotor — Di luar API v1</span>
               <span class="material-symbols-outlined text-[20px] text-primary-dark" aria-hidden="true">account_balance</span>
             </div>
             <p data-design-text-token="display-lg" class="font-display text-display-lg text-neutral-900 tabular-nums">Rp 4.980.000</p>
-            <div class="flex items-center gap-xs font-label text-label-sm text-on-success-soft">
+            <div class="flex items-center gap-1 font-label text-label-sm text-on-success-soft">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
               <span data-design-text-token="label-sm">+9,1% vs kemarin</span>
             </div>
           </article>
 
-          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-sm">
-            <div class="flex items-center justify-between gap-sm">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Hutang Jatuh Tempo</span>
               <span class="material-symbols-outlined text-[20px] text-on-warning-soft" aria-hidden="true">event_busy</span>
             </div>
             <p data-design-text-token="display-lg" class="font-display text-display-lg text-neutral-900 tabular-nums">Rp 6.200.000</p>
-            <div class="flex items-center gap-xs font-label text-label-sm text-on-danger-soft">
+            <div class="flex items-center gap-1 font-label text-label-sm text-on-danger-soft">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
               <span data-design-text-token="label-sm">+Rp 1.400.000 vs kemarin</span>
             </div>
@@ -92,15 +92,15 @@
         </section>
 
         <!-- 8-col Line Chart + 4-col Top 5 Products -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- 8 Columns: Tren Penjualan — GET /sales?from&to -->
-          <article class="lg:col-span-8 bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-lg">
-            <header class="flex items-center justify-between gap-md">
+          <article class="lg:col-span-8 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-3">
               <div>
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Tren Penjualan — GET /sales?from&amp;to</h2>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Perbandingan omzet harian (Rp) terhadap rata-rata bulan lalu</p>
               </div>
-              <a role="button" href="{{ route('laporan.laba-rugi') }}" class="inline-flex items-center gap-xs h-9 px-md rounded border border-outline bg-surface text-neutral-900 font-label text-label-sm hover:bg-background">
+              <a role="button" href="{{ route('laporan.laba-rugi') }}" class="inline-flex items-center gap-1 h-9 px-3 rounded border border-outline bg-surface text-neutral-900 font-label text-label-sm hover:bg-background">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_chart</span>
                 <span data-design-text-token="label-sm">Lihat Tabel</span>
               </a>
@@ -148,12 +148,12 @@
             </div>
 
             <!-- Legend -->
-            <div class="flex items-center gap-xl pt-sm border-t border-outline">
-              <div class="flex items-center gap-sm">
+            <div class="flex items-center gap-6 pt-2 border-t border-outline">
+              <div class="flex items-center gap-2">
                 <span class="w-3 h-0.5 bg-primary inline-block" aria-hidden="true"></span>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Periode Berjalan</span>
               </div>
-              <div class="flex items-center gap-sm">
+              <div class="flex items-center gap-2">
                 <span class="w-3 h-0.5 bg-neutral-400 inline-block" aria-hidden="true"></span>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">30 Hari Sebelumnya</span>
               </div>
@@ -161,8 +161,8 @@
           </article>
 
           <!-- 4 Columns: Obat Terlaris Top 5 -->
-          <article class="lg:col-span-4 bg-surface border border-outline rounded-md p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg">
-            <header class="flex items-center justify-between gap-sm">
+          <article class="lg:col-span-4 bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
               <div>
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Obat Terlaris</h2>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">GET /reports/top-selling-products?from&amp;to&amp;limit=5</p>
@@ -171,35 +171,35 @@
             </header>
 
             <ol class="flex flex-col divide-y divide-outline">
-              <li class="py-md flex items-center justify-between gap-md">
+              <li class="py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 truncate">Paracetamol 500mg Strip</p>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600 tabular-nums">86 strip terjual</p>
                 </div>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 tabular-nums shrink-0">Rp 860.000</span>
               </li>
-              <li class="py-md flex items-center justify-between gap-md">
+              <li class="py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 truncate">Amoxicillin 500mg Kaplet</p>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600 tabular-nums">54 strip terjual</p>
                 </div>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 tabular-nums shrink-0">Rp 810.000</span>
               </li>
-              <li class="py-md flex items-center justify-between gap-md">
+              <li class="py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 truncate">Vitamin C 1000mg Hisap</p>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600 tabular-nums">38 botol terjual</p>
                 </div>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 tabular-nums shrink-0">Rp 1.330.000</span>
               </li>
-              <li class="py-md flex items-center justify-between gap-md">
+              <li class="py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 truncate">Omeprazole 20mg Kapsul</p>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600 tabular-nums">31 strip terjual</p>
                 </div>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 tabular-nums shrink-0">Rp 775.000</span>
               </li>
-              <li class="pt-md flex items-center justify-between gap-md">
+              <li class="pt-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900 truncate">Cetirizine 10mg Tablet</p>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600 tabular-nums">29 strip terjual</p>
@@ -211,11 +211,11 @@
         </section>
 
         <!-- Three Alert Cards -->
-        <section aria-label="Peringatan Stok dan Kedaluwarsa" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <section aria-label="Peringatan Stok dan Kedaluwarsa" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           <!-- GET /products?below_min=true (Amber) -->
-          <article class="bg-surface border border-outline border-l-4 border-l-warning rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-md">
-            <div class="flex flex-col gap-xs">
-              <div class="flex items-center gap-xs">
+          <article class="bg-surface border border-outline border-l-4 border-l-warning rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-[18px] text-on-warning-soft" aria-hidden="true">inventory</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">GET /products?below_min=true</h3>
               </div>
@@ -225,9 +225,9 @@
           </article>
 
           <!-- Segera Kedaluwarsa (Amber) -->
-          <article class="bg-surface border border-outline border-l-4 border-l-warning rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-md">
-            <div class="flex flex-col gap-xs">
-              <div class="flex items-center gap-xs">
+          <article class="bg-surface border border-outline border-l-4 border-l-warning rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-[18px] text-on-warning-soft" aria-hidden="true">schedule</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Segera Kedaluwarsa</h3>
               </div>
@@ -237,9 +237,9 @@
           </article>
 
           <!-- Sudah Kedaluwarsa (Red) -->
-          <article class="bg-surface border border-outline border-l-4 border-l-danger rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-md">
-            <div class="flex flex-col gap-xs">
-              <div class="flex items-center gap-xs">
+          <article class="bg-surface border border-outline border-l-4 border-l-danger rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-[18px] text-on-danger-soft" aria-hidden="true">error</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Sudah Kedaluwarsa</h3>
               </div>
@@ -251,7 +251,7 @@
 
         <!-- Bottom Table: Ringkasan Shift — Di luar API v1 -->
         <section class="bg-surface border border-outline rounded-md shadow-[0_1px_2px_rgba(15,23,42,0.06)] overflow-hidden">
-          <header class="px-xl py-lg border-b border-outline flex items-center justify-between gap-md">
+          <header class="px-6 py-4 border-b border-outline flex items-center justify-between gap-3">
             <div>
               <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900">Ringkasan Shift — Di luar API v1</h2>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Di luar API v1: rekap shift</p>
@@ -263,45 +263,45 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-outline bg-background">
-                  <th class="px-xl py-md font-label text-label-sm text-neutral-600">Kasir</th>
-                  <th class="px-lg py-md font-label text-label-sm text-neutral-600">Jam Buka</th>
-                  <th class="px-lg py-md font-label text-label-sm text-neutral-600 text-right">Total Penjualan</th>
-                  <th class="px-lg py-md font-label text-label-sm text-neutral-600 text-right">Selisih Kas</th>
-                  <th class="px-xl py-md font-label text-label-sm text-neutral-600">Status</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-neutral-600">Kasir</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-neutral-600">Jam Buka</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-neutral-600 text-right">Total Penjualan</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-neutral-600 text-right">Selisih Kas</th>
+                  <th class="px-6 py-3 font-label text-label-sm text-neutral-600">Status</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-outline">
                 <tr class="hover:bg-background">
-                  <td class="px-xl py-md font-body text-body-md text-neutral-900">Dewi Lestari (Cabang Pusat)</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-600 tabular-nums">08:00</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 9.240.000</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-600 text-right tabular-nums">Rp 0</td>
-                  <td class="px-xl py-md">
-                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  <td class="px-6 py-3 font-body text-body-md text-neutral-900">Dewi Lestari (Cabang Pusat)</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-600 tabular-nums">08:00</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 9.240.000</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-600 text-right tabular-nums">Rp 0</td>
+                  <td class="px-6 py-3">
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
                       <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
                       <span>Shift Buka</span>
                     </span>
                   </td>
                 </tr>
                 <tr class="hover:bg-background">
-                  <td class="px-xl py-md font-body text-body-md text-neutral-900">Budi Santoso (Cabang Kemang)</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-600 tabular-nums">08:05</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 5.610.000</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-600 text-right tabular-nums">Rp 0</td>
-                  <td class="px-xl py-md">
-                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  <td class="px-6 py-3 font-body text-body-md text-neutral-900">Budi Santoso (Cabang Kemang)</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-600 tabular-nums">08:05</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 5.610.000</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-600 text-right tabular-nums">Rp 0</td>
+                  <td class="px-6 py-3">
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
                       <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
                       <span>Shift Buka</span>
                     </span>
                   </td>
                 </tr>
                 <tr class="hover:bg-background">
-                  <td class="px-xl py-md font-body text-body-md text-neutral-900">Siti Rahmawati (Cabang Kelapa Gading)</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-600 tabular-nums">07:30</td>
-                  <td class="px-lg py-md font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 3.600.000</td>
-                  <td class="px-lg py-md font-body text-body-md text-on-danger-soft text-right tabular-nums">-Rp 15.000</td>
-                  <td class="px-xl py-md">
-                    <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-background text-neutral-600 border border-outline font-label text-label-sm">
+                  <td class="px-6 py-3 font-body text-body-md text-neutral-900">Siti Rahmawati (Cabang Kelapa Gading)</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-600 tabular-nums">07:30</td>
+                  <td class="px-4 py-3 font-body text-body-md text-neutral-900 text-right tabular-nums">Rp 3.600.000</td>
+                  <td class="px-4 py-3 font-body text-body-md text-on-danger-soft text-right tabular-nums">-Rp 15.000</td>
+                  <td class="px-6 py-3">
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-background text-neutral-600 border border-outline font-label text-label-sm">
                       <span class="w-2 h-2 rounded-full bg-neutral-400" aria-hidden="true"></span>
                       <span>Shift Tutup</span>
                     </span>
@@ -311,5 +311,5 @@
             </table>
           </div>
         </section>
-    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">Metrik selain dari endpoint tersebut (ditandai badge Di luar API v1 pada mockup) tidak memiliki sumber kontrak v1. Laporan v1: top-selling, slow-moving, expiring-batches, below-cost-sales.</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products (from, to, limit, order_by=qty|revenue|profit, product_category_id), GET /stock/batches (expiring_within_days, expired), GET /payables?overdue=true.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik selain dari endpoint tersebut (ditandai badge Di luar API v1 pada mockup) tidak memiliki sumber kontrak v1. Laporan v1: top-selling, slow-moving, expiring-batches, below-cost-sales.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products (from, to, limit, order_by=qty|revenue|profit, product_category_id), GET /stock/batches (expiring_within_days, expired), GET /payables?overdue=true.</p></section>
 @endsection

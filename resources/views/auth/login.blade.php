@@ -3,54 +3,58 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <section class="w-full max-w-md bg-surface border border-outline rounded-md p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-        <header class="mb-xl flex flex-col gap-xs">
-            <h2 class="font-headline text-headline-lg text-neutral-900">Masuk ke Akun Anda</h2>
-            <p class="font-body text-body-md text-neutral-600 text-balance">Gunakan kode tenant, email, dan kata sandi yang terdaftar di apotek Anda.</p>
+    {{--
+        Mockup hardcoded (tanpa API/DB/logic auth).
+        Kontrak API (referensi, tidak ditampilkan ke user):
+        POST /auth/login — tenant_code*, email*, password*, device_name (web).
+        Respons: token, token_type Bearer, expires_at.
+    --}}
+    <section class="w-full bg-surface border border-outline rounded-xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
+        <header class="mb-6 sm:mb-8 flex flex-col gap-2">
+            <p class="font-label text-label-sm text-primary-dark uppercase tracking-[0.08em]">Akses akun</p>
+            <h2 class="font-headline text-[28px] leading-9 text-neutral-900">Masuk ke akun Anda</h2>
+            <p class="font-body text-body-md leading-6 text-neutral-600 max-w-[320px]">Gunakan kode tenant, email, dan kata sandi yang terdaftar.</p>
         </header>
 
-        <form class="flex flex-col gap-lg" onsubmit="return false;">
-            <label class="flex flex-col gap-xs">
-                <span class="font-label text-label-sm text-neutral-900">Kode Tenant <span class="text-danger">*</span></span>
-                <span class="relative flex items-center">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-md pointer-events-none" aria-hidden="true">apartment</span>
-                    <input name="tenant_code" type="text" required placeholder="tenant_code" autocomplete="organization" class="w-full h-10 pl-2xl pr-md rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
-                </span>
-                <span class="font-body text-body-sm text-neutral-500">tenant_code — wajib; email unik per tenant</span>
-            </label>
+        <form class="flex flex-col gap-5" onsubmit="return false;">
+            <div class="flex flex-col gap-1.5">
+                <label for="tenant_code" class="font-label text-label-sm text-neutral-900">Kode Tenant <span class="text-danger">*</span></label>
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">apartment</span>
+                    <input id="tenant_code" name="tenant_code" type="text" required placeholder="Contoh: apt-sehat" autocomplete="organization" class="block w-full h-11 pl-10 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                </div>
+            </div>
 
-            <label class="flex flex-col gap-xs">
-                <span class="font-label text-label-sm text-neutral-900">Email <span class="text-danger">*</span></span>
-                <span class="relative flex items-center">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-md pointer-events-none" aria-hidden="true">mail</span>
-                    <input name="email" type="email" required placeholder="email" inputmode="email" autocomplete="email" class="w-full h-10 pl-2xl pr-md rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
-                </span>
-            </label>
+            <div class="flex flex-col gap-1.5">
+                <label for="email" class="font-label text-label-sm text-neutral-900">Email <span class="text-danger">*</span></label>
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                    <input id="email" name="email" type="email" required placeholder="nama@apotek.com" inputmode="email" autocomplete="email" class="block w-full h-11 pl-10 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                </div>
+            </div>
 
-            <label class="flex flex-col gap-xs">
-                <span class="font-label text-label-sm text-neutral-900">Kata Sandi <span class="text-danger">*</span></span>
-                <span class="relative flex items-center">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-md pointer-events-none" aria-hidden="true">lock</span>
-                    <input id="login-password" name="password" type="password" required placeholder="password" autocomplete="current-password" class="w-full h-10 pl-2xl pr-2xl rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
-                    <button type="button" id="toggle-password" aria-label="Tampilkan kata sandi" class="absolute right-sm w-8 h-8 rounded inline-flex items-center justify-center text-neutral-400 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
+            <div class="flex flex-col gap-1.5">
+                <label for="login-password" class="font-label text-label-sm text-neutral-900">Kata Sandi <span class="text-danger">*</span></label>
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                    <input id="login-password" name="password" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="block w-full h-11 pl-10 pr-11 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                    <button type="button" id="toggle-password" aria-label="Tampilkan kata sandi" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-neutral-900 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
                         <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                     </button>
-                </span>
-            </label>
+                </div>
+            </div>
 
             <input type="hidden" name="device_name" value="web">
-            <p class="font-body text-body-sm text-neutral-500">device_name dikirim otomatis dari perangkat/sesi ini.</p>
 
-            <a href="{{ route('pilih-cabang') }}" class="w-full inline-flex items-center justify-center gap-sm h-11 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors duration-state-change">
+            <a href="{{ route('pilih-cabang') }}" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring focus-visible:ring-offset-2 transition-colors">
                 <span>Masuk</span>
             </a>
         </form>
 
-        <footer class="mt-xl pt-lg border-t border-outline text-center">
-            <p class="font-body text-body-sm text-neutral-600">Mengalami kendala masuk? Hubungi Admin Apotek Anda.</p>
-        </footer>
+        <p class="mt-6 pt-5 border-t border-outline text-center font-body text-body-sm text-neutral-600">
+            Mengalami kendala masuk? Hubungi admin apotek Anda.
+        </p>
     </section>
-    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>POST /auth/login</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">tenant_code*, email*, password*, device_name (web). Respons: token, token_type Bearer, expires_at.</p></section>
 @endsection
 
 @push('scripts')

@@ -1,9 +1,180 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/forms';
 
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind v4 defaults border color to currentColor; mockup uses outline as default border color. */
+@theme inline {
+    --default-border-color: var(--color-outline);
+    --default-ring-color: var(--color-primary-ring);
+    --default-divide-color: var(--color-outline);
 }
+
+@theme {
+    /* Fonts (mockup memakai Inter; Manrope/Public Sans dimuat via <link> untuk kompatibilitas) */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Inter', sans-serif;
+    --font-headline: 'Inter', sans-serif;
+    --font-title: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-label: 'Inter', sans-serif;
+    --font-pos: 'Inter', sans-serif;
+    --font-manrope: 'Manrope', sans-serif;
+
+    /* Colors */
+    --color-primary: #0D9488;
+    --color-on-primary: #1D1D1D;
+    --color-primary-dark: #0F766E;
+    --color-primary-deep: #115E59;
+    --color-primary-soft: #F0FDFA;
+    --color-on-primary-soft: #0F766E;
+    --color-primary-ring: #5EEAD4;
+    --color-neutral-900: #0F172A;
+    --color-neutral-600: #475569;
+    --color-neutral-400: #94A3B8;
+    --color-neutral-300: #CBD5E1;
+    --color-outline: #E2E8F0;
+    --color-background: #F8FAFC;
+    --color-on-background: #0F172A;
+    --color-surface: #FFFFFF;
+    --color-on-surface: #0F172A;
+    --color-surface-variant: #F8FAFC;
+    --color-on-surface-variant: #475569;
+    --color-success: #16A34A;
+    --color-on-success: #272727;
+    --color-success-soft: #F0FDF4;
+    --color-on-success-soft: #15803D;
+    --color-warning: #F59E0B;
+    --color-on-warning: #0F172A;
+    --color-warning-soft: #FFFBEB;
+    --color-on-warning-soft: #B45309;
+    --color-danger: #DC2626;
+    --color-on-danger: #FFFFFF;
+    --color-danger-soft: #FEF2F2;
+    --color-on-danger-soft: #B91C1C;
+    --color-info: #2563EB;
+    --color-on-info: #FFFFFF;
+    --color-info-soft: #EFF6FF;
+    --color-on-info-soft: #1D4ED8;
+    --color-controlled: #7C3AED;
+    --color-on-controlled: #FFFFFF;
+    --color-controlled-soft: #F5F3FF;
+    --color-on-controlled-soft: #6D28D9;
+    --color-dark-background: #0B1220;
+    --color-dark-surface: #111827;
+    --color-dark-border: #1F2937;
+    --color-dark-primary: #2DD4BF;
+    --color-dark-on-primary: #0F172A;
+    --color-dark-primary-soft: #134E4A;
+    --color-dark-on-primary-soft: #99F6E4;
+    --color-dark-text: #E5E7EB;
+    --color-dark-text-muted: #94A3B8;
+    --color-dark-success-soft: #14532D;
+    --color-dark-on-success-soft: #BBF7D0;
+    --color-dark-warning-soft: #451A03;
+    --color-dark-on-warning-soft: #FDE68A;
+    --color-dark-danger-soft: #450A0A;
+    --color-dark-on-danger-soft: #FECACA;
+    --color-dark-info-soft: #172554;
+    --color-dark-on-info-soft: #BFDBFE;
+    --color-dark-controlled-soft: #2E1065;
+    --color-dark-on-controlled-soft: #DDD6FE;
+
+    /* Radius */
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /*
+     * Skala container untuk max-w-* Tailwind v4 (didefinisikan eksplisit).
+     * JANGAN tambahkan token --spacing-xs/sm/md/lg/xl/2xl/3xl di sini:
+     * di Tailwind v4, --spacing-<nama> menang atas --container-<nama> pada
+     * utility max-w-<nama>, sehingga max-w-xl menyusut ke 24px (penyebab
+     * layout menyempit di seluruh aplikasi). Utility spacing bernama dari
+     * mockup (p-lg, gap-md, ...) sudah dikonversi ke skala numerik v4
+     * (lg->4, md->3, xl->6) dengan nilai px yang sama.
+     */
+    --container-xs: 20rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --container-lg: 32rem;
+    --container-xl: 36rem;
+    --container-2xl: 42rem;
+    --container-3xl: 48rem;
+
+    /* Typography tokens */
+    --text-display-lg: 28px;
+    --text-display-lg--line-height: 36px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+    --text-headline-lg: 24px;
+    --text-headline-lg--line-height: 32px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 700;
+    --text-headline-md: 20px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--letter-spacing: 0px;
+    --text-headline-md--font-weight: 600;
+    --text-title-lg: 16px;
+    --text-title-lg--line-height: 24px;
+    --text-title-lg--letter-spacing: 0px;
+    --text-title-lg--font-weight: 600;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-body-md--letter-spacing: 0px;
+    --text-body-md--font-weight: 400;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0px;
+    --text-label-lg--font-weight: 600;
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--letter-spacing: 0px;
+    --text-label-sm--font-weight: 500;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 16px;
+    --text-body-sm--letter-spacing: 0px;
+    --text-body-sm--font-weight: 400;
+    --text-pos-total: 40px;
+    --text-pos-total--line-height: 48px;
+    --text-pos-total--letter-spacing: -0.5px;
+    --text-pos-total--font-weight: 700;
+    --text-pos-total-mobile: 32px;
+    --text-pos-total-mobile--line-height: 40px;
+    --text-pos-total-mobile--letter-spacing: -0.25px;
+    --text-pos-total-mobile--font-weight: 700;
+}
+
+/* Material Symbols: jaga ikon tetap kotak 1em agar tidak meluber (dipakai semua halaman mockup) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+
+/* Global layout safeguards (mockup hardening) */
+@layer base {
+  *, ::before, ::after, ::backdrop {
+    border-color: var(--color-outline);
+  }
+}
+html, body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+table { width: 100%; }

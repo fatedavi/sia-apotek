@@ -3,62 +3,67 @@
 @section('title', 'Pilih Cabang')
 
 @section('content')
-    <section class="w-full max-w-lg bg-surface border border-outline rounded-md p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xl">
-        <header class="flex flex-col gap-xs">
-            <div class="flex items-center justify-between gap-md">
-                <h2 class="font-headline text-headline-lg text-neutral-900">Pilih Cabang</h2>
-                <span class="font-label text-label-sm text-neutral-600">apt. Rina Kusuma</span>
+    {{--
+        Mockup hardcoded (tanpa API/DB/logic auth).
+        Kontrak API (referensi, tidak ditampilkan ke user):
+        GET /branches; header X-Branch-Id pada endpoint terikat cabang.
+        Field Branch: code, name, address, license_number, pharmacist_in_charge_id, is_main.
+    --}}
+    <section class="w-full bg-surface border border-outline rounded-xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-6">
+        <header class="flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-3">
+                <p class="font-label text-label-sm text-primary-dark uppercase tracking-[0.08em]">Sesi masuk</p>
+                <span class="inline-flex items-center rounded-full bg-background border border-outline px-3 py-1 font-label text-label-sm text-neutral-600 shrink-0">apt. Rina Kusuma</span>
             </div>
-            
-            <p class="font-body text-body-sm text-neutral-500">Field Branch: code, name, address, license_number, pharmacist_in_charge_id, is_main.</p>
+            <h2 class="font-headline text-[28px] leading-9 text-neutral-900">Pilih cabang</h2>
+            <p class="font-body text-body-md leading-6 text-neutral-600 max-w-[340px]">Pilih cabang yang akan kamu gunakan untuk sesi ini.</p>
         </header>
 
-        <div id="branch-list" role="radiogroup" aria-label="Daftar cabang apotek" class="flex flex-col gap-md">
-            <div role="radio" aria-checked="true" tabindex="0" class="branch-card cursor-pointer rounded-md border border-primary bg-primary-soft p-lg flex items-start justify-between gap-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
-                <div class="flex items-start gap-md min-w-0">
-                    <div class="w-10 h-10 rounded bg-surface border border-outline flex items-center justify-center shrink-0 text-primary-dark"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
-                    <div class="flex flex-col gap-xs min-w-0">
+        <div id="branch-list" role="radiogroup" aria-label="Daftar cabang apotek" class="flex flex-col gap-3">
+            <div role="radio" aria-checked="true" tabindex="0" class="branch-card cursor-pointer rounded-lg border border-primary bg-primary-soft p-4 flex items-start justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-surface border border-outline flex items-center justify-center shrink-0 text-primary-dark"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
+                    <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Pusat — Sudirman</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Jend. Sudirman Kav. 45, Jakarta Pusat</p>
-                        <p class="font-body text-body-sm text-neutral-500">code: CAB-01 · license_number: 440/128/SIA/2026 · pharmacist_in_charge_id: 1 · is_main: true</p>
+                        <p class="font-body text-body-sm text-neutral-500">CAB-01 · SIA 440/128/SIA/2026</p>
                     </div>
                 </div>
-                <span class="inline-flex items-center justify-center gap-xs px-md py-xs rounded-full bg-success-soft text-on-success-soft font-label text-label-sm shrink-0"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Cabang Utama</span></span>
+                <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm shrink-0"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Utama</span></span>
             </div>
 
-            <div role="radio" aria-checked="false" tabindex="0" class="branch-card cursor-pointer rounded-md border border-outline bg-surface p-lg flex items-start justify-between gap-md hover:border-primary hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
-                <div class="flex items-start gap-md min-w-0">
-                    <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-neutral-600"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
-                    <div class="flex flex-col gap-xs min-w-0">
+            <div role="radio" aria-checked="false" tabindex="0" class="branch-card cursor-pointer rounded-lg border border-outline bg-surface p-4 flex items-start justify-between gap-3 hover:border-primary/50 hover:bg-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-background border border-outline flex items-center justify-center shrink-0 text-neutral-600"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
+                    <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Kemang</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Kemang Raya No. 12, Jakarta Selatan</p>
-                        <p class="font-body text-body-sm text-neutral-500">code: CAB-02 · license_number: 440/129/SIA/2026 · pharmacist_in_charge_id: 2 · is_main: false</p>
+                        <p class="font-body text-body-sm text-neutral-500">CAB-02 · SIA 440/129/SIA/2026</p>
                     </div>
                 </div>
-                <span class="inline-flex items-center justify-center gap-xs px-md py-xs rounded-full bg-info-soft text-on-info-soft font-label text-label-sm shrink-0"><span class="w-2 h-2 rounded-full bg-info" aria-hidden="true"></span><span>Cabang</span></span>
+                <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-background border border-outline text-neutral-600 font-label text-label-sm shrink-0">Cabang</span>
             </div>
 
-            <div role="radio" aria-checked="false" tabindex="0" class="branch-card cursor-pointer rounded-md border border-outline bg-surface p-lg flex items-start justify-between gap-md hover:border-primary hover:bg-background transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
-                <div class="flex items-start gap-md min-w-0">
-                    <div class="w-10 h-10 rounded bg-background border border-outline flex items-center justify-center shrink-0 text-neutral-600"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
-                    <div class="flex flex-col gap-xs min-w-0">
+            <div role="radio" aria-checked="false" tabindex="0" class="branch-card cursor-pointer rounded-lg border border-outline bg-surface p-4 flex items-start justify-between gap-3 hover:border-primary/50 hover:bg-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-background border border-outline flex items-center justify-center shrink-0 text-neutral-600"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span></div>
+                    <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Kelapa Gading</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Boulevard Barat Blok LC 6, Jakarta Utara</p>
-                        <p class="font-body text-body-sm text-neutral-500">code: CAB-03 · license_number: — · pharmacist_in_charge_id: — · is_main: false</p>
+                        <p class="font-body text-body-sm text-neutral-500">CAB-03 · SIA belum diisi</p>
                     </div>
                 </div>
-                <span class="inline-flex items-center justify-center gap-xs px-md py-xs rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm shrink-0"><span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span><span>Cabang</span></span>
+                <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-background border border-outline text-neutral-600 font-label text-label-sm shrink-0">Cabang</span>
             </div>
         </div>
 
-        <div class="flex flex-col gap-md">
-            <a href="{{ route('pengguna-dan-peran') }}" class="w-full inline-flex items-center justify-center gap-sm h-11 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring transition-colors duration-state-change">
-                <span>Gunakan Cabang Ini (X-Branch-Id)</span>
+        <div class="flex flex-col gap-3 pt-1">
+            <a href="{{ route('pengguna-dan-peran') }}" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring focus-visible:ring-offset-2 transition-colors">
+                <span>Gunakan cabang ini</span>
             </a>
-            <a href="{{ route('login') }}" class="text-center font-label text-label-sm text-neutral-600 hover:text-primary-dark">Kembali ke halaman masuk</a>
+            <a href="{{ route('login') }}" class="inline-flex items-center justify-center h-10 font-label text-label-sm text-neutral-600 hover:text-primary-dark">Kembali ke halaman masuk</a>
         </div>
     </section>
-    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /branches; header X-Branch-Id pada endpoint terikat cabang</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">Branch: code, name, address, license_number, pharmacist_in_charge_id, is_main.</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Pilih cabang aktif. Header X-Branch-Id dikirim ke endpoint terikat cabang.</p></section>
 @endsection
 
 @push('scripts')

@@ -4,16 +4,16 @@
 
 @section('content')
 {{-- Mockup hardcoded (Blade) — field mengikuti api_contract_v1.md; referensi visual: Mockup/pembayaran-berhasil.html. Tidak terhubung ke API/database. --}}
-    <div class="flex flex-wrap items-center justify-center gap-2xl">
+    <div class="flex flex-wrap items-center justify-center gap-8">
     
       <!-- Payment Success Modal -->
-      <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-md bg-surface border border-outline rounded-lg p-2xl shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-md bg-surface border border-outline rounded-lg p-8 shadow-[0_10px_30px_rgba(15,23,42,0.15)] flex flex-col gap-6">
         <!-- Header with Green Check Icon -->
-        <div class="flex flex-col items-center text-center gap-md">
+        <div class="flex flex-col items-center text-center gap-3">
           <div class="w-16 h-16 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center">
             <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
           </div>
-          <div class="flex flex-col gap-xs">
+          <div class="flex flex-col gap-1">
             <h1 id="modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-neutral-900">
               Pembayaran Berhasil
             </h1>
@@ -24,7 +24,7 @@
         </div>
 
         <!-- Payment Breakdown -->
-        <div class="bg-background border border-outline rounded-md p-lg flex flex-col gap-md">
+        <div class="bg-background border border-outline rounded-md p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <span data-design-text-token="body-md" class="font-body text-body-md text-neutral-600">Total Tagihan</span>
             <span data-design-text-token="title-lg" class="font-title text-title-lg text-neutral-900 tabular-nums">Rp 185.500</span>
@@ -33,26 +33,26 @@
             <span data-design-text-token="body-md" class="font-body text-body-md text-neutral-600">Dibayar (Tunai)</span>
             <span data-design-text-token="body-md" class="font-body text-body-md text-neutral-900 tabular-nums">Rp 200.000</span>
           </div>
-          <div class="pt-md border-t border-outline flex items-center justify-between">
+          <div class="pt-3 border-t border-outline flex items-center justify-between">
             <span data-design-text-token="label-lg" class="font-label text-label-lg text-neutral-900">Kembalian</span>
             <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-success-soft tabular-nums">Rp 14.500</span>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex flex-col gap-md">
-          <div class="grid grid-cols-2 gap-md">
-            <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center gap-sm h-10 px-md rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
+        <div class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-3">
+            <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center gap-2 h-10 px-3 rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
               <span data-design-text-token="label-lg">Cetak Struk</span>
             </a>
-            <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center gap-sm h-10 px-md rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
+            <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center gap-2 h-10 px-3 rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medication</span>
               <span data-design-text-token="label-lg">Cetak Etiket Obat</span>
             </a>
           </div>
 
-          <a role="button" href="{{ route('penjualan.kasir') }}" class="w-full inline-flex items-center justify-center gap-sm h-12 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+          <a role="button" href="{{ route('penjualan.kasir') }}" class="w-full inline-flex items-center justify-center gap-2 h-12 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
             <span data-design-text-token="label-lg">Transaksi Baru</span>
           </a>
@@ -60,21 +60,21 @@
       </section>
 
       <!-- 80mm Thermal Receipt Preview -->
-      <aside aria-label="Pratinjau Struk — receipt.paper_width (80mm)" class="flex flex-col items-center gap-sm">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-surface bg-neutral-900/70 px-md py-xs rounded-full">
+      <aside aria-label="Pratinjau Struk — receipt.paper_width (80mm)" class="flex flex-col items-center gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-white bg-slate-900/70 px-3 py-1 rounded-full">
           Pratinjau Struk — receipt.paper_width (80mm)
         </span>
 
-        <div class="w-80 bg-surface text-neutral-900 border border-outline rounded-md p-lg shadow-[0_10px_30px_rgba(15,23,42,0.15)] font-mono text-[12px] leading-relaxed">
+        <div class="w-80 bg-surface text-neutral-900 border border-outline rounded-md p-4 shadow-[0_10px_30px_rgba(15,23,42,0.15)] font-mono text-[12px] leading-relaxed">
           <!-- Pharmacy Header -->
-          <div class="text-center pb-md border-b border-dashed border-neutral-300">
+          <div class="text-center pb-3 border-b border-dashed border-neutral-300">
             <p class="font-bold text-[14px] text-neutral-900">APOTEK SEHAT SENTOSA</p>
             <p class="text-neutral-600">Jl. Jend. Sudirman Kav. 45, Jakarta Pusat</p>
             <p class="text-neutral-600">Telp: (021) 555-0192 | SIA: 440/128/2026</p>
           </div>
 
           <!-- Meta Info -->
-          <div class="py-sm border-b border-dashed border-neutral-300 flex flex-col gap-xs tabular-nums">
+          <div class="py-2 border-b border-dashed border-neutral-300 flex flex-col gap-1 tabular-nums">
             <div class="flex justify-between">
               <span class="text-neutral-600">No. Struk</span>
               <span>INV/20261203/0142</span>
@@ -90,7 +90,7 @@
           </div>
 
           <!-- Item List -->
-          <div class="py-sm border-b border-dashed border-neutral-300 flex flex-col gap-sm tabular-nums">
+          <div class="py-2 border-b border-dashed border-neutral-300 flex flex-col gap-2 tabular-nums">
             <div>
               <p class="font-semibold">Paracetamol 500mg (Strip)</p>
               <div class="flex justify-between text-neutral-600">
@@ -115,7 +115,7 @@
           </div>
 
           <!-- Totals -->
-          <div class="py-sm border-b border-dashed border-neutral-300 flex flex-col gap-xs tabular-nums">
+          <div class="py-2 border-b border-dashed border-neutral-300 flex flex-col gap-1 tabular-nums">
             <div class="flex justify-between">
               <span class="text-neutral-600">Subtotal</span>
               <span>Rp 170.000</span>
@@ -128,7 +128,7 @@
               <span class="text-neutral-600">PPN (vat_rate_pct)</span>
               <span>Rp 18.700</span>
             </div>
-            <div class="flex justify-between font-bold text-[14px] pt-xs border-t border-outline">
+            <div class="flex justify-between font-bold text-[14px] pt-1 border-t border-outline">
               <span>TOTAL</span>
               <span>Rp 185.500</span>
             </div>
@@ -143,13 +143,13 @@
           </div>
 
           <!-- Footer -->
-          <div class="pt-md text-center text-neutral-600">
+          <div class="pt-3 text-center text-neutral-600">
             <p class="font-semibold text-neutral-900">Terima kasih, semoga lekas sembuh</p>
-            <p class="mt-xs">Barang yang sudah dibeli tidak dapat dikembalikan kecuali kesalahan resep.</p>
+            <p class="mt-1">Barang yang sudah dibeli tidak dapat dikembalikan kecuali kesalahan resep.</p>
           </div>
         </div>
       </aside>
 
     </div>
-    <section class="mt-xl border rounded-md p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-xs">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales/{id}/receipt</strong></p><p class="font-body text-body-sm text-neutral-600 mt-sm">Receipt: sale (number, sale_at, items, payments, total_amount, change_amount), branch (name, address, license_number), pharmacist_name, receipt_settings (receipt.header, receipt.footer, receipt.paper_width).</p><p class="font-body text-body-sm text-neutral-600 mt-sm">Field kontrak v1 — GET /sales/{id}/receipt — sale, branch, pharmacist_name, receipt_settings (receipt.header, receipt.footer, receipt.paper_width). Sale: number, status=pending|posted|void, rounding_amount, change_amount, payment_status, cogs_amount.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales/{id}/receipt</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Receipt: sale (number, sale_at, items, payments, total_amount, change_amount), branch (name, address, license_number), pharmacist_name, receipt_settings (receipt.header, receipt.footer, receipt.paper_width).</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /sales/{id}/receipt — sale, branch, pharmacist_name, receipt_settings (receipt.header, receipt.footer, receipt.paper_width). Sale: number, status=pending|posted|void, rounding_amount, change_amount, payment_status, cogs_amount.</p></section>
 @endsection
