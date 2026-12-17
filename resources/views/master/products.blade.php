@@ -35,7 +35,7 @@
           <div class="flex flex-wrap items-center gap-3 flex-1">
             <div class="relative flex items-center w-64">
               <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-              <input type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-8 pr-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
+              <input type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
             </div>
 
             <select aria-label="product_category_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
@@ -94,7 +94,7 @@
 
         <!-- Bulk Action Bar (Visible when rows selected) -->
         <section aria-label="Aksi massal" class="bg-primary-soft border border-primary rounded-md px-4 py-3 flex items-center justify-between gap-3">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-soft tabular-nums">
+          <span id="bulk-count" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-soft tabular-nums">
             2 obat dipilih
           </span>
           <div class="flex items-center gap-2">
@@ -113,7 +113,7 @@
             <table id="products-table" class="w-full text-left border-collapse">
               <thead class="sticky top-0 z-10 bg-background">
                 <tr class="border-b border-outline">
-                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></th>
+                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" id="products-select-all" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Kode</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Nama Obat</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Golongan</th>
@@ -127,7 +127,7 @@
               <tbody id="state-data" class="divide-y divide-outline">
                 <!-- Row 1 (Selected) -->
                 <tr class="bg-primary-soft/50 hover:bg-primary-soft">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Paracetamol 500mg" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Paracetamol 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0014</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Sanmol 500mg Tablet</p>
@@ -155,7 +155,7 @@
 
                 <!-- Row 2 (Selected, Controlled Purple Badge) -->
                 <tr class="bg-primary-soft/50 hover:bg-primary-soft">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Codeine 10mg" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Codeine 10mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0089</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Codipront 10mg Kapsul</p>
@@ -187,7 +187,7 @@
 
                 <!-- Row 3 (Psikotropika, Out of Stock) -->
                 <tr class="hover:bg-background">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Alprazolam 0.5mg" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Alprazolam 0.5mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0112</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Zypraz 0,5mg Tablet</p>
@@ -219,7 +219,7 @@
 
                 <!-- Row 4 (Obat Keras) -->
                 <tr class="hover:bg-background">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Amoxicillin 500mg" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Amoxicillin 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0023</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Amoxsan 500mg Kapsul</p>
@@ -374,6 +374,46 @@
               cell.classList.toggle('hidden', !checkbox.checked);
             });
           });
+        });
+      }
+
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var bulkCount = document.getElementById('bulk-count');
+      function syncRowHighlight(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/50', 'hover:bg-primary-soft');
+        } else {
+          row.classList.remove('bg-primary-soft/50', 'hover:bg-primary-soft');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncBulkCount() {
+        if (!bulkCount) return;
+        var checked = document.querySelectorAll('.row-select:checked');
+        bulkCount.textContent = checked.length + ' obat dipilih';
+        var selectAllBox = document.getElementById('products-select-all');
+        if (selectAllBox) selectAllBox.checked = checked.length > 0 && checked.length === rowCheckboxes.length;
+      }
+      var rowCheckboxes = document.querySelectorAll('.row-select');
+      rowCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+          syncRowHighlight(checkbox);
+          syncBulkCount();
+        });
+        syncRowHighlight(checkbox);
+      });
+      syncBulkCount();
+      var selectAll = document.getElementById('products-select-all');
+      if (selectAll) {
+        selectAll.addEventListener('change', function () {
+          rowCheckboxes.forEach(function (checkbox) {
+            checkbox.checked = selectAll.checked;
+            syncRowHighlight(checkbox);
+          });
+          syncBulkCount();
         });
       }
     })();

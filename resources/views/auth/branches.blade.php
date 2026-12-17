@@ -26,7 +26,7 @@
                     <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Pusat — Sudirman</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Jend. Sudirman Kav. 45, Jakarta Pusat</p>
-                        <p class="font-body text-body-sm text-neutral-500">CAB-01 · SIA 440/128/SIA/2026</p>
+                        <p class="font-body text-body-sm text-neutral-600">CAB-01 · SIA 440/128/SIA/2026</p>
                     </div>
                 </div>
                 <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm shrink-0"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Utama</span></span>
@@ -38,7 +38,7 @@
                     <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Kemang</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Kemang Raya No. 12, Jakarta Selatan</p>
-                        <p class="font-body text-body-sm text-neutral-500">CAB-02 · SIA 440/129/SIA/2026</p>
+                        <p class="font-body text-body-sm text-neutral-600">CAB-02 · SIA 440/129/SIA/2026</p>
                     </div>
                 </div>
                 <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-background border border-outline text-neutral-600 font-label text-label-sm shrink-0">Cabang</span>
@@ -50,7 +50,7 @@
                     <div class="flex flex-col gap-1 min-w-0">
                         <h3 class="font-title text-title-lg text-neutral-900">Cabang Kelapa Gading</h3>
                         <p class="font-body text-body-sm text-neutral-600">Jl. Boulevard Barat Blok LC 6, Jakarta Utara</p>
-                        <p class="font-body text-body-sm text-neutral-500">CAB-03 · SIA belum diisi</p>
+                        <p class="font-body text-body-sm text-neutral-600">CAB-03 · SIA belum diisi</p>
                     </div>
                 </div>
                 <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full bg-background border border-outline text-neutral-600 font-label text-label-sm shrink-0">Cabang</span>

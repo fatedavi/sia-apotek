@@ -12,7 +12,7 @@
         <section class="bg-surface border border-outline rounded-md p-3 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-2">
           <div class="relative flex items-center">
             <span class="material-symbols-outlined text-[20px] text-primary-dark absolute left-3 pointer-events-none" aria-hidden="true">qr_code_scanner</span>
-            <input type="search" autofocus placeholder="Pindai barcode atau ketik nama obat / kode (F2)..." aria-label="Pindai barcode atau cari obat" class="w-full h-12 pl-8 pr-4 rounded border border-primary bg-surface font-body text-body-md text-neutral-900 focus:ring-2 focus:ring-primary-ring">
+            <input type="search" autofocus placeholder="Pindai barcode atau ketik nama obat / kode (F2)..." aria-label="Pindai barcode atau cari obat" class="w-full h-12 pl-12 pr-4 rounded border border-primary bg-surface font-body text-body-md text-neutral-900 focus:ring-2 focus:ring-primary-ring">
           </div>
           <!-- Quick Drug Suggestions with Stock & Expiry -->
           <div class="flex flex-wrap items-center gap-2 text-body-sm">
@@ -152,7 +152,7 @@
         <!-- POS Grand Total -->
         <div class="p-3 rounded bg-primary-soft flex flex-col gap-1 tabular-nums">
           <span class="font-label text-label-sm text-on-primary-soft">Total Tagihan</span>
-          <span class="font-pos text-pos-total text-primary-deep">Rp 133.200</span>
+          <span class="font-pos text-pos-total text-primary-deep dark:text-on-primary-soft">Rp 133.200</span>
         </div>
 
         <!-- Payment Methods -->

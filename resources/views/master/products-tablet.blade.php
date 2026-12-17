@@ -62,7 +62,7 @@
       <header class="h-16 bg-surface border-b border-outline px-4 flex items-center justify-between gap-3 sticky top-0 z-10">
         <div class="relative flex items-center w-full max-w-sm">
           <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-          <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-11 pl-8 pr-4 rounded border border-outline bg-background font-body text-body-md">
+          <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-11 pl-11 pr-4 rounded border border-outline bg-background font-body text-body-md">
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1 h-11 px-3 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
@@ -104,7 +104,7 @@
           <div class="flex flex-wrap items-center gap-2 flex-1">
             <div class="relative flex items-center w-56">
               <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-              <input type="search" placeholder="Cari obat..." class="w-full h-11 pl-8 pr-3 rounded border border-outline bg-surface font-body text-body-md">
+              <input type="search" placeholder="Cari obat..." class="w-full h-11 pl-11 pr-3 rounded border border-outline bg-surface font-body text-body-md">
             </div>
             <select aria-label="product_category_id" class="h-11 px-3 rounded border border-outline bg-surface font-body text-body-md"><option>Semua Kategori</option><option>Analgesik</option><option>Antibiotik</option></select>
             <select aria-label="product_group_id" class="h-11 px-3 rounded border border-outline bg-surface font-body text-body-md"><option>Semua Golongan</option><option>Obat Bebas</option><option>Narkotika</option></select>
@@ -120,7 +120,7 @@
             <table class="w-full text-left border-collapse">
               <thead class="sticky top-0 z-10 bg-background">
                 <tr class="border-b border-outline">
-                  <th class="pl-4 pr-2 py-3 w-12"><input type="checkbox" aria-label="Pilih semua" class="w-5 h-5 rounded-sm border-outline text-primary"></th>
+                  <th class="pl-4 pr-2 py-3 w-12"><input type="checkbox" id="tablet-select-all" aria-label="Pilih semua" class="w-5 h-5 rounded-sm border-outline text-primary"></th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Nama Obat</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Golongan</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600 text-right">Stok</th>
@@ -131,7 +131,7 @@
               </thead>
               <tbody class="divide-y divide-outline">
                 <tr class="bg-primary-soft/50">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Sanmol" class="w-5 h-5 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Sanmol" class="row-select w-5 h-5 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-neutral-900">Sanmol 500mg Tablet</p><p class="font-body text-body-sm text-neutral-600">OBT-0014 • Tablet</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span>Bebas</span></span></td>
                   <td class="px-3 py-3 text-right font-body text-body-md text-neutral-900 tabular-nums">1.240</td>
@@ -140,7 +140,7 @@
                   <td class="pl-2 pr-4 py-3 text-right"><a role="button" href="{{ route('dashboard.shell') }}" aria-label="Aksi lainnya" class="w-11 h-11 rounded flex items-center justify-center text-neutral-600 hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span></a></td>
                 </tr>
                 <tr>
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Codipront" class="w-5 h-5 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Codipront" class="row-select w-5 h-5 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-neutral-900">Codipront 10mg Kapsul</p><p class="font-body text-body-sm text-neutral-600">OBT-0089 • Kapsul</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-controlled-soft text-on-controlled-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>Narkotika</span></span></td>
                   <td class="px-3 py-3 text-right"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span><span>18</span></span></td>
@@ -149,7 +149,7 @@
                   <td class="pl-2 pr-4 py-3 text-right"><a role="button" href="{{ route('dashboard.shell') }}" aria-label="Aksi lainnya" class="w-11 h-11 rounded flex items-center justify-center text-neutral-600 hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span></a></td>
                 </tr>
                 <tr>
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Zypraz" class="w-5 h-5 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Zypraz" class="row-select w-5 h-5 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-neutral-900">Zypraz 0,5mg Tablet</p><p class="font-body text-body-sm text-neutral-600">OBT-0112 • Tablet</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-controlled-soft text-on-controlled-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>Psikotropika</span></span></td>
                   <td class="px-3 py-3 text-right"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span><span>0</span></span></td>
@@ -172,5 +172,36 @@
     </div>
   </div>
 <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products (varian tampilan tablet 1024px dari Data Obat)</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Field sama dengan Data Obat: q, product_category_id, product_group_id, is_active, below_min.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active. PUT /product-units/{id}/prices: prices[].</p></section>
+    <script>
+(function () {
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var TabletRows = document.querySelectorAll('.row-select');
+      var TabletSelectAll = document.getElementById('tablet-select-all');
+      function syncTabletRow(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/50');
+        } else {
+          row.classList.remove('bg-primary-soft/50');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncTabletHeader() {
+        if (TabletSelectAll) TabletSelectAll.checked = TabletRows.length > 0 && document.querySelectorAll('.row-select:checked').length === TabletRows.length;
+      }
+      TabletRows.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () { syncTabletRow(checkbox); syncTabletHeader(); });
+        syncTabletRow(checkbox);
+      });
+      syncTabletHeader();
+      if (TabletSelectAll) {
+        TabletSelectAll.addEventListener('change', function () {
+          TabletRows.forEach(function (c) { c.checked = TabletSelectAll.checked; syncTabletRow(c); });
+        });
+      }
+    })();
+    </script>
 </body>
 </html>

@@ -41,7 +41,7 @@
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="bg-background border-b border-outline">
-                      <th class="pl-4 pr-2 py-2 w-10"><input type="checkbox" checked aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
+                      <th class="pl-4 pr-2 py-2 w-10"><input type="checkbox" checked id="payables-select-all" aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">No. Faktur</th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">Tanggal</th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">Jatuh Tempo</th>
@@ -53,7 +53,7 @@
                   </thead>
                   <tbody class="divide-y divide-outline tabular-nums">
                     <tr class="bg-primary-soft/40">
-                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur FK-801" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur FK-801" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                       <td class="px-2 py-3 font-label text-label-sm text-neutral-900">FK-KF-801</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">01 Nov 2026</td>
                       <td class="px-2 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm">Lewat 2 hari</span></td>
@@ -63,7 +63,7 @@
                       <td class="px-4 py-3 text-right"><input type="text" value="3.630.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm bg-surface text-on-surface"></td>
                     </tr>
                     <tr class="bg-primary-soft/40">
-                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur FK-881" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur FK-881" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                       <td class="px-2 py-3 font-label text-label-sm text-neutral-900">FK-KF-881</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">02 Des 2026</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">01 Jan 2027</td>
@@ -142,6 +142,33 @@
           pu.classList.remove('hidden'); pu.classList.add('flex'); pb.classList.add('hidden');
           tu.className = 'pb-3 border-b-2 border-primary font-label text-label-lg text-primary-dark';
           tb.className = 'pb-3 font-body text-body-md text-neutral-600 hover:text-neutral-900';
+        });
+      }
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var PayablesRows = document.querySelectorAll('.row-select');
+      var PayablesSelectAll = document.getElementById('payables-select-all');
+      function syncPayablesRow(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/40');
+        } else {
+          row.classList.remove('bg-primary-soft/40');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncPayablesHeader() {
+        if (PayablesSelectAll) PayablesSelectAll.checked = PayablesRows.length > 0 && document.querySelectorAll('.row-select:checked').length === PayablesRows.length;
+      }
+      PayablesRows.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () { syncPayablesRow(checkbox); syncPayablesHeader(); });
+        syncPayablesRow(checkbox);
+      });
+      syncPayablesHeader();
+      if (PayablesSelectAll) {
+        PayablesSelectAll.addEventListener('change', function () {
+          PayablesRows.forEach(function (c) { c.checked = PayablesSelectAll.checked; syncPayablesRow(c); });
         });
       }
     })();

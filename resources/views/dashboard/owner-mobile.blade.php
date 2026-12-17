@@ -94,10 +94,10 @@
         </div>
         <div class="w-full h-36 flex flex-col justify-between">
           <svg viewBox="0 0 320 100" class="w-full h-28 overflow-visible" role="img" aria-label="Grafik tren penjualan 7 hari terakhir">
-            <line x1="0" y1="25" x2="320" y2="25" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
-            <line x1="0" y1="55" x2="320" y2="55" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
-            <line x1="0" y1="85" x2="320" y2="85" stroke="#E2E8F0"></line>
-            <polygon points="10,72 60,58 110,64 160,42 210,48 260,28 310,18 310,85 10,85" fill="#F0FDFA"></polygon>
+            <line x1="0" y1="25" x2="320" y2="25" class="stroke-outline" stroke-dasharray="3 3"></line>
+            <line x1="0" y1="55" x2="320" y2="55" class="stroke-outline" stroke-dasharray="3 3"></line>
+            <line x1="0" y1="85" x2="320" y2="85" class="stroke-outline"></line>
+            <polygon points="10,72 60,58 110,64 160,42 210,48 260,28 310,18 310,85 10,85" class="fill-primary-soft"></polygon>
             <polyline fill="none" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="10,72 60,58 110,64 160,42 210,48 260,28 310,18"></polyline>
             <circle cx="310" cy="18" r="4" fill="#0D9488"></circle>
           </svg>

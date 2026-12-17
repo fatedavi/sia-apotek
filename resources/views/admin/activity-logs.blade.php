@@ -125,7 +125,7 @@
                         <div class="p-2 rounded bg-success-soft"><span class="block font-body text-body-sm text-on-success-soft">new_values</span><span class="font-label text-label-sm text-on-success-soft tabular-nums">"285000.00"</span></div>
                     </div>
                 </div>
-                <p class="font-body text-body-sm text-neutral-500 pt-3 border-t border-outline">Di luar API v1: alamat IP tidak ada di ActivityLog. Riwayat harga memakai subject_type=product_prices.</p>
+                <p class="font-body text-body-sm text-neutral-600 pt-3 border-t border-outline">Di luar API v1: alamat IP tidak ada di ActivityLog. Riwayat harga memakai subject_type=product_prices.</p>
             </div>
         </aside>
     </div>

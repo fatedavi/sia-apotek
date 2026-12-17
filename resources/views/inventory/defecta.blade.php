@@ -26,7 +26,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-background border-b border-outline">
-                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
+                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" id="defecta-select-all" aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Nama Obat</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600 text-right">Stok</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600 text-right">Stok Minimum</th>
@@ -37,7 +37,7 @@
               </thead>
               <tbody class="divide-y divide-outline">
                 <tr class="bg-primary-soft/50">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Alprazolam" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Alprazolam" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3 font-label text-label-sm text-neutral-900">Zypraz 0,5mg Tablet</td>
                   <td class="px-3 py-3 text-right font-label text-label-sm text-on-danger-soft tabular-nums">0 Tablet</td>
                   <td class="px-3 py-3 text-right font-body text-body-md text-neutral-600 tabular-nums">30 Tablet</td>
@@ -46,7 +46,7 @@
                   <td class="px-4 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm">Stok Habis</span></td>
                 </tr>
                 <tr class="bg-primary-soft/50">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Codipront" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Codipront" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3 font-label text-label-sm text-neutral-900">Codipront 10mg Kapsul</td>
                   <td class="px-3 py-3 text-right font-label text-label-sm text-on-warning-soft tabular-nums">18 Kapsul</td>
                   <td class="px-3 py-3 text-right font-body text-body-md text-neutral-600 tabular-nums">30 Kapsul</td>
@@ -55,7 +55,7 @@
                   <td class="px-4 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">Stok Minimum</span></td>
                 </tr>
                 <tr class="bg-primary-soft/50">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Neurobion" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Neurobion" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3 font-label text-label-sm text-neutral-900">Neurobion Forte Tablet</td>
                   <td class="px-3 py-3 text-right font-label text-label-sm text-on-warning-soft tabular-nums">24 Tablet</td>
                   <td class="px-3 py-3 text-right font-body text-body-md text-neutral-600 tabular-nums">50 Tablet</td>
@@ -64,7 +64,7 @@
                   <td class="px-4 py-3"><span class="inline-flex items-center px-3 py-1 rounded-full bg-info-soft text-on-info-soft font-label text-label-sm">Permintaan Kasir</span></td>
                 </tr>
                 <tr class="hover:bg-background">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Cetirizine" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Cetirizine" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                   <td class="px-3 py-3 font-label text-label-sm text-neutral-900">Cetirizine 10mg Tablet</td>
                   <td class="px-3 py-3 text-right font-label text-label-sm text-on-warning-soft tabular-nums">35 Tablet</td>
                   <td class="px-3 py-3 text-right font-body text-body-md text-neutral-600 tabular-nums">60 Tablet</td>
@@ -78,3 +78,37 @@
         </section>
     <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products?below_min=true (butuh X-Branch-Id); GET /stock/summary</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Produk aktif dengan stok dasar di bawah min_stock_base; baris ringkasan: qty_total_base, min_stock_base, is_below_min, nearest_expiry_date.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products?below_min=true: q, product_category_id, product_group_id, is_active, below_min.</p></section>
 @endsection
+
+@push('scripts')
+    <script>
+(function () {
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var DefectaRows = document.querySelectorAll('.row-select');
+      var DefectaSelectAll = document.getElementById('defecta-select-all');
+      function syncDefectaRow(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/50');
+        } else {
+          row.classList.remove('bg-primary-soft/50');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncDefectaHeader() {
+        if (DefectaSelectAll) DefectaSelectAll.checked = DefectaRows.length > 0 && document.querySelectorAll('.row-select:checked').length === DefectaRows.length;
+      }
+      DefectaRows.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () { syncDefectaRow(checkbox); syncDefectaHeader(); });
+        syncDefectaRow(checkbox);
+      });
+      syncDefectaHeader();
+      if (DefectaSelectAll) {
+        DefectaSelectAll.addEventListener('change', function () {
+          DefectaRows.forEach(function (c) { c.checked = DefectaSelectAll.checked; syncDefectaRow(c); });
+        });
+      }
+    })();
+    </script>
+@endpush

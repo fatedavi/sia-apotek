@@ -43,7 +43,7 @@
         <!-- Header Card -->
         <section class="bg-surface border border-outline rounded-md p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label class="flex flex-col gap-1">
-            <span class="font-label text-label-sm text-neutral-900">Supplier (PBF) <span class="text-danger">*</span></span>
+            <span class="font-label text-label-sm text-neutral-900">Supplier (PBF) <span class="text-danger dark:text-on-danger-soft">*</span></span>
             <select class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
               <option selected>PT Kimia Farma Trading</option>
               <option>PT Anugerah Argon Medica</option>

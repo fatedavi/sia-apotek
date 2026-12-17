@@ -50,7 +50,7 @@
                 </thead>
                 <tbody class="divide-y divide-outline">
                   <tr class="bg-primary-soft/40">
-                    <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Vitamin C" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                    <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Vitamin C" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                     <td class="px-2 py-3">
                       <p class="font-label text-label-sm text-neutral-900">Vitamin C 1000mg (Botol)</p>
                       <p class="font-body text-body-sm text-neutral-600 tabular-nums">Dibeli: 3 • Rp 35.000/botol</p>
@@ -72,7 +72,7 @@
                     </td>
                   </tr>
                   <tr>
-                    <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Paracetamol" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                    <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Paracetamol" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                     <td class="px-2 py-3">
                       <p class="font-label text-label-sm text-neutral-900">Paracetamol 500mg (Strip)</p>
                       <p class="font-body text-body-sm text-neutral-600 tabular-nums">Dibeli: 2 • Rp 10.000/strip</p>
@@ -100,7 +100,7 @@
 
             <section class="bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
               <label class="flex flex-col gap-1">
-                <span class="font-label text-label-sm text-neutral-900">Alasan Retur <span class="text-danger">*</span></span>
+                <span class="font-label text-label-sm text-neutral-900">Alasan Retur <span class="text-danger dark:text-on-danger-soft">*</span></span>
                 <textarea rows="3" class="p-3 rounded border border-outline bg-surface font-body text-body-md">Pelanggan salah memilih varian dosis; segel botol masih utuh dan belum dibuka.</textarea>
               </label>
             </section>
@@ -138,6 +138,33 @@
       if (m && o && c) {
         o.addEventListener('click', function () { m.classList.remove('hidden'); });
         c.addEventListener('click', function () { m.classList.add('hidden'); });
+      }
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var ReturnsRows = document.querySelectorAll('.row-select');
+      var ReturnsSelectAll = null;
+      function syncReturnsRow(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/40');
+        } else {
+          row.classList.remove('bg-primary-soft/40');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncReturnsHeader() {
+        if (ReturnsSelectAll) ReturnsSelectAll.checked = ReturnsRows.length > 0 && document.querySelectorAll('.row-select:checked').length === ReturnsRows.length;
+      }
+      ReturnsRows.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () { syncReturnsRow(checkbox); syncReturnsHeader(); });
+        syncReturnsRow(checkbox);
+      });
+      syncReturnsHeader();
+      if (ReturnsSelectAll) {
+        ReturnsSelectAll.addEventListener('change', function () {
+          ReturnsRows.forEach(function (c) { c.checked = ReturnsSelectAll.checked; syncReturnsRow(c); });
+        });
       }
     })();
     </script>

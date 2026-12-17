@@ -18,26 +18,26 @@
 
         <form class="flex flex-col gap-5" onsubmit="return false;">
             <div class="flex flex-col gap-1.5">
-                <label for="tenant_code" class="font-label text-label-sm text-neutral-900">Kode Tenant <span class="text-danger">*</span></label>
+                <label for="tenant_code" class="font-label text-label-sm text-neutral-900">Kode Tenant <span class="text-danger dark:text-on-danger-soft">*</span></label>
                 <div class="relative">
                     <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">apartment</span>
-                    <input id="tenant_code" name="tenant_code" type="text" required placeholder="Contoh: apt-sehat" autocomplete="organization" class="block w-full h-11 pl-10 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                    <input id="tenant_code" name="tenant_code" type="text" required placeholder="Contoh: apt-sehat" autocomplete="organization" class="block w-full h-11 pl-11 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
                 </div>
             </div>
 
             <div class="flex flex-col gap-1.5">
-                <label for="email" class="font-label text-label-sm text-neutral-900">Email <span class="text-danger">*</span></label>
+                <label for="email" class="font-label text-label-sm text-neutral-900">Email <span class="text-danger dark:text-on-danger-soft">*</span></label>
                 <div class="relative">
                     <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
-                    <input id="email" name="email" type="email" required placeholder="nama@apotek.com" inputmode="email" autocomplete="email" class="block w-full h-11 pl-10 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                    <input id="email" name="email" type="email" required placeholder="nama@apotek.com" inputmode="email" autocomplete="email" class="block w-full h-11 pl-11 pr-3 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
                 </div>
             </div>
 
             <div class="flex flex-col gap-1.5">
-                <label for="login-password" class="font-label text-label-sm text-neutral-900">Kata Sandi <span class="text-danger">*</span></label>
+                <label for="login-password" class="font-label text-label-sm text-neutral-900">Kata Sandi <span class="text-danger dark:text-on-danger-soft">*</span></label>
                 <div class="relative">
                     <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
-                    <input id="login-password" name="password" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="block w-full h-11 pl-10 pr-11 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
+                    <input id="login-password" name="password" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="block w-full h-11 pl-11 pr-11 rounded-lg border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring/40">
                     <button type="button" id="toggle-password" aria-label="Tampilkan kata sandi" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-neutral-900 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring">
                         <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                     </button>

@@ -27,7 +27,7 @@
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Informasi Umum</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="flex flex-col gap-1">
-                <span class="font-label text-label-sm text-neutral-900">Kode Obat <span class="text-danger">*</span></span>
+                <span class="font-label text-label-sm text-neutral-900">Kode Obat <span class="text-danger dark:text-on-danger-soft">*</span></span>
                 <input type="text" value="OBT-0194" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
               </label>
               <label class="flex flex-col gap-1">
@@ -35,11 +35,11 @@
                 <input type="text" value="8992745120091" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
               </label>
               <label class="flex flex-col gap-1 sm:col-span-2">
-                <span class="font-label text-label-sm text-neutral-900">Nama Dagang <span class="text-danger">*</span></span>
+                <span class="font-label text-label-sm text-neutral-900">Nama Dagang <span class="text-danger dark:text-on-danger-soft">*</span></span>
                 <input type="text" value="Zypraz 0,5mg Tablet" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
               </label>
               <label class="flex flex-col gap-1 sm:col-span-2">
-                <span class="font-label text-label-sm text-neutral-900">Nama Generik <span class="text-danger">*</span></span>
+                <span class="font-label text-label-sm text-neutral-900">Nama Generik <span class="text-danger dark:text-on-danger-soft">*</span></span>
                 <input type="text" value="Alprazolam 0,5 mg" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
               </label>
               <label class="flex flex-col gap-1">
@@ -51,7 +51,7 @@
                 </select>
               </label>
               <label class="flex flex-col gap-1">
-                <span class="font-label text-label-sm text-neutral-900">Golongan <span class="text-danger">*</span></span>
+                <span class="font-label text-label-sm text-neutral-900">Golongan <span class="text-danger dark:text-on-danger-soft">*</span></span>
                 <select id="golongan-select" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
                   <option>Obat Bebas</option>
                   <option>Obat Keras</option>

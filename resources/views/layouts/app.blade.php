@@ -80,7 +80,7 @@
         <header class="min-h-14 bg-surface border-b border-outline px-6 py-2 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-10">
             <div class="relative flex items-center w-full max-w-md min-w-[220px] flex-1">
                 <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-                <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-8 pr-4 rounded border border-outline bg-background font-body text-body-md">
+                <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-outline bg-background font-body text-body-md">
             </div>
             <div class="flex items-center gap-4 shrink-0 ml-auto">
                 <span class="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Shift Buka</span></span>

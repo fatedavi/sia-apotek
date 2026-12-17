@@ -20,7 +20,7 @@
 
       <form class="flex flex-col gap-4" onsubmit="return false;">
         <label class="flex flex-col gap-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Modal Kas Awal (Rp) <span class="text-danger">*</span></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Modal Kas Awal (Rp) <span class="text-danger dark:text-on-danger-soft">*</span></span>
           <input type="text" inputmode="numeric" value="500.000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Hitung uang tunai di laci kasir sebelum memulai shift.</span>
         </label>
@@ -98,7 +98,7 @@
       <!-- Kas Fisik & Live Selisih -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         <label class="flex flex-col gap-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Kas Fisik (Rp) <span class="text-danger">*</span></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Kas Fisik (Rp) <span class="text-danger dark:text-on-danger-soft">*</span></span>
           <input id="kas-fisik-input" type="number" value="6000000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
         </label>
 

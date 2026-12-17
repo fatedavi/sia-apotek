@@ -39,7 +39,7 @@
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="bg-background border-b border-outline">
-                      <th class="pl-4 pr-2 py-2 w-10"><input type="checkbox" checked aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
+                      <th class="pl-4 pr-2 py-2 w-10"><input type="checkbox" checked id="receivables-select-all" aria-label="Pilih semua" class="w-4 h-4 rounded-sm border-outline text-primary"></th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">No. Faktur</th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">Tanggal</th>
                       <th class="px-2 py-2 font-label text-label-sm text-neutral-600">Jatuh Tempo</th>
@@ -51,7 +51,7 @@
                   </thead>
                   <tbody class="divide-y divide-outline tabular-nums">
                     <tr class="bg-primary-soft/40">
-                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur INV-KRD-011" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                      <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih faktur INV-KRD-011" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                       <td class="px-2 py-3 font-label text-label-sm text-neutral-900">INV-KRD-011</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">05 Nov 2026</td>
                       <td class="px-2 py-3"><span class="inline-flex items-center px-2 py-1 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm">Lewat 5 hari</span></td>
@@ -61,7 +61,7 @@
                       <td class="px-4 py-3 text-right"><input type="text" value="2.850.000" class="w-28 h-9 px-2 rounded border border-outline text-right text-body-sm"></td>
                     </tr>
                     <tr>
-                      <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih faktur INV-KRD-024" class="w-4 h-4 rounded-sm border-outline text-primary"></td>
+                      <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih faktur INV-KRD-024" class="row-select w-4 h-4 rounded-sm border-outline text-primary"></td>
                       <td class="px-2 py-3 font-label text-label-sm text-neutral-900">INV-KRD-024</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">28 Nov 2026</td>
                       <td class="px-2 py-3 font-body text-body-sm text-neutral-600">28 Des 2026</td>
@@ -99,3 +99,37 @@
         </div>
     <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint piutang pelanggan</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">v1 hanya menyediakan GET /payables untuk hutang supplier. Tabel receivables/receivable_payments tercatat sebagai tabel tambahan fase keuangan di ERD v3 (bukan Tahap 1).</p></section>
 @endsection
+
+@push('scripts')
+    <script>
+(function () {
+      // Sorot baris mengikuti checkbox: tercentang = hijau (primary-soft), tidak tercentang = polos.
+      var ReceivablesRows = document.querySelectorAll('.row-select');
+      var ReceivablesSelectAll = document.getElementById('receivables-select-all');
+      function syncReceivablesRow(checkbox) {
+        var row = checkbox.closest('tr');
+        if (!row) return;
+        if (checkbox.checked) {
+          row.classList.remove('hover:bg-background');
+          row.classList.add('bg-primary-soft/40');
+        } else {
+          row.classList.remove('bg-primary-soft/40');
+          row.classList.add('hover:bg-background');
+        }
+      }
+      function syncReceivablesHeader() {
+        if (ReceivablesSelectAll) ReceivablesSelectAll.checked = ReceivablesRows.length > 0 && document.querySelectorAll('.row-select:checked').length === ReceivablesRows.length;
+      }
+      ReceivablesRows.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () { syncReceivablesRow(checkbox); syncReceivablesHeader(); });
+        syncReceivablesRow(checkbox);
+      });
+      syncReceivablesHeader();
+      if (ReceivablesSelectAll) {
+        ReceivablesSelectAll.addEventListener('change', function () {
+          ReceivablesRows.forEach(function (c) { c.checked = ReceivablesSelectAll.checked; syncReceivablesRow(c); });
+        });
+      }
+    })();
+    </script>
+@endpush
