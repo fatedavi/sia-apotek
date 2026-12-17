@@ -345,3 +345,29 @@ Di Tailwind v3 (CDN mockup) skala spacing dan max-width terpisah, jadi nama yang
 **Perbaikan v2:** handler toggle dipindah jadi script inline di `layouts/app` & `layouts/guest` (terdaftar sekali per load dari HTML, tidak bergantung Vite/HMR; `app.js` kembali placeholder); safeguard `@layer base` memaksa field gelap mengikuti token `surface/on-surface/outline` (termasuk `option`) di `.dark`; override `--color-primary-dark:#2DD4BF` khusus dark; gradient hijau (guest + sidebar aktif) memakai stop statis `dark:from-teal-700 dark:to-teal-900` agar teks putih kontras; input hutang ditambah `bg-surface text-on-surface`; fill/stroke grafik SVG hutang & dashboard owner diganti utility token (`fill-neutral-900/600`, `stroke-outline`).
 
 **Validasi:** script toggle asli dari HTML render hutang diuji via stub DOM (klik bulan → dark + tersimpan; klik matahari → terang; berulang benar, tepat satu registrasi); `npm run build` memuat safeguard `.dark input/select`, override primary-dark, `fill-*`/`stroke-outline`, `dark:from-teal-700`; rasio kontras terhitung: neutral-900 16,96:1, neutral-600 11,95:1, primary-dark gelap 9,53:1, putih di teal-700 5,47:1 (semua di atas permukaan dark); 30/30 route HTTP 200 tanpa CDN; `pint` passed. Verifikasi visual di browser user tetap diperlukan; bila hasil v2 masih buruk, rollback ke tag `pre-dark-mode`.
+
+## Ringkasan perbaikan hingga saat ini (update terakhir)
+
+Seluruh perbaikan FE mockup sejak Batch 1–6 sampai dark mode v2, urut waktu:
+
+1. **Mockup Blade Batch 1–6** — 30 halaman hardcoded pada URL asli per modul (`routes/web.php`), dikelompokkan per folder modul, mengikuti `Mockup/*.html` + field `api_contract_v1.md`. Tanpa DB/API/logic bisnis.
+2. **Kerapian & kontrak API** — tombol/CTA rapi & centered; tab self-route dinetralkan (tidak reload); anotasi kontrak dirapikan; audit halaman vs kontrak v1/ERD v3 ditulis (9 halaman di luar Tahap 1 = referensi saja).
+3. **Migrasi Tailwind CDN → Vite** — Tailwind v4 via `@vite` + `resources/css/app.css` (`@theme`); CDN Tailwind dihapus dari semua view (font/ikon masih `<link>`). Jangan campur mode dev (`public/hot`) dan build (`public/build`).
+4. **Akar masalah layout menyempit global (1280px+)**: token `--spacing-xs..3xl` bentrok skala container Tailwind v4 → `max-w-xl` jadi 24px. Diperbaiki: token dihapus, skala `--container-*` eksplisit, 3.136 utility spacing bernama dikonversi ke numerik v4 (nilai px sama).
+5. **Guest/login dibenahi setelah spacing fix**: kotak “Field Kontrak API” dipindah ke komentar Blade (tidak tampil ke user), layout guest 50:50 responsif.
+6. **Tombol produk/batch + sidebar**: `/master/produk` Data/Memuat/Kosong kini toggle state tabel (sebelumnya Memuat/Kosong menavigasi ke dashboard), tombol Kolom membuka panel pemilih kolom; `/inventory/batch` tab Semua/Segera Kedaluwarsa/Kedaluwarsa/Stok Menipis memfilter baris, drawer Kartu Stok dipulihkan dari mockup; highlight sidebar aktif per route.
+7. **Highlight diperkuat + dark mode v1** — menu aktif menjadi gradient hijau solid; dark mode berbasis token ditambahkan. V1 bermasalah: handler toggle di `app.js` (module Vite/HMR, bisa dobel & tidak terjangkau dari perangkat lain) dan field tak terbaca (`@tailwindcss/forms` memberi background `#fff`).
+8. **Dark mode v2 (terkini)** — handler toggle dipindah ke script inline layout (satu registrasi, tidak bergantung Vite/HMR); safeguard field gelap di `@layer base`; `--color-primary-dark` diterangkan khusus dark; gradient memakai stop statis `dark:from-teal-700/900`; grafik SVG hutang/dashboard memakai fill/stroke token. Toggle ada di topbar aplikasi & pojok kanan atas guest, pilihan tersimpan (`localStorage`), default mengikuti OS. Kontras terverifikasi terhitung (teks ≥7,5:1, putih di teal-700 5,47:1).
+
+**Status git (branch `staging`, remote `origin`):**
+
+| Commit | Tag | Keterangan |
+|---|---|---|
+| `d70c8d2` | `pre-dark-mode` | Baseline sebelum dark mode — **titik rollback aman** (satu-satunya tag yang dipertahankan) |
+| `bf03618` | — (tip `staging`) | Dark mode v2 (perbaikan terkini; yang di-push ke GitHub) |
+
+- Kedua commit di atas **sudah ter-commit lokal, belum di-push** (`staging` ahead 2 dari `origin/staging`). Atas permintaan, riwayat sudah dibersihkan: commit dark mode v1 **dihapus dari branch** (tree baseline & v2 identik dengan sebelumnya, hanya hash berubah); tag `dark-mode-v1` dan `dark-mode-v2` dihapus — yang tersisa hanya `pre-dark-mode`.
+- Push manual: `git push origin staging`. Tag `pre-dark-mode` hanya lokal (tidak ikut push biasa); bila ingin titik rollback juga ada di GitHub: `git push origin pre-dark-mode`.
+- Rollback ke sebelum dark mode: `git checkout pre-dark-mode` (lihat saja) atau `git reset --hard pre-dark-mode` (pindah branch ke sana).
+- Section ringkasan ini sengaja ditulis **belum di-add/commit** agar bisa di-add & di-push manual bersama commit berikutnya.
+- Verifikasi terakhir: 30/30 route HTTP 200 tanpa CDN Tailwind; build Vite sukses; `pint` passed. Verifikasi visual interaktif terang/gelap di browser pengguna tetap langkah konfirmasi terakhir.
