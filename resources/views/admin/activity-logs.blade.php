@@ -21,9 +21,10 @@
 
     <section class="bg-surface border border-outline rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
         <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" onsubmit="return false;">
+            @csrf
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">user_id — Pengguna</span>
-                <select name="user_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
+                <select id="activity_logs--user_id" name="user_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
                     <option value="">Semua Pengguna</option>
                     <option value="1" selected>1 — apt. Rina Kusuma</option>
                     <option value="2">2 — Dewi Lestari (Kasir)</option>
@@ -32,23 +33,23 @@
             </label>
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">event — Jenis Aksi</span>
-                <input name="event" type="text" placeholder="mis. updated" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
+                <input id="activity_logs--event" name="event" type="text" placeholder="mis. updated" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
             </label>
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">subject_type — Objek/Modul</span>
-                <input name="subject_type" type="text" placeholder="product_prices" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
+                <input id="activity_logs--subject_type" name="subject_type" type="text" placeholder="product_prices" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md">
             </label>
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">subject_id</span>
-                <input name="subject_id" type="number" placeholder="mis. 42" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
+                <input id="activity_logs--subject_id" name="subject_id" type="number" placeholder="mis. 42" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
             </label>
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">from</span>
-                <input name="from" type="date" value="2026-12-01" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
+                <input id="activity_logs--from" name="from" type="date" value="2026-12-01" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
             </label>
             <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">to</span>
-                <input name="to" type="date" value="2026-12-15" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
+                <input id="activity_logs--to" name="to" type="date" value="2026-12-15" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md tabular-nums">
             </label>
         </form>
     </section>
@@ -129,5 +130,5 @@
             </div>
         </aside>
     </div>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /activity-logs (hanya baca)</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Filter: user_id, event, subject_type, subject_id, from, to. Respons: logged_at, old_values, new_values. Riwayat harga memakai subject_type=product_prices.</p><p class="font-body text-body-sm text-neutral-600 mt-2">GET /activity-logs — filter: user_id, event, subject_type, subject_id, from, to. Respons: logged_at, old_values, new_values.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /activity-logs (hanya baca)</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">1 — apt. Rina Kusuma</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">user_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.user_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">mis. updated</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">event</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.event</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_prices</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">subject_type</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.subject_type</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">mis. 42</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">subject_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.subject_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">2026-12-01</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">from</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.from</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">2026-12-15</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">to</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">activity_logs.to</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">Filter: user_id, event, subject_type, subject_id, from, to. Respons: logged_at, old_values, new_values. Riwayat harga memakai subject_type=product_prices.</p><p class="font-body text-body-sm text-neutral-600 mt-2">GET /activity-logs — filter: user_id, event, subject_type, subject_id, from, to. Respons: logged_at, old_values, new_values.</p></section>
 @endsection

@@ -20,7 +20,7 @@
           <div class="flex flex-wrap items-center gap-3">
             <label class="flex items-center gap-2 bg-surface border border-outline rounded px-3 h-10">
               <span class="material-symbols-outlined text-[18px] text-neutral-600" aria-hidden="true">calendar_today</span>
-              <select aria-label="Pilih rentang tanggal" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
+              <select id="ui--date_range" name="date_range" aria-label="Pilih rentang tanggal" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
                 <option selected>Hari Ini (03 Des 2026)</option>
                 <option>7 Hari Terakhir</option>
                 <option>30 Hari Terakhir</option>
@@ -30,7 +30,7 @@
 
             <label class="flex items-center gap-2 bg-surface border border-outline rounded px-3 h-10">
               <span class="material-symbols-outlined text-[18px] text-neutral-600" aria-hidden="true">storefront</span>
-              <select aria-label="Filter cabang" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
+              <select id="ui--branch_id" name="branch_id" aria-label="Filter cabang" class="border-0 bg-transparent p-0 pr-6 font-body text-body-md text-neutral-900 focus:ring-0">
                 <option selected>Semua Cabang (3)</option>
                 <option>Cabang Pusat — Sudirman</option>
                 <option>Cabang Kemang</option>
@@ -311,5 +311,5 @@
             </table>
           </div>
         </section>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik selain dari endpoint tersebut (ditandai badge Di luar API v1 pada mockup) tidak memiliki sumber kontrak v1. Laporan v1: top-selling, slow-moving, expiring-batches, below-cost-sales.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products (from, to, limit, order_by=qty|revenue|profit, product_category_id), GET /stock/batches (expiring_within_days, expired), GET /payables?overdue=true.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Hari Ini (03 Des 2026)</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">date_range</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.date_range</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Cabang (3)</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">branch_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.branch_id</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik selain dari endpoint tersebut (ditandai badge Di luar API v1 pada mockup) tidak memiliki sumber kontrak v1. Laporan v1: top-selling, slow-moving, expiring-batches, below-cost-sales.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products (from, to, limit, order_by=qty|revenue|profit, product_category_id), GET /stock/batches (expiring_within_days, expired), GET /payables?overdue=true.</p></section>
 @endsection

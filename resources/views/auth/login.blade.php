@@ -17,6 +17,7 @@
         </header>
 
         <form class="flex flex-col gap-5" onsubmit="return false;">
+            @csrf
             <div class="flex flex-col gap-1.5">
                 <label for="tenant_code" class="font-label text-label-sm text-neutral-900">Kode Tenant <span class="text-danger dark:text-on-danger-soft">*</span></label>
                 <div class="relative">
@@ -44,7 +45,7 @@
                 </div>
             </div>
 
-            <input type="hidden" name="device_name" value="web">
+            <input id="ui--device_name" type="hidden" name="device_name" value="web">
 
             <a href="{{ route('pilih-cabang') }}" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring focus-visible:ring-offset-2 transition-colors">
                 <span>Masuk</span>

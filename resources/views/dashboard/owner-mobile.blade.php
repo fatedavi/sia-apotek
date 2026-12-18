@@ -33,7 +33,7 @@
         <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-[18px] text-surface" aria-hidden="true">local_pharmacy</span>
         </div>
-        <select aria-label="Pilih Cabang" class="h-9 pl-2 pr-4 rounded border border-outline bg-background font-label text-label-sm text-neutral-900">
+        <select id="ui--branch_id" name="branch_id" aria-label="Pilih Cabang" class="h-9 pl-2 pr-4 rounded border border-outline bg-background font-label text-label-sm text-neutral-900">
           <option selected>Cabang Pusat</option>
           <option>Cabang Selatan</option>
           <option>Semua Cabang</option>
@@ -175,6 +175,6 @@
       </a>
     </nav>
   </div>
-<section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Varian mobile dari Dashboard Pemilik; metrik di luar endpoint v1 ditandai badge pada mockup.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products, GET /stock/batches, GET /payables?overdue=true.</p></section>
+<section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /sales; GET /products?below_min=true; GET /reports/top-selling-products; GET /stock/batches</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Cabang Pusat</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">branch_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.branch_id</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">Varian mobile dari Dashboard Pemilik; metrik di luar endpoint v1 ditandai badge pada mockup.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Metrik dari endpoint v1: GET /sales?from&amp;to, GET /products?below_min=true, GET /reports/top-selling-products, GET /stock/batches, GET /payables?overdue=true.</p></section>
 </body>
 </html>

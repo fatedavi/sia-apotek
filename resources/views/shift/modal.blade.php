@@ -19,15 +19,16 @@
       </header>
 
       <form class="flex flex-col gap-4" onsubmit="return false;">
+        @csrf
         <label class="flex flex-col gap-1">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Modal Kas Awal (Rp) <span class="text-danger dark:text-on-danger-soft">*</span></span>
-          <input type="text" inputmode="numeric" value="500.000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
+          <input id="shifts--opening_cash_amount" name="opening_cash_amount" type="text" inputmode="numeric" value="500.000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-600">Hitung uang tunai di laci kasir sebelum memulai shift.</span>
         </label>
 
         <label class="flex flex-col gap-1">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Catatan</span>
-          <textarea rows="3" placeholder="Contoh: Uang kembalian pecahan Rp 5.000 dan Rp 10.000 lengkap" class="p-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none"></textarea>
+          <textarea id="shifts--notes--r1" name="notes" rows="3" placeholder="Contoh: Uang kembalian pecahan Rp 5.000 dan Rp 10.000 lengkap" class="p-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none"></textarea>
         </label>
 
         <footer class="pt-3 border-t border-outline flex items-center justify-end gap-3">
@@ -99,7 +100,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         <label class="flex flex-col gap-1">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Kas Fisik (Rp) <span class="text-danger dark:text-on-danger-soft">*</span></span>
-          <input id="kas-fisik-input" type="number" value="6000000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
+          <input name="physical_cash_amount" id="kas-fisik-input" type="number" value="6000000" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
         </label>
 
         <div class="flex flex-col gap-1">
@@ -113,7 +114,7 @@
 
       <label class="flex flex-col gap-1">
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-neutral-900">Catatan Tutup Shift</span>
-        <textarea rows="2" placeholder="Catatan tambahan apabila terdapat selisih kas atau pengeluaran mendadak..." class="p-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none"></textarea>
+        <textarea id="shifts--notes--r2" name="notes" rows="2" placeholder="Catatan tambahan apabila terdapat selisih kas atau pengeluaran mendadak..." class="p-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none"></textarea>
       </label>
 
       <footer class="pt-3 border-t border-outline flex items-center justify-end gap-3">
@@ -127,7 +128,7 @@
     </section>
 
     </div>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint shift</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">ERD v3: tabel shifts dikeluarkan dari Tahap 1 (sales.shift_id dihapus; kasir = sales.created_by). Shift kasir tercatat sebagai kebutuhan tabel tambahan.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint shift</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">500.000</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">opening_cash_amount</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">shifts.opening_cash_amount</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">—</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">notes</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">shifts.notes</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">6000000</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">physical_cash_amount</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">shifts.physical_cash_amount</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">ERD v3: tabel shifts dikeluarkan dari Tahap 1 (sales.shift_id dihapus; kasir = sales.created_by). Shift kasir tercatat sebagai kebutuhan tabel tambahan.</p></section>
 @endsection
 
 @push('scripts')
