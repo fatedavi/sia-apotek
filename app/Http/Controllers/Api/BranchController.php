@@ -36,6 +36,7 @@ final class BranchController extends Controller
 
         $query = Branch::query()
             ->where('tenant_id', $request->user()->tenant_id)
+            ->when($this->isBranchScoped($request), fn ($builder) => $builder->where('id', $request->user()->branch_id))
             ->when($filters['q'] ?? null, function ($builder, string $q): void {
                 $builder->where(function ($inner) use ($q): void {
                     $inner->where('code', 'ilike', "%{$q}%")
@@ -101,9 +102,19 @@ final class BranchController extends Controller
 
     private function findBranch(Request $request, int $branchId): Branch
     {
-        return Branch::query()
-            ->where('tenant_id', $request->user()->tenant_id)
-            ->findOrFail($branchId);
+        $query = Branch::query()
+            ->where('tenant_id', $request->user()->tenant_id);
+
+        if ($this->isBranchScoped($request)) {
+            $query->where('id', $request->user()->branch_id);
+        }
+
+        return $query->findOrFail($branchId);
+    }
+
+    private function isBranchScoped(Request $request): bool
+    {
+        return $request->user()->branch_id !== null;
     }
 
     private function isInUse(int $branchId): bool

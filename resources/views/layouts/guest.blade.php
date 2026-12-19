@@ -71,6 +71,7 @@
         </div>
     </main>
 </div>
+@include('layouts.partials.api-client')
 @stack('scripts')
 <script>(function(){function sync(){var d=document.documentElement.classList.contains('dark');document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}document.addEventListener('click',function(e){var t=e.target;var b=t&&typeof t.closest==='function'?t.closest('[data-theme-toggle]'):null;if(!b)return;var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('sia-theme',d?'dark':'light');}catch(err){}sync();});sync();})();</script>
 </body>

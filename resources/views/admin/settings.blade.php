@@ -25,25 +25,28 @@
         <div class="lg:col-span-9 flex flex-col gap-6">
             <section id="sec-identitas" class="set-panel bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Identitas Tenant (/tenant)</h2>
-                <form class="flex flex-col gap-4" onsubmit="return false;">
+                <form id="tenant-identity-form" class="flex flex-col gap-4" novalidate>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="flex flex-col gap-1"><span class="font-label text-label-sm">name *</span><input name="name" type="text" value="Apotek Sehat Sentosa" class="h-10 px-3 rounded border border-outline"></label>
-                        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">npwp</span><input name="npwp" type="text" value="01.234.567.8-012.000" class="h-10 px-3 rounded border border-outline tabular-nums"></label>
+                        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">npwp</span><input name="npwp" type="text" placeholder="01.234.567.8-012.000" class="h-10 px-3 rounded border border-outline tabular-nums"></label>
                     </div>
-                    
+
+                    <div id="tenant-identity-error" role="alert" class="hidden rounded border border-danger bg-danger-soft px-3 py-2 font-body text-body-sm text-on-danger-soft"></div>
+
                     <div class="pt-3 border-t border-outline flex justify-end">
-                        <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan (/tenant)</button>
+                        <button type="button" id="save-tenant-identity" class="inline-flex items-center justify-center h-10 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark disabled:opacity-60">Simpan (/tenant)</button>
                     </div>
                 </form>
             </section>
 
             <section id="sec-pajak" class="set-panel hidden bg-surface border border-outline rounded-md p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex-col gap-4">
                 <h2 class="font-headline text-headline-md text-neutral-900 pb-2 border-b border-outline">Pajak (/tenant)</h2>
-                <form class="flex flex-col gap-4" onsubmit="return false;">
-                    <label class="inline-flex items-center gap-2"><input name="is_pkp" type="checkbox" checked class="w-4 h-4 rounded-sm text-primary"><span>is_pkp — Apotek berstatus PKP</span></label>
-                    <label class="flex flex-col gap-1 max-w-xs"><span class="font-label text-label-sm">vat_rate_pct (contoh "11.0000")</span><input name="vat_rate_pct" type="text" inputmode="decimal" value="11.0000" class="h-10 px-3 rounded border border-outline text-right tabular-nums"></label>
+                <form id="tenant-tax-form" class="flex flex-col gap-4" novalidate>
+                    <label class="inline-flex items-center gap-2"><input name="is_pkp" type="checkbox" class="w-4 h-4 rounded-sm text-primary"><span>is_pkp — Apotek berstatus PKP</span></label>
+                    <label class="flex flex-col gap-1 max-w-xs"><span class="font-label text-label-sm">vat_rate_pct (contoh "11.0000")</span><input name="vat_rate_pct" type="text" inputmode="decimal" value="0.0000" class="h-10 px-3 rounded border border-outline text-right tabular-nums"></label>
+                    <div id="tenant-tax-error" role="alert" class="hidden rounded border border-danger bg-danger-soft px-3 py-2 font-body text-body-sm text-on-danger-soft"></div>
                     <div class="pt-3 border-t border-outline flex justify-end">
-                        <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Simpan Pajak (/tenant)</button>
+                        <button type="button" id="save-tenant-tax" class="inline-flex items-center justify-center h-10 px-4 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark disabled:opacity-60">Simpan Pajak (/tenant)</button>
                     </div>
                 </form>
             </section>
@@ -106,23 +109,108 @@
 
 @push('scripts')
     <script>
-        document.querySelectorAll('.set-tab').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                const sec = btn.getAttribute('data-sec');
-                document.querySelectorAll('.set-tab').forEach(function (b) {
-                    b.className = 'set-tab px-3 py-2 rounded text-neutral-600 hover:bg-background font-body text-body-md text-left';
-                });
-                btn.className = 'set-tab px-3 py-2 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm text-left';
-                document.querySelectorAll('.set-panel').forEach(function (p) {
-                    p.classList.add('hidden');
-                    p.classList.remove('flex', 'grid');
-                });
-                const target = document.getElementById('sec-' + sec);
-                if (target) {
-                    target.classList.remove('hidden');
-                    target.classList.add(sec === 'struk' ? 'grid' : 'flex');
+        (function () {
+            if (!SIA.requireAuth()) return;
+
+            let tenant = null;
+
+            function showError(id, message) {
+                const box = document.getElementById(id);
+                if (!box) return;
+                box.textContent = message;
+                box.classList.remove('hidden');
+            }
+
+            function hideError(id) {
+                const box = document.getElementById(id);
+                if (box) box.classList.add('hidden');
+            }
+
+            function fillTenant() {
+                if (!tenant) return;
+                const identity = document.getElementById('tenant-identity-form');
+                const tax = document.getElementById('tenant-tax-form');
+                if (identity) {
+                    identity.elements.name.value = tenant.name || '';
+                    identity.elements.npwp.value = tenant.npwp || '';
                 }
+                if (tax) {
+                    tax.elements.is_pkp.checked = !!tenant.is_pkp;
+                    tax.elements.vat_rate_pct.value = tenant.vat_rate_pct || '0.0000';
+                }
+            }
+
+            async function loadTenant() {
+                try {
+                    const result = await SIA.api('/tenant');
+                    tenant = result.data;
+                    fillTenant();
+                } catch (error) {
+                    SIA.notify(SIA.errorMessage(error), true);
+                }
+            }
+
+            async function saveTenant(payload, errorId, button) {
+                hideError(errorId);
+                if (button) button.disabled = true;
+                try {
+                    const result = await SIA.api('/tenant', {
+                        method: 'PUT',
+                        body: JSON.stringify(payload),
+                    });
+                    tenant = result.data;
+                    fillTenant();
+                    SIA.notify('Data tenant berhasil disimpan.', false);
+                } catch (error) {
+                    showError(errorId, SIA.errorMessage(error));
+                } finally {
+                    if (button) button.disabled = false;
+                }
+            }
+
+            const saveIdentity = document.getElementById('save-tenant-identity');
+            if (saveIdentity) {
+                saveIdentity.addEventListener('click', function () {
+                    const form = document.getElementById('tenant-identity-form');
+                    saveTenant({
+                        name: form.elements.name.value.trim(),
+                        npwp: form.elements.npwp.value.trim() || null,
+                    }, 'tenant-identity-error', saveIdentity);
+                });
+            }
+
+            const saveTax = document.getElementById('save-tenant-tax');
+            if (saveTax) {
+                saveTax.addEventListener('click', function () {
+                    const form = document.getElementById('tenant-tax-form');
+                    saveTenant({
+                        is_pkp: form.elements.is_pkp.checked,
+                        vat_rate_pct: form.elements.vat_rate_pct.value.trim() || '0.0000',
+                    }, 'tenant-tax-error', saveTax);
+                });
+            }
+
+            loadTenant();
+
+            document.querySelectorAll('.set-tab').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const sec = btn.getAttribute('data-sec');
+                    document.querySelectorAll('.set-tab').forEach(function (b) {
+                        b.className = 'set-tab px-3 py-2 rounded text-neutral-600 hover:bg-background font-body text-body-md text-left';
+                    });
+                    btn.className = 'set-tab px-3 py-2 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm text-left';
+                    document.querySelectorAll('.set-panel').forEach(function (p) {
+                        p.classList.add('hidden');
+                        p.classList.remove('flex', 'grid');
+                    });
+                    const target = document.getElementById('sec-' + sec);
+                    if (target) {
+                        target.classList.remove('hidden');
+                        target.classList.add(sec === 'struk' ? 'grid' : 'flex');
+                    }
+                });
             });
-        });
+        })();
     </script>
 @endpush
+

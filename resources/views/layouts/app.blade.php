@@ -24,8 +24,8 @@
                 <div class="p-2 rounded border border-outline bg-background flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px] text-primary-dark" aria-hidden="true">storefront</span>
                     <div class="min-w-0">
-                        <p class="font-label text-label-sm text-neutral-900 truncate">Apotek Sehat Sentosa</p>
-                        <p class="font-body text-body-sm text-neutral-600 truncate">Cabang Pusat</p>
+                        <p id="sidebar-tenant" class="font-label text-label-sm text-neutral-900 truncate">Apotek Sehat Sentosa</p>
+                        <p id="sidebar-branch" class="font-body text-body-sm text-neutral-600 truncate">Cabang Pusat</p>
                     </div>
                 </div>
             </div>
@@ -67,13 +67,13 @@
         </div>
         <div class="p-3 border-t border-outline flex flex-col gap-2">
             <div class="flex items-center gap-2 p-2 rounded bg-background">
-                <div class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-label text-label-sm shrink-0">RK</div>
+                <div id="profile-initials" class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-label text-label-sm shrink-0">RK</div>
                 <div class="min-w-0">
-                    <p class="font-label text-label-sm text-neutral-900 truncate">apt. Rina Kusuma</p>
-                    <p class="font-body text-body-sm text-neutral-600 truncate">Apoteker (APJ)</p>
+                    <p id="profile-name" class="font-label text-label-sm text-neutral-900 truncate">apt. Rina Kusuma</p>
+                    <p id="profile-role" class="font-body text-body-sm text-neutral-600 truncate">Apoteker (APJ)</p>
                 </div>
             </div>
-            <a href="{{ route('login') }}" class="w-full flex items-center gap-3 px-3 py-2 rounded text-neutral-600 hover:bg-danger-soft hover:text-on-danger-soft font-label text-label-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span><span>Keluar</span></a>
+            <button type="button" id="logout-button" class="w-full flex items-center gap-3 px-3 py-2 rounded text-neutral-600 hover:bg-danger-soft hover:text-on-danger-soft font-label text-label-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span><span>Keluar</span></button>
         </div>
     </aside>
 
@@ -122,8 +122,8 @@
                     <span class="hidden dark:block"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span></span>
                 </button>
                 <div class="h-5 w-px bg-outline" aria-hidden="true"></div>
-                <span class="hidden md:inline font-label text-label-sm text-neutral-900">Cabang Pusat</span>
-                <div class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-sm shrink-0">RK</div>
+                <span id="topbar-branch" class="hidden md:inline font-label text-label-sm text-neutral-900">Cabang Pusat</span>
+                <div id="topbar-initials" class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-sm shrink-0">RK</div>
             </div>
         </header>
 
@@ -132,7 +132,68 @@
         </main>
     </div>
 </div>
+@include('layouts.partials.api-client')
 @stack('scripts')
+<script>
+(function () {
+    if (!SIA.requireAuth()) return;
+
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element && value) element.textContent = value;
+    }
+
+    function initials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2);
+        return parts.map(function (part) { return part.charAt(0); }).join('').toUpperCase() || '?';
+    }
+
+    const roleLabels = { owner: 'Pemilik', manager: 'Manager', apoteker: 'Apoteker', kasir: 'Kasir' };
+
+    async function loadProfile() {
+        try {
+            const me = await SIA.api('/auth/me').catch(function () { return null; });
+            if (!me) return;
+            const user = me.data.user || {};
+            const branch = me.data.branch || {};
+            const tenant = me.data.tenant || {};
+            const role = me.data.role || {};
+            const name = user.name || '';
+
+            setText('profile-name', name);
+            setText('profile-role', roleLabels[role.name] || role.name || '');
+            setText('profile-initials', initials(name));
+            setText('topbar-initials', initials(name));
+            setText('sidebar-tenant', tenant.name);
+            setText('sidebar-branch', branch.name);
+            setText('topbar-branch', branch.name);
+
+            // Jangan menimpa cabang yang sedang dipakai owner (bisa beda dari cabang utama).
+            if (branch.id && !SIA.get('branch')) SIA.set('branch', branch.id);
+            if (tenant.code && !SIA.get('tenant')) SIA.set('tenant', tenant.code);
+        } catch (error) {
+            // Error ditangani SIA.api (401 redirect ke login).
+        }
+    }
+
+    const logout = document.getElementById('logout-button');
+    if (logout) {
+        logout.addEventListener('click', async function () {
+            logout.disabled = true;
+            try {
+                await SIA.api('/auth/logout', { method: 'POST', skipAuthRedirect: true });
+            } catch (error) {
+                // Tetap hapus sesi lokal walau token sudah kedaluwarsa.
+            } finally {
+                SIA.clearSession();
+                location.replace('/login');
+            }
+        });
+    }
+
+    loadProfile();
+})();
+</script>
 <script>(function(){function sync(){var d=document.documentElement.classList.contains('dark');document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Aktifkan mode terang':'Aktifkan mode gelap');});}document.addEventListener('click',function(e){var t=e.target;var b=t&&typeof t.closest==='function'?t.closest('[data-theme-toggle]'):null;if(!b)return;var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('sia-theme',d?'dark':'light');}catch(err){}sync();});sync();})();</script>
 <script>(function(){
 var aside=document.getElementById('app-sidebar');var btn=document.getElementById('mobile-nav-toggle');var backdrop=document.getElementById('mobile-nav-backdrop');var dock=document.getElementById('sidebar-collapse-btn');

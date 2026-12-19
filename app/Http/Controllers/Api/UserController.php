@@ -36,14 +36,26 @@ final class UserController extends Controller
     public function index(Request $request): JsonResponse
     {
         $tenantId = $request->user()->tenant_id;
-        $filters = $request->validate([
+        $rules = [
             'page' => ['sometimes', 'integer', 'min:1'],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
             'q' => ['sometimes', 'string', 'max:255'],
             'branch_id' => ['sometimes', 'integer', Rule::exists('branches', 'id')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
             'role_id' => ['sometimes', 'integer', Rule::exists('roles', 'id')->where(fn ($q) => $q->where('tenant_id', $tenantId))],
             'is_active' => ['sometimes', 'boolean'],
-        ]);
+        ];
+
+        if ($this->isBranchScoped($request)) {
+            // Manager tidak boleh memakai filter branch_id untuk mengintip
+            // user di cabang lain.
+            unset($rules['branch_id']);
+        }
+
+        $filters = $request->validate($rules);
+
+        if ($this->isBranchScoped($request)) {
+            $filters['branch_id'] = $request->user()->branch_id;
+        }
 
         $query = User::query()
             ->where('tenant_id', $tenantId)
@@ -94,7 +106,7 @@ final class UserController extends Controller
             unset($data['password']);
         }
         $data['updated_by'] = $request->user()->id;
-        $data['is_active'] ??= false;
+        $data['is_active'] ??= true;
 
         $model->fill($data)->save();
 
@@ -119,9 +131,19 @@ final class UserController extends Controller
 
     private function findUser(Request $request, int $userId): User
     {
-        return User::query()
-            ->where('tenant_id', $request->user()->tenant_id)
-            ->findOrFail($userId);
+        $query = User::query()
+            ->where('tenant_id', $request->user()->tenant_id);
+
+        if ($this->isBranchScoped($request)) {
+            $query->where('branch_id', $request->user()->branch_id);
+        }
+
+        return $query->findOrFail($userId);
+    }
+
+    private function isBranchScoped(Request $request): bool
+    {
+        return $request->user()->branch_id !== null;
     }
 
     private function isInUse(int $userId): bool
