@@ -38,7 +38,7 @@
                 </div>
             </div>
 
-            <input type="hidden" name="device_name" value="web">
+            <input id="ui--device_name" type="hidden" name="device_name" value="web">
 
             <div id="login-error" role="alert" class="hidden rounded-lg border border-danger bg-danger-soft px-3 py-2 font-body text-body-sm text-on-danger-soft"></div>
 

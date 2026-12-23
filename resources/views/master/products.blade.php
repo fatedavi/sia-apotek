@@ -35,17 +35,17 @@
           <div class="flex flex-wrap items-center gap-3 flex-1">
             <div class="relative flex items-center w-full sm:w-64">
               <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-              <input type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
+              <input id="ui--product_search" name="product_search" type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900 placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary-ring focus:outline-none">
             </div>
 
-            <select aria-label="product_category_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
+            <select id="products--product_category_id" name="product_category_id" aria-label="product_category_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
               <option>Semua Kategori</option>
               <option>Analgesik</option>
               <option>Antibiotik</option>
               <option>Vitamin &amp; Suplemen</option>
             </select>
 
-            <select aria-label="product_group_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
+            <select id="products--product_group_id" name="product_group_id" aria-label="product_group_id" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
               <option>Semua Golongan</option>
               <option>Obat Bebas</option>
               <option>Obat Keras</option>
@@ -53,9 +53,9 @@
               <option>Narkotika</option>
             </select>
 
-            <label class="inline-flex items-center gap-2"><input type="checkbox"> <span class="font-label text-label-sm">below_min</span></label>
+            <label class="inline-flex items-center gap-2"><input id="ui--below_min" name="below_min" type="checkbox"> <span class="font-label text-label-sm">below_min</span></label>
 
-            <select aria-label="is_active" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
+            <select id="products--is_active" name="is_active" aria-label="is_active" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md text-neutral-900">
               <option>Semua Status</option>
               <option>Aktif</option>
               <option>Nonaktif</option>
@@ -76,13 +76,13 @@
               </a>
               <div id="kolom-panel" class="hidden absolute right-0 top-full z-20 mt-2 w-56 rounded-md border border-outline bg-surface p-3 shadow-[0_10px_30px_rgba(15,23,42,0.12)]">
                 <p class="font-label text-label-sm text-neutral-900 pb-2">Pilih kolom</p>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="2" checked> Kode</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="3" checked> Nama Obat</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="4" checked> Golongan</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="5" checked> Satuan Dasar</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="6" checked> Stok Total</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="7" checked> Harga Jual</label>
-                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="8" checked> Status</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_code" name="column_code" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="2" checked> Kode</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_name" name="column_name" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="3" checked> Nama Obat</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_group" name="column_group" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="4" checked> Golongan</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_base_unit" name="column_base_unit" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="5" checked> Satuan Dasar</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_stock_total" name="column_stock_total" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="6" checked> Stok Total</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_price" name="column_price" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="7" checked> Harga Jual</label>
+                <label class="flex items-center gap-2 py-1 font-body text-body-sm text-neutral-900 cursor-pointer"><input id="ui--column_status" name="column_status" type="checkbox" class="kolom-toggle w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring" data-col="8" checked> Status</label>
               </div>
             </div>
             <a role="button" href="#" onclick="return false;" class="inline-flex items-center gap-1 h-10 px-3 rounded border border-outline bg-surface text-neutral-900 font-label text-label-sm hover:bg-background">
@@ -113,7 +113,7 @@
             <table id="products-table" class="w-full text-left border-collapse">
               <thead class="sticky top-0 z-10 bg-background">
                 <tr class="border-b border-outline">
-                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" id="products-select-all" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></th>
+                  <th class="pl-4 pr-2 py-3 w-10"><input name="row_select" type="checkbox" id="products-select-all" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Kode</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Nama Obat</th>
                   <th class="px-3 py-3 font-label text-label-sm text-neutral-600">Golongan</th>
@@ -127,7 +127,7 @@
               <tbody id="state-data" class="divide-y divide-outline">
                 <!-- Row 1 (Selected) -->
                 <tr class="bg-primary-soft/50 hover:bg-primary-soft">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Paracetamol 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r2" name="row_select" type="checkbox" checked aria-label="Pilih Paracetamol 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0014</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Sanmol 500mg Tablet</p>
@@ -155,7 +155,7 @@
 
                 <!-- Row 2 (Selected, Controlled Purple Badge) -->
                 <tr class="bg-primary-soft/50 hover:bg-primary-soft">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Codeine 10mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r3" name="row_select" type="checkbox" checked aria-label="Pilih Codeine 10mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0089</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Codipront 10mg Kapsul</p>
@@ -187,7 +187,7 @@
 
                 <!-- Row 3 (Psikotropika, Out of Stock) -->
                 <tr class="hover:bg-background">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Alprazolam 0.5mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r4" name="row_select" type="checkbox" aria-label="Pilih Alprazolam 0.5mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0112</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Zypraz 0,5mg Tablet</p>
@@ -219,7 +219,7 @@
 
                 <!-- Row 4 (Obat Keras) -->
                 <tr class="hover:bg-background">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Amoxicillin 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r5" name="row_select" type="checkbox" aria-label="Pilih Amoxicillin 500mg" class="row-select w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary-ring"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-neutral-600 tabular-nums">OBT-0023</td>
                   <td class="px-3 py-3">
                     <p class="font-label text-label-sm text-neutral-900">Amoxsan 500mg Kapsul</p>
@@ -307,7 +307,7 @@
           <footer class="px-6 py-3 border-t border-outline flex flex-wrap items-center justify-between gap-3">
             <span class="font-body text-body-sm text-neutral-600 tabular-nums">Menampilkan 1–25 dari 1.248 obat</span>
             <div class="flex items-center gap-3">
-              <select aria-label="Baris per halaman" class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm text-neutral-900">
+              <select id="ui--per_page" name="per_page" aria-label="Baris per halaman" class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm text-neutral-900">
                 <option selected>25 / halaman</option>
                 <option>50 / halaman</option>
                 <option>100 / halaman</option>
@@ -319,7 +319,7 @@
             </div>
           </footer>
         </section>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Filter: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, product_category_id, product_group_id, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active; units[] (unit_id, conversion_to_base, barcode, is_default_sale, is_default_purchase, prices[]: price_level_id, price).</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active. PUT /product-units/{id}/prices: prices[].</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Cari kode atau nama obat...</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_search</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.product_search</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Kategori</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_category_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.product_category_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Golongan</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_group_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.product_group_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">below_min</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">below_min</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.below_min</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Status</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">is_active</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.is_active</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_code</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_code</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_code</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_name</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_name</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_name</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_group</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_group</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_group</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_base_unit</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_base_unit</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_base_unit</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_stock_total</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_stock_total</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_stock_total</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_price</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_price</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_price</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_status</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">column_status</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.column_status</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Pilih semua obat</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">row_select</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.row_select</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">25 / halaman</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">per_page</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.per_page</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">Filter: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, product_category_id, product_group_id, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active; units[] (unit_id, conversion_to_base, barcode, is_default_sale, is_default_purchase, prices[]: price_level_id, price).</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active. PUT /product-units/{id}/prices: prices[].</p></section>
 @endsection
 
 @push('scripts')
