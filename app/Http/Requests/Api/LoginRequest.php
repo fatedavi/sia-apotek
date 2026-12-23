@@ -11,7 +11,7 @@ final class LoginRequest extends FormRequest
     {
         return [
             'tenant_code' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email'],
+            'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'string'],
             'device_name' => ['required', 'string', 'max:255'],
         ];

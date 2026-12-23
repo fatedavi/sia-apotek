@@ -10,17 +10,39 @@ use App\Http\Resources\UserResource;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Support\ApiResponse;
+use App\Support\AuthBranchContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 final class AuthController extends Controller
 {
+    private const LOGIN_ATTEMPTS = 5;
+
+    private const LOGIN_DECAY_SECONDS = 60;
+
     public function login(LoginRequest $request): JsonResponse
     {
         /** @var array{tenant_code: string, email: string, password: string, device_name: string} $data */
         $data = $request->validated();
+
+        $throttleKey = $this->throttleKey($request, $data['email']);
+
+        if (RateLimiter::tooManyAttempts($throttleKey, self::LOGIN_ATTEMPTS)) {
+            $retryAfter = RateLimiter::availableIn($throttleKey);
+
+            return ApiResponse::error(
+                'too_many_requests',
+                'Terlalu banyak percobaan login. Coba lagi nanti.',
+                429,
+                ['retry_after' => $retryAfter],
+            )->header('Retry-After', (string) $retryAfter);
+        }
+
+        RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
 
         $tenant = Tenant::query()->where('code', $data['tenant_code'])->first();
 
@@ -48,8 +70,11 @@ final class AuthController extends Controller
             ]);
         }
 
-        $expiresAt = now()->addDay();
+        $ttlMinutes = max(1, (int) (config('sanctum.expiration') ?: 1440));
+        $expiresAt = now()->addMinutes($ttlMinutes);
         $newAccessToken = $user->createToken($data['device_name'], ['*'], $expiresAt);
+
+        RateLimiter::clear($throttleKey);
 
         return ApiResponse::data([
             'token' => $newAccessToken->plainTextToken,
@@ -71,15 +96,24 @@ final class AuthController extends Controller
         $user = $request->user();
         $user->loadMissing(['branch', 'tenant', 'role.permissions']);
 
+        $branch = AuthBranchContext::defaultBranch($user);
+
         return ApiResponse::data([
             'user' => (new UserResource($user))->resolve(),
-            'branch' => $user->branch === null ? null : (new BranchResource($user->branch))->resolve(),
+            'branch' => $branch === null ? null : (new BranchResource($branch))->resolve(),
             'tenant' => $user->tenant === null ? null : (new TenantResource($user->tenant))->resolve(),
             'role' => $user->role === null ? null : [
                 'id' => $user->role->id,
                 'name' => $user->role->name,
             ],
-            'permissions' => $user->role?->permissions->pluck('name')->values()->all() ?? [],
+            'permissions' => $user->role === null
+                ? []
+                : $user->role->permissions->pluck('name')->sort()->values()->all(),
         ]);
+    }
+
+    private function throttleKey(Request $request, string $email): string
+    {
+        return 'auth.login:'.sha1($request->ip().'|'.Str::lower($email));
     }
 }

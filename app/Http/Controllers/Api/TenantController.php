@@ -27,11 +27,9 @@ final class TenantController extends Controller
 
         /** @var array<string, mixed> $data */
         $data = $request->validated();
-        $data['npwp'] ??= null;
-        $data['is_pkp'] ??= false;
-        $data['vat_rate_pct'] ??= '0.0000';
         $data['updated_by'] = $request->user()->id;
 
+        // Jangan menimpa field yang tidak dikirim (form identitas/pajak dipisah di UI).
         $tenant->fill($data)->save();
 
         return ApiResponse::data((new TenantResource($tenant->refresh()))->resolve());

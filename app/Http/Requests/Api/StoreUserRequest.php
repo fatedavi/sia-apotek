@@ -7,6 +7,15 @@ use Illuminate\Validation\Rule;
 
 final class StoreUserRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $user = $this->user();
+
+        if ($user !== null && $user->branch_id !== null) {
+            $this->merge(['branch_id' => $user->branch_id]);
+        }
+    }
+
     /** @return array<string, mixed> */
     public function rules(): array
     {
