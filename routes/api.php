@@ -1,18 +1,59 @@
 <?php
 
-use App\Http\Controllers\Api\PurchasingController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BranchController;
+use App\Http\Controllers\Api\PermissionController;
+use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\TenantController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum', 'active'])->group(function () {
-    // route auth/me milik orang lain biarkan di sini / sesuai merge mereka
+// Publik. Rate limit login dihitung per IP + email di AuthController supaya
+// respons 429 memakai kode error kontrak (too_many_requests).
+Route::post('/auth/login', [AuthController::class, 'login'])->name('api.auth.login');
 
-    Route::middleware('branch')->prefix('purchases')->group(function () {
-        Route::get('/', [PurchasingController::class, 'index'])->middleware('permission:purchases.view');
-        Route::post('/', [PurchasingController::class, 'store'])->middleware('permission:purchases.create');
-        Route::get('/{id}', [PurchasingController::class, 'show'])->middleware('permission:purchases.view');
-        Route::put('/{id}', [PurchasingController::class, 'update'])->middleware('permission:purchases.update');
-        Route::post('/{id}/post', [PurchasingController::class, 'post'])->middleware('permission:purchases.post');
-        Route::post('/{id}/void', [PurchasingController::class, 'void'])->middleware('permission:purchases.void');
-    });
+Route::middleware(['auth:sanctum', 'active', 'branch'])->group(function (): void {
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.auth.logout');
+    Route::get('/auth/me', [AuthController::class, 'me'])->name('api.auth.me');
+
+    Route::get('/tenant', [TenantController::class, 'show'])
+        ->middleware('permission:tenant.view')->name('api.tenant.show');
+    Route::put('/tenant', [TenantController::class, 'update'])
+        ->middleware('permission:tenant.update')->name('api.tenant.update');
+
+    Route::get('/branches', [BranchController::class, 'index'])
+        ->middleware('permission:branches.view')->name('api.branches.index');
+    Route::post('/branches', [BranchController::class, 'store'])
+        ->middleware('permission:branches.create')->name('api.branches.store');
+    Route::get('/branches/{branch}', [BranchController::class, 'show'])
+        ->middleware('permission:branches.view')->name('api.branches.show');
+    Route::put('/branches/{branch}', [BranchController::class, 'update'])
+        ->middleware('permission:branches.update')->name('api.branches.update');
+    Route::delete('/branches/{branch}', [BranchController::class, 'destroy'])
+        ->middleware('permission:branches.delete')->name('api.branches.destroy');
+
+    Route::get('/users', [UserController::class, 'index'])
+        ->middleware('permission:users.view')->name('api.users.index');
+    Route::post('/users', [UserController::class, 'store'])
+        ->middleware('permission:users.create')->name('api.users.store');
+    Route::get('/users/{user}', [UserController::class, 'show'])
+        ->middleware('permission:users.view')->name('api.users.show');
+    Route::put('/users/{user}', [UserController::class, 'update'])
+        ->middleware('permission:users.update')->name('api.users.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])
+        ->middleware('permission:users.delete')->name('api.users.destroy');
+
+    Route::get('/roles', [RoleController::class, 'index'])
+        ->middleware('permission:roles.view')->name('api.roles.index');
+    Route::post('/roles', [RoleController::class, 'store'])
+        ->middleware('permission:roles.create')->name('api.roles.store');
+    Route::get('/roles/{role}', [RoleController::class, 'show'])
+        ->middleware('permission:roles.view')->name('api.roles.show');
+    Route::put('/roles/{role}', [RoleController::class, 'update'])
+        ->middleware('permission:roles.update')->name('api.roles.update');
+    Route::delete('/roles/{role}', [RoleController::class, 'destroy'])
+        ->middleware('permission:roles.delete')->name('api.roles.destroy');
+
+    Route::get('/permissions', [PermissionController::class, 'index'])
+        ->middleware('permission:roles.view')->name('api.permissions.index');
 });

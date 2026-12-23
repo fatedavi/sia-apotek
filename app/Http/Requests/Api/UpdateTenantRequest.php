@@ -10,10 +10,10 @@ final class UpdateTenantRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'npwp' => ['nullable', 'string', 'max:255'],
-            'is_pkp' => ['boolean'],
-            'vat_rate_pct' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'npwp' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'is_pkp' => ['sometimes', 'boolean'],
+            'vat_rate_pct' => ['sometimes', 'nullable', 'numeric', 'min:0', 'max:100'],
         ];
     }
 }
