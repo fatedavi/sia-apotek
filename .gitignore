@@ -36,3 +36,6 @@ Thumbs.db
 /erd-v3-implementation-gaps.md
 /Mockup
 /docs
+/scripts
+/app/Http/Controllers/StockController.php
+/app/Http/Resources/StockBatchResource.php
