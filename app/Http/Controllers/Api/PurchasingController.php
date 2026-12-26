@@ -594,12 +594,27 @@ class PurchasingController extends Controller
         $lineDiscountTotal = '0.00';
         $netTotal = '0.00';
         $lines = [];
+        $seenBatches = [];
 
-        foreach ($items as $item) {
+        foreach ($items as $index => $item) {
             $unit = ProductUnit::query()
                 ->with('product')
                 ->where('tenant_id', $tenantId)
                 ->findOrFail($item['product_unit_id']);
+
+            // Lot yang sama (produk + nomor batch + ED) tidak boleh muncul dua kali
+            // dalam satu faktur: posting akan membuat dua baris stock_batches yang
+            // tidak terbedakan. Gabungkan qty-nya ke satu baris item. Penerimaan
+            // lot yang sama lewat faktur lain tetap membuat baris receipt tersendiri
+            // (satu stock_batches per purchase_items, sesuai kontrak v1/ERD v3).
+            $batchNumber = trim((string) $item['batch_number']);
+            $batchKey = $unit->product_id.'|'.mb_strtolower($batchNumber).'|'.substr((string) $item['expiry_date'], 0, 10);
+            if (isset($seenBatches[$batchKey])) {
+                throw ValidationException::withMessages([
+                    "items.{$index}.batch_number" => ['Batch dengan produk, nomor batch, dan tanggal kedaluwarsa yang sama sudah ada di faktur ini. Gabungkan ke satu baris item.'],
+                ]);
+            }
+            $seenBatches[$batchKey] = true;
 
             $gross = bcmul((string) $item['qty'], (string) $item['unit_price'], 2);
             $discPct = (string) ($item['discount_pct'] ?? 0);
@@ -616,7 +631,7 @@ class PurchasingController extends Controller
                 'product_unit_id' => $unit->id,
                 'qty' => $item['qty'],
                 'qty_base' => bcmul((string) $item['qty'], (string) $unit->conversion_to_base, 4),
-                'batch_number' => $item['batch_number'],
+                'batch_number' => $batchNumber,
                 'expiry_date' => $item['expiry_date'],
                 'unit_price' => $item['unit_price'],
                 'discount_pct' => $discPct,
