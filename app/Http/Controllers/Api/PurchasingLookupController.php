@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ProductLookupResource;
 use App\Http\Resources\ProductUnitLookupResource;
 use App\Http\Resources\SupplierResource;
 use App\Http\Resources\WarehouseResource;
+use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\Supplier;
 use App\Models\Warehouse;
@@ -55,6 +57,29 @@ final class PurchasingLookupController extends Controller
             ->paginate($this->perPage($request));
 
         return ApiResponse::paginated($warehouses, WarehouseResource::class);
+    }
+
+    /**
+     * Daftar produk aktif untuk dropdown form stok/opname (kontrak: GET /products).
+     * Read-only; CRUD master produk belum diimplementasikan.
+     */
+    public function products(Request $request): JsonResponse
+    {
+        $tenantId = $request->user()->tenant_id;
+
+        $products = Product::query()
+            ->where('tenant_id', $tenantId)
+            ->when($request->boolean('is_active', true), fn ($q) => $q->where('is_active', true))
+            ->when($request->query('q'), fn ($q, $v) => $q->where(function ($inner) use ($v) {
+                $inner->where('code', 'ilike', "%{$v}%")
+                    ->orWhere('name', 'ilike', "%{$v}%")
+                    ->orWhere('generic_name', 'ilike', "%{$v}%");
+            }))
+            ->orderBy('name')
+            ->orderBy('id')
+            ->paginate($this->perPage($request, 100));
+
+        return ApiResponse::paginated($products, ProductLookupResource::class);
     }
 
     /**
