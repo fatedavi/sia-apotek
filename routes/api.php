@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
 use App\Http\Controllers\Api\PermissionController;
+use App\Http\Controllers\Api\PurchasingController;
+use App\Http\Controllers\Api\PurchasingLookupController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\TenantController;
 use App\Http\Controllers\Api\UserController;
@@ -56,4 +58,21 @@ Route::middleware(['auth:sanctum', 'active', 'branch'])->group(function (): void
 
     Route::get('/permissions', [PermissionController::class, 'index'])
         ->middleware('permission:roles.view')->name('api.permissions.index');
+
+    // Lookup read-only untuk form faktur (kontrak v1 + helper satuan produk).
+    Route::get('/suppliers', [PurchasingLookupController::class, 'suppliers'])
+        ->middleware('permission:suppliers.view')->name('api.suppliers.index');
+    Route::get('/warehouses', [PurchasingLookupController::class, 'warehouses'])
+        ->middleware('permission:warehouses.view')->name('api.warehouses.index');
+    Route::get('/product-units', [PurchasingLookupController::class, 'productUnits'])
+        ->middleware('permission:purchases.create')->name('api.product-units.index');
+
+    Route::prefix('purchases')->group(function () {
+        Route::get('/', [PurchasingController::class, 'index'])->middleware('permission:purchases.view');
+        Route::post('/', [PurchasingController::class, 'store'])->middleware('permission:purchases.create');
+        Route::get('/{id}', [PurchasingController::class, 'show'])->middleware('permission:purchases.view');
+        Route::put('/{id}', [PurchasingController::class, 'update'])->middleware('permission:purchases.update');
+        Route::post('/{id}/post', [PurchasingController::class, 'post'])->middleware('permission:purchases.post');
+        Route::post('/{id}/void', [PurchasingController::class, 'void'])->middleware('permission:purchases.void');
+    });
 });
