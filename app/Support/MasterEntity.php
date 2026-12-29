@@ -2,6 +2,16 @@
 
 namespace App\Support;
 
+use App\Http\Resources\CustomerResource;
+use App\Http\Resources\DoctorResource;
+use App\Http\Resources\PaymentMethodResource;
+use App\Http\Resources\PharmacistResource;
+use App\Http\Resources\PriceLevelResource;
+use App\Http\Resources\ProductCategoryResource;
+use App\Http\Resources\ProductGroupResource;
+use App\Http\Resources\SupplierResource;
+use App\Http\Resources\UnitResource;
+use App\Http\Resources\WarehouseResource;
 use App\Models\Customer;
 use App\Models\Doctor;
 use App\Models\PaymentMethod;
@@ -24,201 +34,206 @@ final class MasterEntity
 
     private const SUPPLIER_TYPES = ['pbf', 'distributor', 'other'];
 
-    /** @var array<string, array<string, mixed>> */
-    private const DEFINITIONS = [
-        'product-categories' => [
-            'model' => ProductCategory::class,
-            'resource' => \App\Http\Resources\ProductCategoryResource::class,
-            'search' => ['code', 'name'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
+    /** @return array<string, array<string, mixed>> */
+    private static function definitions(): array
+    {
+        return [
+            'product-categories' => [
+                'model' => ProductCategory::class,
+                'resource' => ProductCategoryResource::class,
+                'search' => ['code', 'name'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                ],
+                'usage' => [
+                    ['table' => 'products', 'column' => 'product_category_id'],
+                ],
             ],
-            'usage' => [
-                ['table' => 'products', 'column' => 'product_category_id'],
+            'product-groups' => [
+                'model' => ProductGroup::class,
+                'resource' => ProductGroupResource::class,
+                'search' => ['code', 'name'],
+                'unique' => [],
+                'order' => 'name',
+                'filters' => [
+                    'regulation_class' => ['sometimes', 'string', Rule::in(self::REGULATION_CLASSES)],
+                ],
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'regulation_class' => ['required', 'string', Rule::in(self::REGULATION_CLASSES)],
+                    'requires_prescription' => ['boolean'],
+                ],
+                'defaults' => ['requires_prescription' => false],
+                'usage' => [
+                    ['table' => 'products', 'column' => 'product_group_id'],
+                ],
             ],
-        ],
-        'product-groups' => [
-            'model' => ProductGroup::class,
-            'resource' => \App\Http\Resources\ProductGroupResource::class,
-            'search' => ['code', 'name'],
-            'unique' => [],
-            'order' => 'name',
-            'filters' => [
-                'regulation_class' => ['sometimes', 'string', Rule::in(self::REGULATION_CLASSES)],
+            'units' => [
+                'model' => Unit::class,
+                'resource' => UnitResource::class,
+                'search' => ['code', 'name'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                ],
+                'usage' => [
+                    ['table' => 'products', 'column' => 'base_unit_id'],
+                    ['table' => 'product_units', 'column' => 'unit_id'],
+                ],
             ],
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'regulation_class' => ['required', 'string', Rule::in(self::REGULATION_CLASSES)],
-                'requires_prescription' => ['boolean'],
+            'price-levels' => [
+                'model' => PriceLevel::class,
+                'resource' => PriceLevelResource::class,
+                'search' => ['code', 'name'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'is_default' => ['boolean'],
+                ],
+                'defaults' => ['is_default' => false],
+                'usage' => [
+                    ['table' => 'product_prices', 'column' => 'price_level_id'],
+                    ['table' => 'customers', 'column' => 'price_level_id'],
+                ],
             ],
-            'defaults' => ['requires_prescription' => false],
-            'usage' => [
-                ['table' => 'products', 'column' => 'product_group_id'],
+            'payment-methods' => [
+                'model' => PaymentMethod::class,
+                'resource' => PaymentMethodResource::class,
+                'search' => ['code', 'name'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'method_type' => ['required', 'string', Rule::in(['cash', 'bank', 'digital', 'credit'])],
+                    'fee_pct' => ['nullable', 'numeric', 'min:0', 'max:100'],
+                ],
+                'defaults' => ['fee_pct' => 0],
+                'usage' => [
+                    ['table' => 'sale_payments', 'column' => 'payment_method_id'],
+                    ['table' => 'supplier_payments', 'column' => 'payment_method_id'],
+                ],
             ],
-        ],
-        'units' => [
-            'model' => Unit::class,
-            'resource' => \App\Http\Resources\UnitResource::class,
-            'search' => ['code', 'name'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
+            'suppliers' => [
+                'model' => Supplier::class,
+                'resource' => SupplierResource::class,
+                'search' => ['code', 'name', 'license_number', 'npwp'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'filters' => [
+                    'is_active' => ['sometimes', 'boolean'],
+                    'supplier_type' => ['sometimes', 'string', Rule::in(self::SUPPLIER_TYPES)],
+                ],
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'supplier_type' => ['nullable', 'string', Rule::in(self::SUPPLIER_TYPES)],
+                    'license_number' => ['nullable', 'string', 'max:255'],
+                    'npwp' => ['nullable', 'string', 'max:255'],
+                    'payment_term_days' => ['nullable', 'integer', 'min:0'],
+                    'is_active' => ['boolean'],
+                ],
+                'defaults' => ['is_active' => true],
+                'usage' => [
+                    ['table' => 'purchases', 'column' => 'supplier_id'],
+                ],
             ],
-            'usage' => [
-                ['table' => 'products', 'column' => 'base_unit_id'],
-                ['table' => 'product_units', 'column' => 'unit_id'],
+            'customers' => [
+                'model' => Customer::class,
+                'resource' => CustomerResource::class,
+                'search' => ['code', 'name', 'phone'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'price_level_id' => ['nullable', 'integer'],
+                    'phone' => ['nullable', 'string', 'max:255'],
+                    'birth_date' => ['nullable', 'date'],
+                    'allergy_notes' => ['nullable', 'string'],
+                ],
+                'usage' => [
+                    ['table' => 'sales', 'column' => 'customer_id'],
+                    ['table' => 'prescriptions', 'column' => 'customer_id'],
+                ],
             ],
-        ],
-        'price-levels' => [
-            'model' => PriceLevel::class,
-            'resource' => \App\Http\Resources\PriceLevelResource::class,
-            'search' => ['code', 'name'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'is_default' => ['boolean'],
+            'doctors' => [
+                'model' => Doctor::class,
+                'resource' => DoctorResource::class,
+                'search' => ['code', 'name', 'license_number', 'specialty'],
+                'unique' => ['code'],
+                'order' => 'name',
+                'fields' => [
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'license_number' => ['nullable', 'string', 'max:255'],
+                    'specialty' => ['nullable', 'string', 'max:255'],
+                ],
+                'usage' => [
+                    ['table' => 'prescriptions', 'column' => 'doctor_id'],
+                ],
             ],
-            'defaults' => ['is_default' => false],
-            'usage' => [
-                ['table' => 'product_prices', 'column' => 'price_level_id'],
-                ['table' => 'customers', 'column' => 'price_level_id'],
+            'pharmacists' => [
+                'model' => Pharmacist::class,
+                'resource' => PharmacistResource::class,
+                'search' => ['name', 'sipa_number', 'str_number'],
+                'unique' => [],
+                'order' => 'name',
+                'fields' => [
+                    'name' => ['required', 'string', 'max:255'],
+                    'sipa_number' => ['nullable', 'string', 'max:255'],
+                    'str_number' => ['nullable', 'string', 'max:255'],
+                ],
+                'usage' => [
+                    ['table' => 'branches', 'column' => 'pharmacist_in_charge_id'],
+                    ['table' => 'users', 'column' => 'pharmacist_id'],
+                    ['table' => 'prescriptions', 'column' => 'pharmacist_id'],
+                ],
             ],
-        ],
-        'payment-methods' => [
-            'model' => PaymentMethod::class,
-            'resource' => \App\Http\Resources\PaymentMethodResource::class,
-            'search' => ['code', 'name'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'method_type' => ['required', 'string', Rule::in(['cash', 'bank', 'digital', 'credit'])],
-                'fee_pct' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'warehouses' => [
+                'model' => Warehouse::class,
+                'resource' => WarehouseResource::class,
+                'search' => ['code', 'name'],
+                'unique' => [],
+                'order' => 'name',
+                'filters' => [
+                    'branch_id' => ['sometimes', 'integer'],
+                ],
+                'fields' => [
+                    'branch_id' => ['required', 'integer'],
+                    'code' => ['required', 'string', 'max:255'],
+                    'name' => ['required', 'string', 'max:255'],
+                    'warehouse_type' => ['required', 'string', Rule::in(['sales', 'storage'])],
+                    'is_default_sales' => ['boolean'],
+                ],
+                'defaults' => ['is_default_sales' => false],
+                'usage' => [
+                    ['table' => 'stock_batches', 'column' => 'warehouse_id'],
+                    ['table' => 'stock_movements', 'column' => 'warehouse_id'],
+                    ['table' => 'stock_opnames', 'column' => 'warehouse_id'],
+                ],
             ],
-            'defaults' => ['fee_pct' => 0],
-            'usage' => [
-                ['table' => 'sale_payments', 'column' => 'payment_method_id'],
-                ['table' => 'supplier_payments', 'column' => 'payment_method_id'],
-            ],
-        ],
-        'suppliers' => [
-            'model' => Supplier::class,
-            'resource' => \App\Http\Resources\SupplierResource::class,
-            'search' => ['code', 'name', 'license_number', 'npwp'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'filters' => [
-                'is_active' => ['sometimes', 'boolean'],
-                'supplier_type' => ['sometimes', 'string', Rule::in(self::SUPPLIER_TYPES)],
-            ],
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'supplier_type' => ['nullable', 'string', Rule::in(self::SUPPLIER_TYPES)],
-                'license_number' => ['nullable', 'string', 'max:255'],
-                'npwp' => ['nullable', 'string', 'max:255'],
-                'payment_term_days' => ['nullable', 'integer', 'min:0'],
-                'is_active' => ['boolean'],
-            ],
-            'defaults' => ['is_active' => true],
-            'usage' => [
-                ['table' => 'purchases', 'column' => 'supplier_id'],
-            ],
-        ],
-        'customers' => [
-            'model' => Customer::class,
-            'resource' => \App\Http\Resources\CustomerResource::class,
-            'search' => ['code', 'name', 'phone'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'price_level_id' => ['nullable', 'integer'],
-                'phone' => ['nullable', 'string', 'max:255'],
-                'birth_date' => ['nullable', 'date'],
-                'allergy_notes' => ['nullable', 'string'],
-            ],
-            'usage' => [
-                ['table' => 'sales', 'column' => 'customer_id'],
-                ['table' => 'prescriptions', 'column' => 'customer_id'],
-            ],
-        ],
-        'doctors' => [
-            'model' => Doctor::class,
-            'resource' => \App\Http\Resources\DoctorResource::class,
-            'search' => ['code', 'name', 'license_number', 'specialty'],
-            'unique' => ['code'],
-            'order' => 'name',
-            'fields' => [
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'license_number' => ['nullable', 'string', 'max:255'],
-                'specialty' => ['nullable', 'string', 'max:255'],
-            ],
-            'usage' => [
-                ['table' => 'prescriptions', 'column' => 'doctor_id'],
-            ],
-        ],
-        'pharmacists' => [
-            'model' => Pharmacist::class,
-            'resource' => \App\Http\Resources\PharmacistResource::class,
-            'search' => ['name', 'sipa_number', 'str_number'],
-            'unique' => [],
-            'order' => 'name',
-            'fields' => [
-                'name' => ['required', 'string', 'max:255'],
-                'sipa_number' => ['nullable', 'string', 'max:255'],
-                'str_number' => ['nullable', 'string', 'max:255'],
-            ],
-            'usage' => [
-                ['table' => 'branches', 'column' => 'pharmacist_in_charge_id'],
-                ['table' => 'users', 'column' => 'pharmacist_id'],
-                ['table' => 'prescriptions', 'column' => 'pharmacist_id'],
-            ],
-        ],
-        'warehouses' => [
-            'model' => Warehouse::class,
-            'resource' => \App\Http\Resources\WarehouseResource::class,
-            'search' => ['code', 'name'],
-            'unique' => [],
-            'order' => 'name',
-            'filters' => [
-                'branch_id' => ['sometimes', 'integer'],
-            ],
-            'fields' => [
-                'branch_id' => ['required', 'integer'],
-                'code' => ['required', 'string', 'max:255'],
-                'name' => ['required', 'string', 'max:255'],
-                'warehouse_type' => ['required', 'string', Rule::in(['sales', 'storage'])],
-                'is_default_sales' => ['boolean'],
-            ],
-            'defaults' => ['is_default_sales' => false],
-            'usage' => [
-                ['table' => 'stock_batches', 'column' => 'warehouse_id'],
-                ['table' => 'stock_movements', 'column' => 'warehouse_id'],
-                ['table' => 'stock_opnames', 'column' => 'warehouse_id'],
-            ],
-        ],
-    ];
+        ];
+    }
 
     /** @return array<string, mixed> */
     public static function get(string $key): array
     {
-        if (! isset(self::DEFINITIONS[$key])) {
+        $definitions = self::definitions();
+
+        if (! isset($definitions[$key])) {
             throw new InvalidArgumentException("Unknown master entity [{$key}].");
         }
 
-        return self::DEFINITIONS[$key];
+        return $definitions[$key];
     }
 
     /** @return array<string, mixed> */

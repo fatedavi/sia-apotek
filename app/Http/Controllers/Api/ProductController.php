@@ -71,7 +71,9 @@ final class ProductController extends Controller
 
         $belowMin = ($filters['below_min'] ?? false) === true || ($filters['below_min'] ?? null) === '1' || ($filters['below_min'] ?? null) === 1;
         if ($belowMin) {
-            $branchId = $this->resolveBranchId($request);
+            // Kontrak mensyaratkan X-Branch-Id eksplisit untuk filter defecta.
+            $headerBranchId = $request->attributes->get('branch_id');
+            $branchId = $headerBranchId !== null ? (int) $headerBranchId : null;
             if ($branchId === null) {
                 return ApiResponse::error('validation_failed', 'X-Branch-Id wajib diisi untuk filter below_min.', 422, [
                     'errors' => ['X-Branch-Id' => ['Header X-Branch-Id wajib diisi.']],

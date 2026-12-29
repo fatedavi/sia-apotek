@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Branch;
+use App\Models\Permission;
 use App\Models\PriceLevel;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ProductCost;
 use App\Models\ProductGroup;
 use App\Models\ProductUnit;
+use App\Models\Role;
+use App\Models\StockBatch;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\Warehouse;
@@ -188,8 +191,8 @@ final class MasterDataApiTest extends TestCase
 
         // Manager memiliki product_prices.update; cabut products.view_cost untuk
         // memastikan cost_per_unit tidak bocor ke user tanpa izin tersebut.
-        $managerRole = \App\Models\Role::query()->where('name', 'manager')->firstOrFail();
-        $viewCost = \App\Models\Permission::query()->where('name', 'products.view_cost')->firstOrFail();
+        $managerRole = Role::query()->where('name', 'manager')->firstOrFail();
+        $viewCost = Permission::query()->where('name', 'products.view_cost')->firstOrFail();
         $managerRole->permissions()->detach($viewCost->id);
 
         $managerToken = $this->loginToken('manager@apotek.test');
@@ -218,18 +221,35 @@ final class MasterDataApiTest extends TestCase
             ->assertJsonPath('data.0.code', 'OBT-0001')
             ->assertJsonPath('data.0.matched_product_unit_id', ProductUnit::query()->where('barcode', '8991000000001')->value('id'));
 
+        $this->withoutHeader('X-Branch-Id');
         $this->withToken($this->loginToken('owner@apotek.test'))
             ->getJson('/api/products?below_min=1')
             ->assertUnprocessable()->assertJsonPath('code', 'validation_failed');
 
         $warehouse = Warehouse::query()->where('code', 'GUDANG-UTAMA')->firstOrFail();
         $product = Product::query()->where('code', 'OBT-0001')->firstOrFail();
-        \App\Models\StockBatch::query()->where('product_id', $product->id)->update(['qty_on_hand' => 1]);
+        StockBatch::query()->where('product_id', $product->id)->update(['qty_on_hand' => 1]);
 
         $this->withToken($this->loginToken('owner@apotek.test'))
             ->withHeader('X-Branch-Id', (string) $warehouse->branch_id)
             ->getJson('/api/products?below_min=1')
             ->assertOk()
             ->assertJsonFragment(['code' => 'OBT-0001', 'stock_total_base' => '1.0000']);
+    }
+
+    private function loginToken(string $email): string
+    {
+        $response = $this->postJson('/api/auth/login', [
+            'tenant_code' => 'demo',
+            'email' => $email,
+            'password' => 'password',
+            'device_name' => 'phpunit-device',
+        ])->assertOk();
+
+        // Guard Sanctum di-cache di satu instance aplikasi; bersihkan agar
+        // pergantian token dalam satu test tidak memakai user dari token lama.
+        $this->app['auth']->forgetGuards();
+
+        return (string) $response->json('data.token');
     }
 }
