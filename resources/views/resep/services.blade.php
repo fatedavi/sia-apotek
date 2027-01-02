@@ -41,20 +41,20 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">prescription_number</span>
-                <input type="text" value="RSP-20261203-041" class="h-10 px-3 rounded border border-outline font-body text-body-sm tabular-nums">
+                <input id="prescriptions--prescription_number" name="prescription_number" type="text" value="RSP-20261203-041" class="h-10 px-3 rounded border border-outline font-body text-body-sm tabular-nums">
               </label>
               <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">Tanggal</span>
-                <input type="date" value="2026-12-03" class="h-10 px-3 rounded border border-outline font-body text-body-sm tabular-nums">
+                <input id="prescriptions--prescription_date" name="prescription_date" type="date" value="2026-12-03" class="h-10 px-3 rounded border border-outline font-body text-body-sm tabular-nums">
               </label>
             </div>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">Dokter &amp; No. SIP</span>
-              <input type="text" value="dr. Andi Wijaya, Sp.PD (SIP: 446/2025)" class="h-10 px-3 rounded border border-outline font-body text-body-sm">
+              <input id="prescriptions--doctor_id" name="doctor_id" type="text" value="dr. Andi Wijaya, Sp.PD (SIP: 446/2025)" class="h-10 px-3 rounded border border-outline font-body text-body-sm">
             </label>
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">Pasien</span>
-              <input type="text" value="Ny. Sri Wahyuni (42 th)" class="h-10 px-3 rounded border border-outline font-body text-body-sm">
+              <input id="prescriptions--customer_id" name="customer_id" type="text" value="Ny. Sri Wahyuni (42 th)" class="h-10 px-3 rounded border border-outline font-body text-body-sm">
             </label>
 
             <!-- Amber Allergy Warning -->
@@ -68,12 +68,12 @@
 
             <label class="flex flex-col gap-1">
               <span class="font-label text-label-sm text-neutral-900">pharmacist_id</span>
-              <input type="text" value="apt. Rina Kusuma, S.Farm" class="h-10 px-3 rounded border border-outline bg-background font-body text-body-sm">
+              <input id="prescriptions--pharmacist_id" name="pharmacist_id" type="text" value="apt. Rina Kusuma, S.Farm" class="h-10 px-3 rounded border border-outline bg-background font-body text-body-sm">
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">Sumber Resep</span>
-                <select class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-sm">
+                <select id="prescriptions--source" name="source" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-sm">
                   <option selected>Kertas</option>
                   <option>Elektronik</option>
                   <option>Dokter Online</option>
@@ -81,7 +81,7 @@
               </label>
               <label class="flex flex-col gap-1">
                 <span class="font-label text-label-sm text-neutral-900">Iter</span>
-                <input type="number" value="0" class="h-10 px-3 rounded border border-outline text-right tabular-nums font-body text-body-sm">
+                <input id="prescriptions--iteration" name="iteration" type="number" value="0" class="h-10 px-3 rounded border border-outline text-right tabular-nums font-body text-body-sm">
               </label>
             </div>
           </section>
@@ -102,14 +102,14 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-background border border-outline rounded p-3">
                 <label class="flex flex-col gap-1">
                   <span class="font-label text-label-sm text-neutral-900">Di luar API v1: pilih batch</span>
-                  <select class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm tabular-nums">
+                  <select id="non_v1--batch_picker" name="batch_picker" class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm tabular-nums">
                     <option selected>Batch B260811 • ED 15 Agu 2027 (FEFO) • Stok: 120</option>
                     <option>Batch B261102 • ED 20 Nov 2027 • Stok: 80</option>
                   </select>
                 </label>
                 <label class="flex flex-col gap-1">
                   <span class="font-label text-label-sm text-neutral-900">Di luar API v1: signa</span>
-                  <input type="text" value="1 x 1 tablet malam sebelum tidur" class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm">
+                  <input id="non_v1--signa" name="signa" type="text" value="1 x 1 tablet malam sebelum tidur" class="h-9 px-2 rounded border border-outline bg-surface font-body text-body-sm">
                 </label>
               </div>
             </article>
@@ -166,5 +166,5 @@
             </article>
           </div>
         </div>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET/POST/PUT /prescriptions; POST /prescriptions/{id}/cancel</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">PrescriptionInput: prescription_number, prescription_date*, doctor_id*, customer_id*, pharmacist_id*, source (paper|electronic). Status open|dispensed|canceled. Resep berubah menjadi dispensed saat penjualan resep di-posting.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — PrescriptionInput: prescription_number, prescription_date, doctor_id, customer_id, pharmacist_id, source. Item: product_unit_id, qty, unit_price. Status: open|dispensed|canceled.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET/POST/PUT /prescriptions; POST /prescriptions/{id}/cancel</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">RSP-20261203-041</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">prescription_number</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.prescription_number</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">2026-12-03</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">prescription_date</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.prescription_date</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">dr. Andi Wijaya, Sp.PD (SIP: 446/2025)</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">doctor_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.doctor_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Ny. Sri Wahyuni (42 th)</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">customer_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.customer_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">apt. Rina Kusuma, S.Farm</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">pharmacist_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.pharmacist_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Kertas</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">source</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.source</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">0</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">iteration</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">prescriptions.iteration</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Zypraz 0,5mg Tablet</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_name</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.name</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Batch B260811 • ED 15 Agu 2027 (FEFO) • Stok: 120</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">batch_picker</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">non_v1.batch_picker</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">1 x 1 tablet malam sebelum tidur</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">signa</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">non_v1.signa</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">PrescriptionInput: prescription_number, prescription_date*, doctor_id*, customer_id*, pharmacist_id*, source (paper|electronic). Status open|dispensed|canceled. Resep berubah menjadi dispensed saat penjualan resep di-posting.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — PrescriptionInput: prescription_number, prescription_date, doctor_id, customer_id, pharmacist_id, source. Item: product_unit_id, qty, unit_price. Status: open|dispensed|canceled.</p></section>
 @endsection

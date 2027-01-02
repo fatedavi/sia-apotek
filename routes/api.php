@@ -8,6 +8,11 @@ use App\Http\Controllers\Api\PermissionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\SettingController;
+use App\Http\Controllers\Api\PurchasingController;
+use App\Http\Controllers\Api\PurchasingLookupController;
+use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\StockController;
+use App\Http\Controllers\Api\StockOpnameController;
 use App\Http\Controllers\Api\TenantController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -111,4 +116,43 @@ Route::middleware(['auth:sanctum', 'active', 'branch'])->group(function (): void
         ->whereNumber('product')->middleware('permission:products.delete')->name('api.products.destroy');
     Route::put('/product-units/{productUnit}/prices', [ProductController::class, 'setPrices'])
         ->whereNumber('productUnit')->middleware('permission:product_prices.update')->name('api.product-units.prices');
+    // Lookup read-only untuk form faktur (kontrak v1 + helper satuan produk).
+    Route::get('/suppliers', [PurchasingLookupController::class, 'suppliers'])
+        ->middleware('permission:suppliers.view')->name('api.suppliers.index');
+    Route::get('/warehouses', [PurchasingLookupController::class, 'warehouses'])
+        ->middleware('permission:warehouses.view')->name('api.warehouses.index');
+    Route::get('/product-units', [PurchasingLookupController::class, 'productUnits'])
+        ->middleware('permission:purchases.create')->name('api.product-units.index');
+    // Lookup produk read-only untuk dropdown form stok/opname (kontrak GET /products;
+    // CRUD master produk belum diimplementasikan).
+    Route::get('/products', [PurchasingLookupController::class, 'products'])
+        ->middleware('permission:products.view')->name('api.products.index');
+
+    Route::prefix('purchases')->group(function () {
+        Route::get('/', [PurchasingController::class, 'index'])->middleware('permission:purchases.view');
+        Route::post('/', [PurchasingController::class, 'store'])->middleware('permission:purchases.create');
+        Route::get('/{id}', [PurchasingController::class, 'show'])->middleware('permission:purchases.view');
+        Route::put('/{id}', [PurchasingController::class, 'update'])->middleware('permission:purchases.update');
+        Route::post('/{id}/post', [PurchasingController::class, 'post'])->middleware('permission:purchases.post');
+        Route::post('/{id}/void', [PurchasingController::class, 'void'])->middleware('permission:purchases.void');
+    });
+
+    Route::prefix('stock')->group(function () {
+        Route::get('/summary', [StockController::class, 'summary'])->middleware('permission:stock.view');
+        Route::get('/card', [StockController::class, 'card'])->middleware('permission:stock.view');
+        Route::get('/batches', [StockController::class, 'index'])->middleware('permission:stock.view');
+        Route::post('/batches', [StockController::class, 'store'])->middleware('permission:stock.update');
+        Route::get('/batches/{id}', [StockController::class, 'show'])->middleware('permission:stock.view');
+        Route::patch('/batches/{id}', [StockController::class, 'update'])->middleware('permission:stock.update');
+    });
+
+    Route::prefix('stock-opnames')->group(function () {
+        Route::get('/', [StockOpnameController::class, 'index'])->middleware('permission:stock_opnames.view');
+        Route::post('/', [StockOpnameController::class, 'store'])->middleware('permission:stock_opnames.create');
+        Route::get('/{id}', [StockOpnameController::class, 'show'])->middleware('permission:stock_opnames.view');
+        Route::post('/{id}/start', [StockOpnameController::class, 'start'])->middleware('permission:stock_opnames.update');
+        Route::put('/{id}/items', [StockOpnameController::class, 'updateItems'])->middleware('permission:stock_opnames.update');
+        Route::post('/{id}/approve', [StockOpnameController::class, 'approve'])->middleware('permission:stock_opnames.approve');
+        Route::post('/{id}/cancel', [StockOpnameController::class, 'cancel'])->middleware('permission:stock_opnames.update');
+    });
 });

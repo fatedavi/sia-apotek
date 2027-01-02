@@ -48,13 +48,13 @@
         <section class="bg-surface border border-outline rounded-md shadow-[0_1px_2px_rgba(15,23,42,0.06)] overflow-hidden">
           <div class="p-4 border-b border-outline flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-3">
-              <select class="h-9 px-3 rounded border border-outline bg-surface font-body text-body-sm">
+              <select id="subscriptions--plan_id" name="plan_id" class="h-9 px-3 rounded border border-outline bg-surface font-body text-body-sm">
                 <option>Semua Paket</option>
                 <option>Starter</option>
                 <option>Pro</option>
                 <option>Enterprise</option>
               </select>
-              <select class="h-9 px-3 rounded border border-outline bg-surface font-body text-body-sm">
+              <select id="tenants--status" name="status" class="h-9 px-3 rounded border border-outline bg-surface font-body text-body-sm">
                 <option>Semua Status</option>
                 <option>Aktif</option>
                 <option>Percobaan</option>
@@ -132,7 +132,7 @@
             </table>
           </div>
         </section>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint super admin</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">ERD v3: platform_admins dikeluarkan dari Tahap 1; super admin dibuat lewat seeder/artisan dan kembali bersama modul SaaS (plans, subscriptions). Izin operasional tetap per-tenant lewat roles/permissions.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint super admin</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Paket</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">plan_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">subscriptions.plan_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Status</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">status</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">tenants.status</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">ERD v3: platform_admins dikeluarkan dari Tahap 1; super admin dibuat lewat seeder/artisan dan kembali bersama modul SaaS (plans, subscriptions). Izin operasional tetap per-tenant lewat roles/permissions.</p></section>
 @endsection
 
 @push('scripts')

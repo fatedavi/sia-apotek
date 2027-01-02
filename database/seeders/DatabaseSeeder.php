@@ -16,5 +16,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(AuthSeeder::class);
         $this->call(MasterDataSeeder::class);
+        $this->call(PurchasingMasterSeeder::class);
     }
 }

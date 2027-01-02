@@ -35,6 +35,8 @@
                     $navPenjualan  = request()->routeIs(['penjualan.*', 'shift.modal']);
                     $navPembelian  = request()->routeIs(['pembelian.*']);
                     $navStok       = request()->routeIs(['inventory.*']);
+                    $navStokBatch  = request()->routeIs('inventory.batch');
+                    $navStokOpname = request()->routeIs('inventory.opname');
                     $navResep      = request()->routeIs(['resep.*']);
                     $navMaster     = request()->routeIs(['master.*']);
                     $navKeuangan   = request()->routeIs(['keuangan.*']);
@@ -47,7 +49,16 @@
                 <a href="{{ route('dashboard') }}" {!! $navDashboard ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navDashboard ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
                 <a href="{{ route('penjualan.kasir') }}" {!! $navPenjualan ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navPenjualan ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">point_of_sale</span><span>Penjualan</span></a>
                 <a href="{{ route('pembelian.faktur') }}" {!! $navPembelian ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navPembelian ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span><span>Pembelian</span></a>
-                <a href="{{ route('inventory.batch') }}" {!! $navStok ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navStok ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>Stok</span></a>
+                <a href="{{ route('inventory.batch') }}" {!! $navStok ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} justify-between {{ $navStok ? $navItemActive : $navItemIdle }}">
+                    <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>Stok</span></span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{{ $navStok ? 'expand_less' : 'expand_more' }}</span>
+                </a>
+                @if ($navStok)
+                <div class="pl-8 pr-2 py-1 flex flex-col gap-1">
+                    <a href="{{ route('inventory.batch') }}" {!! $navStokBatch ? 'aria-current="page"' : '' !!} class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ $navStokBatch ? 'bg-primary-soft text-primary-dark font-label dark:text-primary-ring' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white' }} font-body text-body-sm">Stok per Batch</a>
+                    <a href="{{ route('inventory.opname') }}" {!! $navStokOpname ? 'aria-current="page"' : '' !!} class="px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring {{ $navStokOpname ? 'bg-primary-soft text-primary-dark font-label dark:text-primary-ring' : 'text-neutral-600 hover:bg-primary/10 hover:text-primary-dark dark:hover:text-primary-ring active:bg-teal-800 active:text-white' }} font-body text-body-sm">Stok Opname</a>
+                </div>
+                @endif
                 <a href="{{ route('resep.pelayanan') }}" {!! $navResep ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navResep ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">prescriptions</span><span>Resep dan Layanan</span></a>
                 <a href="{{ route('master.produk') }}" {!! $navMaster ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navMaster ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span><span>Master Data</span></a>
                 <a href="{{ route('keuangan.hutang') }}" {!! $navKeuangan ? 'aria-current="page"' : '' !!} class="{{ $navItemBase }} {{ $navKeuangan ? $navItemActive : $navItemIdle }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span>Keuangan</span></a>
@@ -84,7 +95,7 @@
             </button>
             <div class="relative flex items-center w-full max-w-md min-w-0 flex-1">
                 <span class="material-symbols-outlined text-[18px] text-neutral-400 absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-                <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-outline bg-background font-body text-body-md">
+                <input id="ui--global_search" name="global_search" type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-outline bg-background font-body text-body-md">
             </div>
             <div class="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
                 <span class="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Shift Buka</span></span>

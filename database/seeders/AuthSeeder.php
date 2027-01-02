@@ -60,6 +60,7 @@ class AuthSeeder extends Seeder
         'products.delete',
         'products.update',
         'products.view',
+        'products.view_cost',
         'purchases.create',
         'purchases.post',
         'purchases.update',
@@ -197,6 +198,7 @@ class AuthSeeder extends Seeder
                     'branches.delete',
                     'users.delete',
                     'reports.view_cost',
+                    'products.view_cost',
                 ], true))
             ->values()
             ->all();

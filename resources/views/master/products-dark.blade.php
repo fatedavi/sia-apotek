@@ -96,7 +96,7 @@
       <header class="h-14 bg-dark-surface border-b border-dark-border px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
         <div class="relative flex items-center w-full max-w-md">
           <span class="material-symbols-outlined text-[18px] text-dark-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-          <input type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text placeholder:text-dark-text-muted">
+          <input id="ui--global_search" name="global_search" type="search" placeholder="Cari obat, pelanggan, no. faktur (/)" aria-label="Cari obat, pelanggan, no. faktur" class="w-full h-9 pl-11 pr-4 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text placeholder:text-dark-text-muted">
         </div>
         <div class="flex items-center gap-4 shrink-0">
           <span role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-success-soft text-dark-on-success-soft font-label text-label-sm">
@@ -141,10 +141,10 @@
           <div class="flex flex-wrap items-center gap-3 flex-1">
             <div class="relative flex items-center w-full sm:w-64">
               <span class="material-symbols-outlined text-[18px] text-dark-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-              <input type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text placeholder:text-dark-text-muted">
+              <input id="ui--product_search" name="product_search" type="search" placeholder="Cari kode atau nama obat..." class="w-full h-10 pl-11 pr-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text placeholder:text-dark-text-muted">
             </div>
-            <select aria-label="product_category_id" class="h-10 px-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text"><option>Semua Kategori</option><option>Analgesik</option><option>Antibiotik</option></select>
-            <select aria-label="product_group_id" class="h-10 px-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text"><option>Semua Golongan</option><option>Obat Bebas</option><option>Obat Keras</option><option>Narkotika</option></select>
+            <select id="products--product_category_id" name="product_category_id" aria-label="product_category_id" class="h-10 px-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text"><option>Semua Kategori</option><option>Analgesik</option><option>Antibiotik</option></select>
+            <select id="products--product_group_id" name="product_group_id" aria-label="product_group_id" class="h-10 px-3 rounded border border-dark-border bg-dark-background font-body text-body-md text-dark-text"><option>Semua Golongan</option><option>Obat Bebas</option><option>Obat Keras</option><option>Narkotika</option></select>
           </div>
           <div class="flex items-center gap-2">
             <a role="button" href="{{ route('master.produk') }}" class="inline-flex items-center gap-1 h-10 px-3 rounded border border-dark-border bg-dark-background text-dark-text font-label text-label-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_column</span><span>Kolom</span></a>
@@ -158,7 +158,7 @@
             <table class="w-full text-left border-collapse">
               <thead class="sticky top-0 z-10 bg-dark-background">
                 <tr class="border-b border-dark-border">
-                  <th class="pl-4 pr-2 py-3 w-10"><input type="checkbox" id="products-dark-select-all" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></th>
+                  <th class="pl-4 pr-2 py-3 w-10"><input name="row_select" type="checkbox" id="products-dark-select-all" aria-label="Pilih semua obat" class="w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></th>
                   <th class="px-3 py-3 font-label text-label-sm text-dark-text-muted">Kode</th>
                   <th class="px-3 py-3 font-label text-label-sm text-dark-text-muted">Nama Obat</th>
                   <th class="px-3 py-3 font-label text-label-sm text-dark-text-muted">Golongan</th>
@@ -171,7 +171,7 @@
               </thead>
               <tbody class="divide-y divide-dark-border">
                 <tr class="bg-dark-primary-soft/40">
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" checked aria-label="Pilih Sanmol" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r2" name="row_select" type="checkbox" checked aria-label="Pilih Sanmol" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-dark-text-muted tabular-nums">OBT-0014</td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-dark-text">Sanmol 500mg Tablet</p><p class="font-body text-body-sm text-dark-text-muted">Paracetamol 500 mg</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-success-soft text-dark-on-success-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span>Obat Bebas</span></span></td>
@@ -182,7 +182,7 @@
                   <td class="pl-2 pr-4 py-3 text-right"><a role="button" href="{{ route('dashboard.shell') }}" aria-label="Aksi lainnya" class="w-8 h-8 rounded flex items-center justify-center text-dark-text-muted hover:bg-dark-background"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></a></td>
                 </tr>
                 <tr>
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Codipront" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r3" name="row_select" type="checkbox" aria-label="Pilih Codipront" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-dark-text-muted tabular-nums">OBT-0089</td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-dark-text">Codipront 10mg Kapsul</p><p class="font-body text-body-sm text-dark-text-muted">Codeine Anhydrate 10 mg</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-controlled-soft text-dark-on-controlled-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>Narkotika</span></span></td>
@@ -193,7 +193,7 @@
                   <td class="pl-2 pr-4 py-3 text-right"><a role="button" href="{{ route('dashboard.shell') }}" aria-label="Aksi lainnya" class="w-8 h-8 rounded flex items-center justify-center text-dark-text-muted hover:bg-dark-background"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></a></td>
                 </tr>
                 <tr>
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Zypraz" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r4" name="row_select" type="checkbox" aria-label="Pilih Zypraz" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-dark-text-muted tabular-nums">OBT-0112</td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-dark-text">Zypraz 0,5mg Tablet</p><p class="font-body text-body-sm text-dark-text-muted">Alprazolam 0,5 mg</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-controlled-soft text-dark-on-controlled-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>Psikotropika</span></span></td>
@@ -204,7 +204,7 @@
                   <td class="pl-2 pr-4 py-3 text-right"><a role="button" href="{{ route('dashboard.shell') }}" aria-label="Aksi lainnya" class="w-8 h-8 rounded flex items-center justify-center text-dark-text-muted hover:bg-dark-background"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></a></td>
                 </tr>
                 <tr>
-                  <td class="pl-4 pr-2 py-3"><input type="checkbox" aria-label="Pilih Amoxsan" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
+                  <td class="pl-4 pr-2 py-3"><input id="ui--row_select--r5" name="row_select" type="checkbox" aria-label="Pilih Amoxsan" class="row-select w-4 h-4 rounded-sm border-dark-border bg-dark-background text-dark-primary"></td>
                   <td class="px-3 py-3 font-body text-body-sm text-dark-text-muted tabular-nums">OBT-0023</td>
                   <td class="px-3 py-3"><p class="font-label text-label-sm text-dark-text">Amoxsan 500mg Kapsul</p><p class="font-body text-body-sm text-dark-text-muted">Amoxicillin Trihydrate 500 mg</p></td>
                   <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-info-soft text-dark-on-info-soft font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">medication</span><span>Obat Keras</span></span></td>
@@ -220,7 +220,7 @@
           <footer class="px-6 py-3 border-t border-dark-border flex flex-wrap items-center justify-between gap-3">
             <span class="font-body text-body-sm text-dark-text-muted tabular-nums">Menampilkan 1–25 dari 1.248 obat</span>
             <div class="flex items-center gap-3">
-              <select aria-label="Baris per halaman" class="h-9 px-2 rounded border border-dark-border bg-dark-background font-body text-body-sm text-dark-text"><option selected>25 / halaman</option><option>50 / halaman</option></select>
+              <select id="ui--per_page" name="per_page" aria-label="Baris per halaman" class="h-9 px-2 rounded border border-dark-border bg-dark-background font-body text-body-sm text-dark-text"><option selected>25 / halaman</option><option>50 / halaman</option></select>
               <div class="flex items-center gap-1">
                 <a role="button" href="{{ route('dashboard.shell') }}" disabled class="inline-flex items-center justify-center h-9 px-3 rounded border border-dark-border bg-dark-background text-dark-text-muted font-label text-label-sm cursor-not-allowed">Sebelumnya</a>
                 <a role="button" href="{{ route('dashboard.shell') }}" class="inline-flex items-center justify-center h-9 px-3 rounded border border-dark-border bg-dark-background text-dark-text font-label text-label-sm">Berikutnya</a>
@@ -231,7 +231,7 @@
       </main>
     </div>
   </div>
-<section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-dark-surface border-dark-border text-dark-text"><h2 class="font-title text-title-lg text-dark-text">Field Kontrak API</h2><p class="font-body text-body-sm text-dark-text-muted mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products (varian tampilan dark mode dari Data Obat)</strong></p><p class="font-body text-body-sm text-dark-text-muted mt-2">Field sama dengan Data Obat: q, product_category_id, product_group_id, is_active, below_min.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active. PUT /product-units/{id}/prices: prices[].</p></section>
+<section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-dark-surface border-dark-border text-dark-text"><h2 class="font-title text-title-lg text-dark-text">Field Kontrak API</h2><p class="font-body text-body-sm text-dark-text-muted mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>GET /products (varian tampilan dark mode dari Data Obat)</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Cari obat, pelanggan, no. faktur (/)</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">global_search</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.global_search</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Cari kode atau nama obat...</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_search</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.product_search</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Kategori</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_category_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.product_category_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Semua Golongan</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">product_group_id</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">products.product_group_id</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">Pilih semua obat</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">row_select</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.row_select</td></tr><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">25 / halaman</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">per_page</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.per_page</td></tr></tbody></table></div><p class="font-body text-body-sm text-dark-text-muted mt-2">Field sama dengan Data Obat: q, product_category_id, product_group_id, is_active, below_min.</p><p class="font-body text-body-sm text-neutral-600 mt-2">Field kontrak v1 — GET /products: q, product_category_id, product_group_id, is_active, below_min. Product: code, name, generic_name, base_unit_id, product_type, rack_location, min_stock_base, is_taxable, is_active. PUT /product-units/{id}/prices: prices[].</p></section>
     <script>
 (function () {
       // Sorot baris mengikuti checkbox: tercentang = hijau (dark primary-soft), tidak tercentang = polos.

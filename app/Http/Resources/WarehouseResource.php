@@ -10,6 +10,14 @@ final class WarehouseResource extends JsonResource
 {
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
+use App\Models\Warehouse;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin Warehouse */
+final class WarehouseResource extends JsonResource
+{
+    /** @return array<string, mixed> */
+    public function toArray($request): array
     {
         return [
             'id' => $this->id,

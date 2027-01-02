@@ -16,7 +16,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <select aria-label="Pilih Periode" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md"><option selected>November 2026</option><option>Oktober 2026</option></select>
+            <select id="ui--period" name="period" aria-label="Pilih Periode" class="h-10 px-3 rounded border border-outline bg-surface font-body text-body-md"><option selected>November 2026</option><option>Oktober 2026</option></select>
             <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center h-10 px-3 rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">Excel</a>
             <a role="button" href="#" onclick="return false;" class="inline-flex items-center justify-center h-10 px-3 rounded bg-surface text-neutral-900 border border-outline font-label text-label-lg hover:bg-background">PDF</a>
             <a role="button" href="#" onclick="return false;" id="open-close-period" class="inline-flex items-center justify-center h-10 px-4 rounded bg-danger text-on-danger font-label text-label-lg hover:opacity-90">Tutup Periode</a>
@@ -60,7 +60,7 @@
           </table>
               </div>
         </section>
-    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint laporan laba rugi</strong></p><p class="font-body text-body-sm text-neutral-600 mt-2">Laporan v1 hanya top-selling, slow-moving, expiring-batches, dan below-cost-sales. Laba rugi penuh membutuhkan akuntansi (journals) fase 2.</p></section>
+    <section class="mt-6 border rounded-md p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)] bg-surface border-outline text-neutral-900"><h2 class="font-title text-title-lg text-neutral-900">Field Kontrak API</h2><p class="font-body text-body-sm text-neutral-600 mt-1">Catatan kontrak halaman ini — sengaja diletakkan di kotak bawah agar tidak mengganggu mockup di atasnya. Endpoint: <strong>Di luar API v1 — tidak ada endpoint laporan laba rugi</strong></p><div class="overflow-x-auto mt-2"><table class="w-full text-left border-collapse"><thead><tr class="bg-background border-b border-outline"><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Nilai / tampilan di form</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Field</th><th class="px-3 py-2 font-label text-label-sm text-neutral-600">Asal tabel.kolom</th></tr></thead><tbody class="divide-y divide-outline"><tr><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">November 2026</td><td class="px-3 py-2 font-body text-body-sm text-neutral-900 tabular-nums">period</td><td class="px-3 py-2 font-body text-body-sm text-neutral-600 tabular-nums">ui.period</td></tr></tbody></table></div><p class="font-body text-body-sm text-neutral-600 mt-2">Laporan v1 hanya top-selling, slow-moving, expiring-batches, dan below-cost-sales. Laba rugi penuh membutuhkan akuntansi (journals) fase 2.</p></section>
 @endsection
 
 @push('scripts')

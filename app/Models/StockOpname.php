@@ -10,12 +10,13 @@ class StockOpname extends Model
 {
     protected $table = 'stock_opnames';
 
-    protected $fillable = ['tenant_id', 'branch_id', 'warehouse_id', 'number', 'opname_date', 'status', 'approved_by', 'created_by', 'updated_by'];
+    protected $fillable = ['tenant_id', 'branch_id', 'warehouse_id', 'product_ids', 'number', 'opname_date', 'status', 'approved_by', 'created_by', 'updated_by'];
 
     protected function casts(): array
     {
         return [
             'opname_date' => 'date',
+            'product_ids' => 'array',
         ];
     }
 
