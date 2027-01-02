@@ -1,8 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\ActivityLogController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BranchController;
+use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\PermissionController;
+use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\PurchasingController;
 use App\Http\Controllers\Api\PurchasingLookupController;
 use App\Http\Controllers\Api\RoleController;
@@ -61,6 +66,56 @@ Route::middleware(['auth:sanctum', 'active', 'branch'])->group(function (): void
     Route::get('/permissions', [PermissionController::class, 'index'])
         ->middleware('permission:roles.view')->name('api.permissions.index');
 
+    Route::get('/settings', [SettingController::class, 'index'])
+        ->middleware('permission:settings.view')->name('api.settings.index');
+    Route::put('/settings', [SettingController::class, 'save'])
+        ->middleware('permission:settings.update')->name('api.settings.save');
+
+    Route::get('/activity-logs', [ActivityLogController::class, 'index'])
+        ->middleware('permission:activity_logs.view')->name('api.activity-logs.index');
+
+    // Master Data: 10 entitas dengan pola CRUD yang sama (kontrak api_contract_v1.md).
+    $masterEntities = [
+        'product-categories' => 'product_categories',
+        'product-groups' => 'product_groups',
+        'units' => 'units',
+        'price-levels' => 'price_levels',
+        'payment-methods' => 'payment_methods',
+        'suppliers' => 'suppliers',
+        'customers' => 'customers',
+        'doctors' => 'doctors',
+        'pharmacists' => 'pharmacists',
+        'warehouses' => 'warehouses',
+    ];
+
+    foreach ($masterEntities as $slug => $permission) {
+        Route::get('/'.$slug, ['uses' => MasterDataController::class.'@index', 'master_entity' => $slug])
+            ->middleware('permission:'.$permission.'.view')->name('api.'.$slug.'.index');
+        Route::post('/'.$slug, ['uses' => MasterDataController::class.'@store', 'master_entity' => $slug])
+            ->middleware('permission:'.$permission.'.create')->name('api.'.$slug.'.store');
+        Route::get('/'.$slug.'/{id}', ['uses' => MasterDataController::class.'@show', 'master_entity' => $slug])
+            ->whereNumber('id')->middleware('permission:'.$permission.'.view')->name('api.'.$slug.'.show');
+        Route::put('/'.$slug.'/{id}', ['uses' => MasterDataController::class.'@update', 'master_entity' => $slug])
+            ->whereNumber('id')->middleware('permission:'.$permission.'.update')->name('api.'.$slug.'.update');
+        Route::delete('/'.$slug.'/{id}', ['uses' => MasterDataController::class.'@destroy', 'master_entity' => $slug])
+            ->whereNumber('id')->middleware('permission:'.$permission.'.delete')->name('api.'.$slug.'.destroy');
+    }
+
+    // Produk dan Harga: /products/lookup wajib sebelum /products/{product}.
+    Route::get('/products/lookup', [ProductController::class, 'lookup'])
+        ->middleware(['branch:required', 'permission:sales.create'])->name('api.products.lookup');
+    Route::get('/products', [ProductController::class, 'index'])
+        ->middleware('permission:products.view')->name('api.products.index');
+    Route::post('/products', [ProductController::class, 'store'])
+        ->middleware('permission:products.create')->name('api.products.store');
+    Route::get('/products/{product}', [ProductController::class, 'show'])
+        ->whereNumber('product')->middleware('permission:products.view')->name('api.products.show');
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+        ->whereNumber('product')->middleware('permission:products.update')->name('api.products.update');
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+        ->whereNumber('product')->middleware('permission:products.delete')->name('api.products.destroy');
+    Route::put('/product-units/{productUnit}/prices', [ProductController::class, 'setPrices'])
+        ->whereNumber('productUnit')->middleware('permission:product_prices.update')->name('api.product-units.prices');
     // Lookup read-only untuk form faktur (kontrak v1 + helper satuan produk).
     Route::get('/suppliers', [PurchasingLookupController::class, 'suppliers'])
         ->middleware('permission:suppliers.view')->name('api.suppliers.index');

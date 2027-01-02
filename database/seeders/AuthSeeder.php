@@ -56,6 +56,7 @@ class AuthSeeder extends Seeder
         'product_groups.view',
         'product_prices.update',
         'products.create',
+        'products.view_cost',
         'products.delete',
         'products.update',
         'products.view',
